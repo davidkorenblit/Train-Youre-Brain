@@ -1,0 +1,23 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    # Runs every 4 days at 08:00 UTC to prevent Supabase Free Tier auto-pause (7 days inactivity)
+    - cron: "0 8 */4 * *"
+  workflow_dispatch:
+
+jobs:
+  ping-database:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Backend API to Keep Supabase Active
+        run: |
+          echo "Pinging Train Your Brain API..."
+          HTTP_STATUS=$(curl -s -o /tmp/response.json -w "%{http_code}" "https://train-youre-brain.dycoren18.workers.dev/api/challenges")
+          echo "HTTP Status: $HTTP_STATUS"
+          if [ "$HTTP_STATUS" -ne 200 ]; then
+            echo "Error: Unexpected status code $HTTP_STATUS"
+            cat /tmp/response.json
+            exit 1
+          fi
+          echo "Supabase is awake and responding normally."
