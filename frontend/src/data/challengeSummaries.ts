@@ -474,9 +474,11 @@ export const CHALLENGE_SUMMARIES: Record<string, ChallengeHebrewSummary> = {
   },
 };
 
+import { CHALLENGE_SUMMARIES_V2 } from "./challengeSummariesV2";
+
 export function getChallengeHebrewSummary(
   slug?: string | null
 ): ChallengeHebrewSummary | null {
   if (!slug) return null;
-  return CHALLENGE_SUMMARIES[slug] || null;
+  return CHALLENGE_SUMMARIES_V2[slug] || CHALLENGE_SUMMARIES[slug] || null;
 }
