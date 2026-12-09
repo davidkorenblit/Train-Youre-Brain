@@ -1,0 +1,6 @@
+{
+  "line_number": 57,
+  "severity": "High",
+  "bug_description": "Real-world bug in scrapy (scrapy/spidermiddlewares/offsite.py): Fix handling of None in allowed_domains..",
+  "suggested_fix": "Ground-truth fix from commit 9d9dea0d: replace `if url_pattern.match(domain): | domains = [re.escape(d) for d in allowed_domains if d is not None]` with `domains = [] | if domain is None: | continue`."
+}

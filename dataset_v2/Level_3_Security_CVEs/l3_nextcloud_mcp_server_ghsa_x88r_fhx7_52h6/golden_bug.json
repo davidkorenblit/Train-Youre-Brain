@@ -1,0 +1,6 @@
+{
+  "line_number": 14,
+  "severity": "High",
+  "bug_description": "[GHSA-x88r-fhx7-52h6 / CWE-306, CWE-639, CWE-862] Nextcloud MCP Server: Unauthenticated cross-user scope tampering & disclosure on the user-management API (`/users/{id}/scopes` & `/access`).",
+  "suggested_fix": "Ground-truth fix from commit 9739058e: replace `_extract_basic_auth, | Requires BasicAuth with the user's credentials. | username, _, error_response = _extract_basic_auth(request, path_user_id)` with `_authenticate_request, | Requires BasicAuth with the user's credentials, validated against Nextcloud | (username-equality alone is not authentication — GHSA-x88r-fhx7-52h6).`."
+}

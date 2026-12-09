@@ -1,0 +1,6 @@
+{
+  "line_number": 30,
+  "severity": "Medium",
+  "bug_description": "Real-world bug in tornado (tornado/http1connection.py): http1connection: Fix a bug with redirects and chunked.",
+  "suggested_fix": "Ground-truth fix from commit 4f486a4a: replace `and \"Transfer-Encoding\" not in headers` with `and ( | \"Transfer-Encoding\" not in headers | or headers[\"Transfer-Encoding\"] == \"chunked\"`."
+}

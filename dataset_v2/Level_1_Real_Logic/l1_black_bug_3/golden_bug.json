@@ -1,0 +1,6 @@
+{
+  "line_number": 61,
+  "severity": "Medium",
+  "bug_description": "Real-world bug in black (black.py): Change exit code to 2 when config file doesn't exist (#1361).",
+  "suggested_fix": "Ground-truth fix from commit 7a14a379: replace `exists=False, file_okay=True, dir_okay=False, readable=True, allow_dash=False` with `exists=True, file_okay=True, dir_okay=False, readable=True, allow_dash=False`."
+}

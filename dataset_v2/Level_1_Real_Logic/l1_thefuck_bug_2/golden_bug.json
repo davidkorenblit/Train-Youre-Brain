@@ -1,0 +1,6 @@
+{
+  "line_number": 26,
+  "severity": "Medium",
+  "bug_description": "Real-world bug in thefuck (thefuck/utils.py): #902: Use `os.pathsep` to split PATH env var (#917).",
+  "suggested_fix": "Ground-truth fix from commit 78ef9eec: replace `for path in os.environ.get('PATH', '').split(':')` with `for path in os.environ.get('PATH', '').split(os.pathsep)`."
+}

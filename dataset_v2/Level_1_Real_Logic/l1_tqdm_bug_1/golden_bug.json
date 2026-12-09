@@ -1,0 +1,6 @@
+{
+  "line_number": 41,
+  "severity": "Medium",
+  "bug_description": "Real-world bug in tqdm (tqdm/contrib/__init__.py): fix `tenumerate(start)`.",
+  "suggested_fix": "Ground-truth fix from commit c0dcf39b: replace `return enumerate(tqdm_class(iterable, start, **tqdm_kwargs))` with `return enumerate(tqdm_class(iterable, **tqdm_kwargs), start)`."
+}

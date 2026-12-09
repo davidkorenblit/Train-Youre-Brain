@@ -1,0 +1,16 @@
+{
+  "title": "tornado: websocket: Fix set_nodelay",
+  "slug": "l2_tornado_bug_1",
+  "level": 2,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "tornadoweb/tornado",
+  "file_path": "tornado/websocket.py",
+  "buggy_commit": "6a5a0bfa370b6c0d3dbbf9589a560a98202d2baa",
+  "fixed_commit": "4677c54cc18bbfbdf0f4dadf11610fab6203fd63",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "buggy_lines": 38,
+  "fixed_lines": 38
+}

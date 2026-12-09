@@ -1,0 +1,6 @@
+{
+  "line_number": 13,
+  "severity": "High",
+  "bug_description": "[GHSA-cffv-grgg-g429 / CWE-1023] Fickling MLAllowlist analysis can miss non-allowlisted imports.",
+  "suggested_fix": "Ground-truth fix from commit 41ce7cb0: replace `class MLAllowlist(Analysis): | shortened, already_reported = context.shorten_code(node) | if already_reported:` with `class MLAllowlist(Analysis, register=False): | shortened = context.shorten_code(node)`."
+}

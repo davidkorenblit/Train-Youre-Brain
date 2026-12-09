@@ -1,0 +1,6 @@
+{
+  "line_number": 17,
+  "severity": "High",
+  "bug_description": "Real-world bug in httpie (httpie/cli.py): Fixed escaping for long separators..",
+  "suggested_fix": "Ground-truth fix from commit 90af1f74: replace `regex = '[^\\\\\\\\]' + sep | match = re.search(regex, string) | if match:` with `self.escapes = ['\\\\\\\\' + sep for sep in separators] | found_escapes = [] | for esc in self.escapes:`."
+}

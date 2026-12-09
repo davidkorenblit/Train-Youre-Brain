@@ -1,0 +1,6 @@
+{
+  "line_number": 2,
+  "severity": "High",
+  "bug_description": "Real-world bug in scrapy (scrapy/downloadermiddlewares/redirect.py): Fix redirection error when the Location header value starts.",
+  "suggested_fix": "Ground-truth fix from commit 66cbceeb: replace `from six.moves.urllib.parse import urljoin | location = safe_url_string(response.headers['location'])` with `from six.moves.urllib.parse import urljoin, urlparse | location = safe_url_string(response.headers['Location']) | if response.headers['Location'].startswith(b'//'):`."
+}

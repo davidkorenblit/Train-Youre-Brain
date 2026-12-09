@@ -1,0 +1,6 @@
+{
+  "line_number": 9,
+  "severity": "Medium",
+  "bug_description": "Real-world bug in sanic (sanic/log.py): fix the logger and make it work (#1397).",
+  "suggested_fix": "Ground-truth fix from commit b63c06c7: replace `\"root\": {\"level\": \"INFO\", \"handlers\": [\"console\"]},` with `\"sanic.root\": {\"level\": \"INFO\", \"handlers\": [\"console\"]},`."
+}

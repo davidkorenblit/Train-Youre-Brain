@@ -1,0 +1,16 @@
+{
+  "title": "cookiecutter: Prevent click API v7.0 from showing choices when already",
+  "slug": "l1_cookiecutter_bug_3",
+  "level": 1,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "cookiecutter/cookiecutter",
+  "file_path": "cookiecutter/prompt.py",
+  "buggy_commit": "5c282f020a8db7e5e7c4e7b51b010556ca31fb7f",
+  "fixed_commit": "7129d474206761a6156925db78eee4b62a0e3944",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "buggy_lines": 55,
+  "fixed_lines": 55
+}

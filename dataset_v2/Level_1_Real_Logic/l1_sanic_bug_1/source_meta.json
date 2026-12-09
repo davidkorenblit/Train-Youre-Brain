@@ -1,0 +1,16 @@
+{
+  "title": "sanic: Reverse named_response_middlware execution order, to match",
+  "slug": "l1_sanic_bug_1",
+  "level": 1,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "huge-success/sanic",
+  "file_path": "sanic/app.py",
+  "buggy_commit": "e7001b00747b659f7042b0534802b936ee8a53e0",
+  "fixed_commit": "44973125c15304b4262c51c78b5a86bd1daafa86",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "buggy_lines": 37,
+  "fixed_lines": 37
+}

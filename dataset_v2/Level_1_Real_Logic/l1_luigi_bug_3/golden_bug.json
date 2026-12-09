@@ -1,0 +1,6 @@
+{
+  "line_number": 64,
+  "severity": "Medium",
+  "bug_description": "Real-world bug in luigi (luigi/parameter.py): Fix parsing for TupleParameter (#2619).",
+  "suggested_fix": "Ground-truth fix from commit 3a0bfbff: replace `except ValueError: | return literal_eval(x)  # if this causes an error, let that error be raised.` with `except (ValueError, TypeError): | return tuple(literal_eval(x))  # if this causes an error, let that error be raised.`."
+}

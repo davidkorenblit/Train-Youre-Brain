@@ -1,0 +1,6 @@
+{
+  "line_number": 50,
+  "severity": "High",
+  "bug_description": "Real-world bug in cookiecutter (cookiecutter/hooks.py): Changed: Generated projects can use multiple type hooks at.",
+  "suggested_fix": "Ground-truth fix from commit 90434ff4: replace `return os.path.abspath(os.path.join(hooks_dir, hook_file)) | return None | script = find_hook(hook_name)` with `scripts = [] | scripts.append(os.path.abspath(os.path.join(hooks_dir, hook_file))) | if len(scripts) == 0:`."
+}

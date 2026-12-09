@@ -1,0 +1,6 @@
+{
+  "line_number": 44,
+  "severity": "High",
+  "bug_description": "[GHSA-c57w-9q2x-54pc / CWE-22] Morgan: Path traversal via attacker-controlled filenames and URLs from a package index.",
+  "suggested_fix": "Ground-truth fix from commit d10c6a43: replace `filepath = os.path.join(self.index_path, requirement.name, fileinfo[\"filename\"])` with `if not is_safe_filename(fileinfo[\"filename\"]): | msg = \"Unsafe filename {}, refusing to process it\".format( | fileinfo[\"filename\"],`."
+}

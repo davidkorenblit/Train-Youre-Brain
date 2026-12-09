@@ -1,0 +1,16 @@
+{
+  "title": "thefuck: #1047: Fix pip_unknown_command by using a less restrictive",
+  "slug": "l1_thefuck_bug_1",
+  "level": 1,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "nvbn/thefuck",
+  "file_path": "thefuck/rules/pip_unknown_command.py",
+  "buggy_commit": "2ced7a7f33ae0bec3ffc7a43ce95330bdf6cfcb9",
+  "fixed_commit": "444908ce1c17767ef4aaf9e0b4950497914f7f63",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "buggy_lines": 19,
+  "fixed_lines": 19
+}

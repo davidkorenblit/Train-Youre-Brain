@@ -1,0 +1,6 @@
+{
+  "line_number": 10,
+  "severity": "High",
+  "bug_description": "Real-world bug in ansible (lib/ansible/playbook/collectionsearch.py): Force collections to be static (#68723).",
+  "suggested_fix": "Ground-truth fix from commit 18a66e29: replace `_collections = FieldAttribute(isa='list', listof=string_types, priority=100, default=_ensure_default_collection)` with `from ansible.template import is_template, Environment | from ansible.utils.display import Display | display = Display()`."
+}

@@ -1,0 +1,20 @@
+{
+  "title": "django-cms: Security Audit (placeholderadmin.py)",
+  "slug": "l3_django_cms_ghsa_79vf_xh44_8cpm",
+  "level": 3,
+  "language": "python",
+  "source": "GHSA",
+  "repo": "django-cms/django-cms",
+  "file_path": "cms/admin/placeholderadmin.py",
+  "buggy_commit": "ecd86e7d65d1b60cb50ae67001d55e8babec629a",
+  "fixed_commit": "79d1843060f099fb7141dbe157633a9c69fc8594",
+  "ghsa_id": "GHSA-79vf-xh44-8cpm",
+  "cve_id": null,
+  "cwes": [
+    "CWE-200",
+    "CWE-639",
+    "CWE-863"
+  ],
+  "buggy_lines": 120,
+  "fixed_lines": 123
+}

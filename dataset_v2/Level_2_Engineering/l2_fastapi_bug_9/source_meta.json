@@ -1,0 +1,16 @@
+{
+  "title": "fastapi: use media_type from Body params for OpenAPI requestBody",
+  "slug": "l2_fastapi_bug_9",
+  "level": 2,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "tiangolo/fastapi",
+  "file_path": "fastapi/dependencies/utils.py",
+  "buggy_commit": "a7a92bc63768ccee3f3afc2b73b2c581928dfe75",
+  "fixed_commit": "c5817912d2be25bb310bf9da517882f57bbe7bb5",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "buggy_lines": 43,
+  "fixed_lines": 53
+}

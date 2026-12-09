@@ -1,0 +1,6 @@
+{
+  "line_number": 17,
+  "severity": "Medium",
+  "bug_description": "Real-world bug in black (black.py): Fix print() function on Python 2 (#754).",
+  "suggested_fix": "Ground-truth fix from commit d6db1c12: replace `# Python 2-compatible code, so don't try Python 3 grammar. | return [pygram.python_grammar]` with `# Python 3-compatible code, so don't try Python 2 grammar | return [pygram.python_grammar_no_print_statement, pygram.python_grammar]`."
+}

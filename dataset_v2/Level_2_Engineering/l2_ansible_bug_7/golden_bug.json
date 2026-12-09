@@ -1,0 +1,6 @@
+{
+  "line_number": 18,
+  "severity": "High",
+  "bug_description": "Real-world bug in ansible (lib/ansible/module_utils/network/eos/config/vlans/vlans.py): Fix to - eos_vlans using state parameter replaced is giving.",
+  "suggested_fix": "Ground-truth fix from commit 4ec14372: replace `for key in to_remove: | commands.append(\"no {0}\".format(key))` with `for key in to_remove: | if key in to_set.keys(): | continue`."
+}

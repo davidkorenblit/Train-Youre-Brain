@@ -1,0 +1,16 @@
+{
+  "title": "scrapy: Fix redirection error when the Location header value starts",
+  "slug": "l2_scrapy_bug_3",
+  "level": 2,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "scrapy/scrapy",
+  "file_path": "scrapy/downloadermiddlewares/redirect.py",
+  "buggy_commit": "be2e910dd06ba4904e7b10eb5a7e3251e8dab099",
+  "fixed_commit": "66cbceeb0a9104fc0fa238898e38d0d9ce9cbcf6",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "buggy_lines": 106,
+  "fixed_lines": 109
+}

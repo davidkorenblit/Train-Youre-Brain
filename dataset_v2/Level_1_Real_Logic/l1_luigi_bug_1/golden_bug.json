@@ -1,0 +1,6 @@
+{
+  "line_number": 18,
+  "severity": "Medium",
+  "bug_description": "Real-world bug in luigi (luigi/server.py): fix calling method on wrong object.",
+  "suggested_fix": "Ground-truth fix from commit aec5dc2e: replace `metrics = self._scheduler._state._metrics_collector.generate_latest() | metrics.configure_http_handler(self)` with `metrics_collector = self._scheduler._state._metrics_collector | metrics = metrics_collector.generate_latest() | metrics_collector.configure_http_handler(self)`."
+}

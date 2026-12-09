@@ -1,0 +1,16 @@
+{
+  "title": "black: permits black to run in AWS Lambda: (#1141)",
+  "slug": "l2_black_bug_1",
+  "level": 2,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "psf/black",
+  "file_path": "black.py",
+  "buggy_commit": "26c9465a22c732ab1e17b0dec578fa3432e9b558",
+  "fixed_commit": "c0a7582e3d4cc8bec3b7f5a6c52b36880dcb57d7",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "buggy_lines": 120,
+  "fixed_lines": 128
+}

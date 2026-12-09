@@ -1,0 +1,6 @@
+{
+  "line_number": 35,
+  "severity": "Medium",
+  "bug_description": "Real-world bug in ansible (lib/ansible/module_utils/facts/system/distribution.py): Fix support for Kali Linux detection (#69194).",
+  "suggested_fix": "Ground-truth fix from commit 9d48884e: replace `elif path == '/etc/lsb-release' and 'Kali' in data:` with `elif path in ('/etc/lsb-release', '/etc/os-release') and 'Kali' in data: | # Kali does not provide /etc/lsb-release anymore`."
+}

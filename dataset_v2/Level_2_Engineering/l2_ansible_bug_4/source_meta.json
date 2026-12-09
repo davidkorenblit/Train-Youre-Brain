@@ -1,0 +1,16 @@
+{
+  "title": "ansible: Force collections to be static (#68723)",
+  "slug": "l2_ansible_bug_4",
+  "level": 2,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "ansible/ansible",
+  "file_path": "lib/ansible/playbook/collectionsearch.py",
+  "buggy_commit": "d91658ec0c8434c82c3ef98bfe9eb4e1027a43a3",
+  "fixed_commit": "18a66e291dad71128a32d662aa808213acefe0e9",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "buggy_lines": 44,
+  "fixed_lines": 58
+}

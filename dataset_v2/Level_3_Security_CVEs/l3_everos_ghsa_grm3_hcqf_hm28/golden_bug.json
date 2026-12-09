@@ -1,0 +1,6 @@
+{
+  "line_number": 52,
+  "severity": "High",
+  "bug_description": "[GHSA-grm3-hcqf-hm28 / CWE-22] EverOS: Path traversal in the knowledge document upload via unvalidated filename.",
+  "suggested_fix": "Ground-truth fix from commit 42629dfd: replace `(missing logic/check)` with `dimensions=settings.dimensions,`."
+}

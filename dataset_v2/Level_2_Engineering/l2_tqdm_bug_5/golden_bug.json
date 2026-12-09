@@ -1,0 +1,6 @@
+{
+  "line_number": 49,
+  "severity": "High",
+  "bug_description": "Real-world bug in tqdm (tqdm/_tqdm.py): support `bool()` cast when `disable=True`.",
+  "suggested_fix": "Ground-truth fix from commit 4f340697: replace `if total is None and iterable is not None: | try: | total = len(iterable)` with `if total is None and iterable is not None: | try: | total = len(iterable)`."
+}

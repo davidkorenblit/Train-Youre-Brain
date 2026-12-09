@@ -1,0 +1,18 @@
+{
+  "title": "morgan: Security Audit (__init__.py)",
+  "slug": "l3_morgan_ghsa_c57w_9q2x_54pc",
+  "level": 3,
+  "language": "python",
+  "source": "GHSA",
+  "repo": "python-morgan/morgan",
+  "file_path": "morgan/__init__.py",
+  "buggy_commit": "1346b38ad1317aa67851defb0af297de2eb8a90d",
+  "fixed_commit": "d10c6a433df45d903f40069fe87dcadd9734f82e",
+  "ghsa_id": "GHSA-c57w-9q2x-54pc",
+  "cve_id": "CVE-2026-77284",
+  "cwes": [
+    "CWE-22"
+  ],
+  "buggy_lines": 120,
+  "fixed_lines": 141
+}

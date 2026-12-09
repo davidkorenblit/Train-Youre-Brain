@@ -1,0 +1,18 @@
+{
+  "title": "fickling: Security Audit (fickle.py)",
+  "slug": "l3_fickling_ghsa_m6fh_58r7_x697",
+  "level": 3,
+  "language": "python",
+  "source": "GHSA",
+  "repo": "trailofbits/fickling",
+  "file_path": "fickling/fickle.py",
+  "buggy_commit": "9461416831151b6c07150bd1ee68f873b89a005e",
+  "fixed_commit": "e8408615b63adf034f891f653692ab9b51f0f5af",
+  "ghsa_id": "GHSA-m6fh-58r7-x697",
+  "cve_id": "CVE-2026-14534",
+  "cwes": [
+    "CWE-184"
+  ],
+  "buggy_lines": 120,
+  "fixed_lines": 123
+}

@@ -1,0 +1,6 @@
+{
+  "line_number": 48,
+  "severity": "High",
+  "bug_description": "Real-world bug in black (black.py): permits black to run in AWS Lambda: (#1141).",
+  "suggested_fix": "Ground-truth fix from commit c0a7582e: replace `executor = ProcessPoolExecutor(max_workers=worker_count) | executor.shutdown() | executor: Executor,` with `try: | executor = ProcessPoolExecutor(max_workers=worker_count) | except OSError:`."
+}

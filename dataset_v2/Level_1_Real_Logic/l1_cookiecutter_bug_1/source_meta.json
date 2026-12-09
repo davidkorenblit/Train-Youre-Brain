@@ -1,0 +1,16 @@
+{
+  "title": "cookiecutter: Fix default values being loaded with wrong encoding on",
+  "slug": "l1_cookiecutter_bug_1",
+  "level": 1,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "cookiecutter/cookiecutter",
+  "file_path": "cookiecutter/generate.py",
+  "buggy_commit": "c15633745df6abdb24e02746b82aadb20b8cdf8c",
+  "fixed_commit": "7f6804c4953a18386809f11faf4d86898570debc",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "buggy_lines": 64,
+  "fixed_lines": 64
+}

@@ -1,0 +1,6 @@
+{
+  "line_number": 25,
+  "severity": "Medium",
+  "bug_description": "Real-world bug in scrapy (scrapy/utils/datatypes.py): Fix scrapy.utils.datatypes.LocalCache limit issue.",
+  "suggested_fix": "Ground-truth fix from commit 439a3e59: replace `while len(self) >= self.limit: | self.popitem(last=False)` with `if self.limit: | while len(self) >= self.limit: | self.popitem(last=False)`."
+}

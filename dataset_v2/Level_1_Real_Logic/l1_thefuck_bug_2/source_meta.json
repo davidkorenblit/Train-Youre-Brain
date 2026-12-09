@@ -1,0 +1,16 @@
+{
+  "title": "thefuck: #902: Use `os.pathsep` to split PATH env var (#917)",
+  "slug": "l1_thefuck_bug_2",
+  "level": 1,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "nvbn/thefuck",
+  "file_path": "thefuck/utils.py",
+  "buggy_commit": "40ab4eb62db57627bff10cf029d29c94704086a2",
+  "fixed_commit": "78ef9eec88f43d5727986be2237f6e0e250cbbbc",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "buggy_lines": 43,
+  "fixed_lines": 43
+}

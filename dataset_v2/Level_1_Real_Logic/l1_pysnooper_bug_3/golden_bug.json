@@ -1,0 +1,6 @@
+{
+  "line_number": 26,
+  "severity": "Medium",
+  "bug_description": "Real-world bug in PySnooper (pysnooper/pysnooper.py): Fix #2.",
+  "suggested_fix": "Ground-truth fix from commit 15555ed7: replace `with open(output_path, 'a') as output_file:` with `with open(output, 'a') as output_file:`."
+}

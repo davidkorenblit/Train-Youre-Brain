@@ -1,0 +1,16 @@
+{
+  "title": "sanic: fix the logger and make it work (#1397)",
+  "slug": "l1_sanic_bug_5",
+  "level": 1,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "huge-success/sanic",
+  "file_path": "sanic/log.py",
+  "buggy_commit": "e3a27c2cc485d57aa1ff87d9f69098e4ab12727e",
+  "fixed_commit": "b63c06c75a54752d7f3115d3c635580db44b8399",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "buggy_lines": 58,
+  "fixed_lines": 58
+}

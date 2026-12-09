@@ -1,0 +1,16 @@
+{
+  "title": "ansible: Fix SemanticVersion comparison (#69395)",
+  "slug": "l2_ansible_bug_2",
+  "level": 2,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "ansible/ansible",
+  "file_path": "lib/ansible/utils/version.py",
+  "buggy_commit": "de59b17c7f69d5cfb72479b71776cc8b97e29a6b",
+  "fixed_commit": "5b9418c06ca6d51507468124250bb58046886be6",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "buggy_lines": 120,
+  "fixed_lines": 120
+}

@@ -1,0 +1,16 @@
+{
+  "title": "fastapi: Fix clone field implementation to handle sub-models in",
+  "slug": "l1_fastapi_bug_5",
+  "level": 1,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "tiangolo/fastapi",
+  "file_path": "fastapi/utils.py",
+  "buggy_commit": "7cea84b74ca3106a7f861b774e9d215e5228728f",
+  "fixed_commit": "75a07f24bf01a31225ee687f3e2b3fc1981b67ab",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "buggy_lines": 85,
+  "fixed_lines": 85
+}

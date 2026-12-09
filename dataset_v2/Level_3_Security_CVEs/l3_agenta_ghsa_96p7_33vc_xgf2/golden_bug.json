@@ -1,0 +1,6 @@
+{
+  "line_number": 28,
+  "severity": "High",
+  "bug_description": "[GHSA-96p7-33vc-xgf2 / CWE-89] Agenta: SQL injection in tracing full-text content filter.",
+  "suggested_fix": "Ground-truth fix from commit 345d6d3e: replace `ts_query = func.websearch_to_tsquery(text(\"'simple'\"), text(f\"'{value}'\")) | ts_query = func.websearch_to_tsquery(text(\"'simple'\"), text(f\"'{value}'\"))` with `ts_query = func.websearch_to_tsquery( | text(\"'simple'\"), | bindparam(None, str(value), type_=Text),`."
+}

@@ -1,0 +1,19 @@
+{
+  "title": "pdm: Security Audit (core.py)",
+  "slug": "l3_pdm_ghsa_fv38_chg5_6pg2",
+  "level": 3,
+  "language": "python",
+  "source": "GHSA",
+  "repo": "pdm-project/pdm",
+  "file_path": "src/pdm/project/core.py",
+  "buggy_commit": "c7e0cd571bfedc16bd80c7a116afe6569550da17",
+  "fixed_commit": "8cfea30571b0694dacbc7c5e4459527f83a4c4cc",
+  "ghsa_id": "GHSA-fv38-chg5-6pg2",
+  "cve_id": "CVE-2026-141547",
+  "cwes": [
+    "CWE-15",
+    "CWE-94"
+  ],
+  "buggy_lines": 30,
+  "fixed_lines": 30
+}

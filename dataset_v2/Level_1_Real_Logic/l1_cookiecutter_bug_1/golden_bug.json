@@ -1,0 +1,6 @@
+{
+  "line_number": 28,
+  "severity": "Medium",
+  "bug_description": "Real-world bug in cookiecutter (cookiecutter/generate.py): Fix default values being loaded with wrong encoding on.",
+  "suggested_fix": "Ground-truth fix from commit 7f6804c4: replace `with open(context_file) as file_handle:` with `with open(context_file, encoding='utf-8') as file_handle:`."
+}

@@ -1,0 +1,16 @@
+{
+  "title": "thefuck: Support aliases with equal sign (#808)",
+  "slug": "l2_thefuck_bug_4",
+  "level": 2,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "nvbn/thefuck",
+  "file_path": "thefuck/shells/fish.py",
+  "buggy_commit": "68949a592248913b52bfd50036893553153fcddb",
+  "fixed_commit": "8db3cf604865e559090412ce80b0640e290ad83a",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "buggy_lines": 113,
+  "fixed_lines": 121
+}

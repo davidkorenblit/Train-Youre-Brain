@@ -1,0 +1,6 @@
+{
+  "line_number": 18,
+  "severity": "High",
+  "bug_description": "Real-world bug in thefuck (thefuck/rules/dnf_no_such_command.py): Tests! Also fixed some bytes-string issues.",
+  "suggested_fix": "Ground-truth fix from commit be48f027: replace `# The regex has to be a bytes-style regex since reading from a file | # like stdin returns a bytes-style object and a string-style regex | # wouldn't work.` with `operation_regex = re.compile(r'^([a-z-]+) +', re.MULTILINE) | lines = proc.stdout.read().decode(\"utf-8\")`."
+}

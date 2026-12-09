@@ -1,0 +1,16 @@
+{
+  "title": "sanic: Fix #1788 incorrect url_for for routes with hosts, added",
+  "slug": "l2_sanic_bug_3",
+  "level": 2,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "huge-success/sanic",
+  "file_path": "sanic/app.py",
+  "buggy_commit": "91f6abaa81248189fbcbdf685e8bdcbb7846609f",
+  "fixed_commit": "861e87347a2d373d6ffa387965a6887c83af632c",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "buggy_lines": 120,
+  "fixed_lines": 128
+}
