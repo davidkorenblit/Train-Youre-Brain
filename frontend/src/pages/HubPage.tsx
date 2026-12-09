@@ -4,26 +4,30 @@
 // ============================================================================
 
 import React, { useState } from "react";
-import { ChallengeMetadata, SolvedRecord, AuthUser } from "../types";
+import { ChallengeMetadata, SolvedRecord, AuthUser, InterviewTrack } from "../types";
 import { getChallengeHebrewSummary } from "../data/challengeSummaries";
+import { TracksView } from "../components/TracksView";
 
 interface HubPageProps {
   challenges: ChallengeMetadata[];
+  tracks: InterviewTrack[];
   solvedMap: Record<string, SolvedRecord>;
   authUser: AuthUser | null;
-  onSelectChallenge: (slug: string) => void;
+  onSelectChallenge: (slug: string, interviewMode?: boolean) => void;
   onSignOut: () => void;
   onLoginWithGithub: () => void;
 }
 
 export const HubPage: React.FC<HubPageProps> = ({
   challenges,
+  tracks,
   solvedMap,
   authUser,
   onSelectChallenge,
   onSignOut,
   onLoginWithGithub,
 }) => {
+  const [activeTab, setActiveTab] = useState<"tracks" | "library">("tracks");
   const [selectedLevel, setSelectedLevel] = useState<number | null>(1);
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
 
@@ -95,6 +99,50 @@ export const HubPage: React.FC<HubPageProps> = ({
         </div>
       </div>
 
+      {/* 2.5 Hub Navigation Tabs: Interview Tracks vs Full Library */}
+      <div style={{ display: "flex", gap: "10px", maxWidth: "1200px", margin: "0 auto 14px auto", padding: "0 24px" }}>
+        <button
+          onClick={() => setActiveTab("tracks")}
+          style={{
+            padding: "9px 16px",
+            borderRadius: "8px",
+            border: activeTab === "tracks" ? "1px solid #58a6ff" : "1px solid #30363d",
+            background: activeTab === "tracks" ? "rgba(88,166,255,0.16)" : "#111827",
+            color: activeTab === "tracks" ? "#f8fafc" : "#94a3b8",
+            fontWeight: 700,
+            cursor: "pointer",
+            fontSize: "13.5px",
+          }}
+        >
+          🎯 מסלולי הכנה לראיונות ({tracks.length} Tracks)
+        </button>
+        <button
+          onClick={() => setActiveTab("library")}
+          style={{
+            padding: "9px 16px",
+            borderRadius: "8px",
+            border: activeTab === "library" ? "1px solid #58a6ff" : "1px solid #30363d",
+            background: activeTab === "library" ? "rgba(88,166,255,0.16)" : "#111827",
+            color: activeTab === "library" ? "#f8fafc" : "#94a3b8",
+            fontWeight: 700,
+            cursor: "pointer",
+            fontSize: "13.5px",
+          }}
+        >
+          📚 כל האתגרים ({challenges.length} Real-World PRs)
+        </button>
+      </div>
+
+      {activeTab === "tracks" ? (
+        <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 24px 32px 24px" }}>
+          <TracksView
+            tracks={tracks}
+            solvedMap={solvedMap}
+            onSelectChallenge={onSelectChallenge}
+          />
+        </div>
+      ) : (
+        <>
       {/* 3. Three Colorful Categories */}
       <div className="hub-categories-grid">
         {/* Category 1: Fundamentals */}
@@ -106,10 +154,10 @@ export const HubPage: React.FC<HubPageProps> = ({
             <span className="hub-card-badge">Level 1</span>
             <span className="hub-card-count">{level1Solved}/{level1.length} פוענחו</span>
           </div>
-          <h3>🟢 Fundamentals</h3>
-          <p>אלגוריתמיקה, לוגיקה בסיסית, אינדקסים, תנאים ומניפולציות מחרוזת.</p>
+          <h3>🟢 Real-World Logic</h3>
+          <p>באגים לוגיים וקצה אמיתיים מתוך פרויקטי Python מובילים (BugsInPy).</p>
           <div className="hub-card-footer">
-            <span>15 אתגרים</span>
+            <span>{level1.length} אתגרים</span>
             <span className="hub-arrow">{selectedLevel === 1 ? "▼ נבחר" : "בחר ➔"}</span>
           </div>
         </div>
@@ -255,6 +303,8 @@ export const HubPage: React.FC<HubPageProps> = ({
           </div>
         </div>
       </div>
+      </>
+      )}
     </div>
   );
 };

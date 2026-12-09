@@ -30,6 +30,10 @@ export async function signInWithGithub(): Promise<void> {
     alert("אימות GitHub מצריך הגדרת משתני סביבה מתאימים.");
     return;
   }
+  // Preserve current hash route (e.g. #/report/:id or #/assess/:token) across OAuth redirect
+  if (window.location.hash) {
+    sessionStorage.setItem("codereview_oauth_redirect_hash", window.location.hash);
+  }
   const { error } = await supabase.auth.signInWithOAuth({
     provider: "github",
     options: {

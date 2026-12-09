@@ -1,12 +1,16 @@
 // ============================================================================
-// CodeReview Arena - Main Application Controller (v2.0)
-// Flow: Gatekeeper (LoginPage) -> Hub / Tracks -> PR Diff Workspace + Follow-up
+// CodeReview Arena - Main Application Controller (v2.0 - Sprint 2)
+// Features: Hash Routing (#/report/:id), Interview Tracks, Exam Lockdown Mode,
+// PR Diff Workspace, 4-Metric Rubric & AI Follow-up Q&A
 // ============================================================================
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { LoginPage } from "./pages/LoginPage";
 import { HubPage } from "./pages/HubPage";
+import { ReportPage } from "./pages/ReportPage";
 import { Workspace } from "./components/Workspace";
+import { useExamLockdown } from "./hooks/useExamLockdown";
+import { formatCountdown, parseReportHash } from "./utils/lockdownUtils";
 import {
   ChallengeMetadata,
   ChallengeDetail,
@@ -15,10 +19,13 @@ import {
   SolvedRecord,
   AuthUser,
   ReportLanguage,
+  ReviewMode,
+  InterviewTrack,
 } from "./types";
 import {
   fetchChallenges,
   fetchChallenge,
+  fetchTracks,
   submitReview,
   submitFollowUp,
 } from "./services/api";
@@ -34,13 +41,20 @@ const STORAGE_SOLVED_KEY = "codereview_arena_solved_map";
 
 export function App() {
   const [challenges, setChallenges] = useState<ChallengeMetadata[]>([]);
+  const [tracks, setTracks] = useState<InterviewTrack[]>([]);
   const [currentChallenge, setCurrentChallenge] = useState<ChallengeDetail | null>(null);
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
   const [isLoadingChallenges, setIsLoadingChallenges] = useState(true);
   const [isLoadingDetail, setIsLoadingDetail] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Review, Rubric & Follow-up State
+  // Hash Route for Shareable Scorecard (#/report/:id)
+  const [reportId, setReportId] = useState<string | null>(() =>
+    parseReportHash(window.location.hash)
+  );
+
+  // Review, Mode, Rubric & Follow-up State
+  const [reviewMode, setReviewMode] = useState<ReviewMode>("practice");
   const [comments, setComments] = useState<UserComment[]>([]);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [evaluationResponse, setEvaluationResponse] = useState<SubmitReviewResponse | null>(null);
@@ -53,7 +67,6 @@ export function App() {
   const [isAuthChecking, setIsAuthChecking] = useState(true);
   const [isGuestMode, setIsGuestMode] = useState(false);
 
-  // Solved Map from LocalStorage
   const [solvedMap, setSolvedMap] = useState<Record<string, SolvedRecord>>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_SOLVED_KEY);
@@ -62,6 +75,21 @@ export function App() {
       return {};
     }
   });
+
+  // Restore saved OAuth redirect hash & listen to hashchange
+  useEffect(() => {
+    const savedHash = sessionStorage.getItem("codereview_oauth_redirect_hash");
+    if (savedHash && !window.location.hash) {
+      sessionStorage.removeItem("codereview_oauth_redirect_hash");
+      window.location.hash = savedHash;
+    }
+
+    const onHashChange = () => {
+      setReportId(parseReportHash(window.location.hash));
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
 
   useEffect(() => {
     getCurrentUser()
@@ -81,8 +109,12 @@ export function App() {
       setIsLoadingChallenges(true);
       setError(null);
       try {
-        const list = await fetchChallenges();
+        const [list, trackList] = await Promise.all([
+          fetchChallenges(),
+          fetchTracks().catch(() => []),
+        ]);
         setChallenges(list);
+        setTracks(trackList);
       } catch (err: any) {
         setError(err.message || "Failed to load challenges from API");
       } finally {
@@ -92,49 +124,11 @@ export function App() {
     init();
   }, []);
 
-  const handleSelectChallenge = async (slug: string) => {
-    setSelectedSlug(slug);
-    setIsLoadingDetail(true);
-    setComments([]);
-    setEvaluationResponse(null);
-    setShowFollowUpModal(false);
+  const telemetryRef = useRef<any>({});
 
-    try {
-      const detail = await fetchChallenge(slug);
-      setCurrentChallenge(detail);
-      localStorage.setItem("codereview_last_slug", slug);
-    } catch (err: any) {
-      setError(err.message || `Failed to load challenge ${slug}`);
-    } finally {
-      setIsLoadingDetail(false);
-    }
-  };
-
-  const handleBackToHub = () => {
-    setSelectedSlug(null);
-    setCurrentChallenge(null);
-    setComments([]);
-    setEvaluationResponse(null);
-    setShowFollowUpModal(false);
-  };
-
-  const handleSaveComment = (newComment: UserComment) => {
-    setComments((prev) => {
-      const filtered = prev.filter(
-        (c) => !(c.line_number === newComment.line_number && c.file_path === newComment.file_path)
-      );
-      return [...filtered, newComment].sort((a, b) => a.line_number - b.line_number);
-    });
-  };
-
-  const handleDeleteComment = (lineNumber: number, filePath?: string) => {
-    setComments((prev) =>
-      prev.filter((c) => !(c.line_number === lineNumber && (!filePath || c.file_path === filePath)))
-    );
-  };
-
-  const handleSubmitReview = async () => {
-    if (!currentChallenge || comments.length === 0 || isSubmitting) return;
+  const handleSubmitReviewRef = useCallback(async () => {
+    if (!currentChallenge || isSubmitting) return;
+    if (comments.length === 0 && reviewMode !== "interview") return;
 
     setIsSubmitting(true);
     setError(null);
@@ -144,8 +138,9 @@ export function App() {
       const result = await submitReview(currentChallenge.slug, comments, {
         userId: authUser?.id,
         authToken: token,
-        mode: "practice",
+        mode: reviewMode,
         reportLanguage,
+        integrityTelemetry: telemetryRef.current,
       });
       setEvaluationResponse(result);
 
@@ -173,6 +168,60 @@ export function App() {
     } finally {
       setIsSubmitting(false);
     }
+  }, [currentChallenge, comments, isSubmitting, authUser, reviewMode, reportLanguage, solvedMap]);
+
+  const lockdownEnabled = Boolean(selectedSlug && currentChallenge && reviewMode === "interview" && !evaluationResponse);
+  const lockdown = useExamLockdown({
+    enabled: lockdownEnabled,
+    durationSeconds: 20 * 60,
+    onTimeExpired: () => {
+      handleSubmitReviewRef();
+    },
+  });
+  telemetryRef.current = lockdown.telemetry;
+
+  const handleSelectChallenge = async (slug: string, interviewMode = false) => {
+    setSelectedSlug(slug);
+    setReviewMode(interviewMode ? "interview" : "practice");
+    setIsLoadingDetail(true);
+    setComments([]);
+    setEvaluationResponse(null);
+    setShowFollowUpModal(false);
+
+    try {
+      const detail = await fetchChallenge(slug);
+      setCurrentChallenge(detail);
+      localStorage.setItem("codereview_last_slug", slug);
+    } catch (err: any) {
+      setError(err.message || `Failed to load challenge ${slug}`);
+    } finally {
+      setIsLoadingDetail(false);
+    }
+  };
+
+  const handleBackToHub = () => {
+    lockdown.exitFullscreen();
+    setReviewMode("practice");
+    setSelectedSlug(null);
+    setCurrentChallenge(null);
+    setComments([]);
+    setEvaluationResponse(null);
+    setShowFollowUpModal(false);
+  };
+
+  const handleSaveComment = (newComment: UserComment) => {
+    setComments((prev) => {
+      const filtered = prev.filter(
+        (c) => !(c.line_number === newComment.line_number && c.file_path === newComment.file_path)
+      );
+      return [...filtered, newComment].sort((a, b) => a.line_number - b.line_number);
+    });
+  };
+
+  const handleDeleteComment = (lineNumber: number, filePath?: string) => {
+    setComments((prev) =>
+      prev.filter((c) => !(c.line_number === lineNumber && (!filePath || c.file_path === filePath)))
+    );
   };
 
   const handleSubmitFollowUp = async (answers: { question: string; answer: string }[]) => {
@@ -217,7 +266,12 @@ export function App() {
     if (!currentChallenge || challenges.length === 0) return;
     const currentIndex = challenges.findIndex((c) => c.slug === currentChallenge.slug);
     const nextIndex = (currentIndex + 1) % challenges.length;
-    handleSelectChallenge(challenges[nextIndex].slug);
+    handleSelectChallenge(challenges[nextIndex].slug, false);
+  };
+
+  const handleOpenReport = (submissionId: string) => {
+    lockdown.exitFullscreen();
+    window.location.hash = `#/report/${submissionId}`;
   };
 
   const handleSignOut = async () => {
@@ -230,6 +284,19 @@ export function App() {
       setCurrentChallenge(null);
     }
   };
+
+  // Shareable Candidate Scorecard view works directly via #/report/:id
+  if (reportId) {
+    return (
+      <ReportPage
+        submissionId={reportId}
+        onBackHome={() => {
+          window.location.hash = "";
+          setReportId(null);
+        }}
+      />
+    );
+  }
 
   if (isAuthChecking || isLoadingChallenges) {
     return (
@@ -248,6 +315,45 @@ export function App() {
       />
     );
   }
+
+  const lockdownBanner = lockdownEnabled ? (
+    <div
+      style={{
+        display: "flex",
+        justifyContent: "space-between",
+        alignItems: "center",
+        padding: "6px 16px",
+        background: lockdown.warningMessage ? "rgba(239,68,68,0.22)" : "rgba(245,158,11,0.16)",
+        borderBottom: "1px solid rgba(245,158,11,0.4)",
+        color: "#fde68a",
+        fontSize: "12.5px",
+      }}
+    >
+      <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+        <strong>🔒 Interview Lockdown Mode</strong>
+        <span>⏱️ נותר זמן: <strong>{formatCountdown(lockdown.secondsLeft)}</strong></span>
+        {lockdown.warningMessage && <span style={{ color: "#fca5a5" }}>{lockdown.warningMessage}</span>}
+      </div>
+      <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+        {!lockdown.isFullscreen && (
+          <button
+            onClick={lockdown.enterFullscreen}
+            style={{
+              padding: "3px 8px",
+              borderRadius: "4px",
+              border: "1px solid #fbbf24",
+              background: "transparent",
+              color: "#fde68a",
+              cursor: "pointer",
+              fontSize: "11px",
+            }}
+          >
+            חזור למסך מלא
+          </button>
+        )}
+      </div>
+    </div>
+  ) : null;
 
   return (
     <div className="cr-app-container">
@@ -278,16 +384,25 @@ export function App() {
             isSubmittingFollowUp={isSubmittingFollowUp}
             onSubmitFollowUp={handleSubmitFollowUp}
             onSkipFollowUp={() => setShowFollowUpModal(false)}
+            mode={reviewMode}
+            onToggleInterviewMode={() =>
+              setReviewMode((m) => (m === "interview" ? "practice" : "interview"))
+            }
+            lockdownBanner={lockdownBanner}
+            lockdownNoPaste={lockdownEnabled}
+            telemetry={lockdown.telemetry}
+            onOpenReport={handleOpenReport}
             onBackToHub={handleBackToHub}
             onSaveComment={handleSaveComment}
             onDeleteComment={handleDeleteComment}
-            onSubmitReview={handleSubmitReview}
+            onSubmitReview={handleSubmitReviewRef}
             onNextChallenge={handleNextChallenge}
           />
         )
       ) : (
         <HubPage
           challenges={challenges}
+          tracks={tracks}
           solvedMap={solvedMap}
           authUser={authUser}
           onSelectChallenge={handleSelectChallenge}

@@ -10,6 +10,7 @@ import { getSupabase } from "./db/client";
 import { rateLimiter } from "./middleware/rate_limiter";
 import challengesRouter from "./routes/challenges";
 import submissionsRouter from "./routes/submissions";
+import tracksRouter from "./routes/tracks";
 
 const app = new Hono<{ Bindings: Bindings }>();
 
@@ -46,6 +47,7 @@ app.use("/api/challenges/:id/submit", rateLimiter({ windowMs: 5 * 60 * 1000, max
 app.route("/api/challenges", challengesRouter);
 app.route("/challenges", challengesRouter); // Backwards compatibility
 app.route("/api/submissions", submissionsRouter);
+app.route("/api/tracks", tracksRouter);
 
 // 5. Full 4-way integration test endpoint (Frontend -> Worker -> Supabase -> Gemini)
 app.get("/api/test-integration", async (c) => {
