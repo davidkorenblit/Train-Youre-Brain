@@ -1,8 +1,7 @@
 // ============================================================================
-// CodeReview Arena - Shared Backend TypeScript Types
+// CodeReview Arena - Shared Backend TypeScript Types (v2.0)
 // ============================================================================
 
-// Cloudflare Worker runtime environment bindings
 export type Bindings = {
   SUPABASE_URL: string;
   SUPABASE_PUBLISHABLE_KEY: string;
@@ -11,40 +10,84 @@ export type Bindings = {
   GEMINI_MODEL?: string;
 };
 
-// Single line comment submitted by a developer reviewing code
+export type ReportLanguage = "he" | "en";
+export type ReviewMode = "practice" | "interview" | "assessment";
+export type HireSignal = "Strong Hire" | "Hire" | "Leaning No" | "No Hire";
+export type SeniorityEstimate = "Junior" | "Mid-Level" | "Senior" | "Staff+";
+
+export interface PRFile {
+  path: string;
+  language: string;
+  base_code?: string;
+  buggy_code: string;
+  fixed_code?: string;
+}
+
 export interface UserComment {
+  file_path?: string;
   line_number: number;
   severity: "Critical" | "High" | "Medium" | "Low";
   comment: string;
   suggested_fix?: string;
 }
 
-// Reference bug from golden_bugs stored in Supabase
 export interface GoldenBug {
+  file_path?: string;
   line_number: number;
   severity: string;
   bug_description: string;
   suggested_fix?: string;
 }
 
-// Strict AI Judge evaluation output
-export interface ReviewEvaluation {
-  score: number;                     // Weighted score between 0 and 100
-  true_positives: string[];          // Real bugs accurately identified
-  false_positives: string[];         // False alarms or noise that reduced score
-  false_negatives: string[];         // Real bugs that were missed
-  snr_rating: "Excellent" | "Good" | "Needs Improvement"; // Signal to Noise ratio
-  ai_feedback: string;               // Constructive feedback written in Hebrew
-  suggested_fix_review: string;      // Evaluation of user proposed fixes in Hebrew
+export interface RubricScores {
+  bug_detection: number;
+  signal_to_noise: number;
+  solution_quality: number;
+  communication: number;
+  hire_signal: HireSignal;
+  seniority_estimate: SeniorityEstimate;
 }
 
-// Payload sent to POST /api/challenges/:id/submit
+export interface FollowUpQA {
+  question: string;
+  answer: string;
+  ai_note?: string;
+}
+
+export interface IntegrityTelemetry {
+  duration_sec?: number;
+  tab_switches?: number;
+  fullscreen_exits?: number;
+  copy_paste_attempts?: number;
+}
+
+export interface ReviewEvaluation {
+  score: number;
+  true_positives: string[];
+  false_positives: string[];
+  false_negatives: string[];
+  snr_rating: "Excellent" | "Good" | "Needs Improvement";
+  ai_feedback: string;
+  suggested_fix_review: string;
+  rubric: RubricScores;
+  followup_questions: string[];
+  followup_summary?: string;
+  report_language: ReportLanguage;
+}
+
 export interface SubmitReviewPayload {
   comments: UserComment[];
   user_id?: string;
+  mode?: ReviewMode;
+  report_language?: ReportLanguage;
+  integrity_telemetry?: IntegrityTelemetry;
 }
 
-// Response returned after a review is evaluated
+export interface SubmitFollowUpPayload {
+  answers: { question: string; answer: string }[];
+  report_language?: ReportLanguage;
+}
+
 export interface SubmitReviewResponse {
   submission_id: string;
   challenge_id: string;
