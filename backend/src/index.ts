@@ -11,6 +11,7 @@ import { rateLimiter } from "./middleware/rate_limiter";
 import challengesRouter from "./routes/challenges";
 import submissionsRouter from "./routes/submissions";
 import tracksRouter from "./routes/tracks";
+import { adminRouter, analyticsRouter } from "./routes/admin";
 
 const app = new Hono<{ Bindings: Bindings }>();
 
@@ -40,14 +41,18 @@ app.get("/health", (c) => {
   });
 });
 
-// 3. Rate limiter middleware: protects AI submission endpoint from abuse (15 submissions / 5 min per IP)
+// 3. Rate limiter middleware
 app.use("/api/challenges/:id/submit", rateLimiter({ windowMs: 5 * 60 * 1000, max: 15 }));
+app.use("/api/admin/login", rateLimiter({ windowMs: 15 * 60 * 1000, max: 5 }));
+app.use("/api/analytics/event", rateLimiter({ windowMs: 60 * 1000, max: 60 }));
 
 // 4. Mount primary route modules
 app.route("/api/challenges", challengesRouter);
 app.route("/challenges", challengesRouter); // Backwards compatibility
 app.route("/api/submissions", submissionsRouter);
 app.route("/api/tracks", tracksRouter);
+app.route("/api/admin", adminRouter);
+app.route("/api/analytics", analyticsRouter);
 
 // 5. Full 4-way integration test endpoint (Frontend -> Worker -> Supabase -> Gemini)
 app.get("/api/test-integration", async (c) => {

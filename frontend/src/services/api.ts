@@ -135,3 +135,71 @@ export async function fetchTracks(): Promise<InterviewTrack[]> {
   const data = await res.json();
   return data.tracks || [];
 }
+
+function getAnonymousSessionId(): string {
+  const key = "codereview_anon_session";
+  let sid = sessionStorage.getItem(key);
+  if (!sid) {
+    sid = crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    sessionStorage.setItem(key, sid);
+  }
+  return sid;
+}
+
+export function trackAnalyticsEvent(
+  eventType: "page_view" | "challenge_open" | "review_submit" | "followup_submit" | "api_error",
+  details?: { path?: string; challenge_slug?: string; meta?: Record<string, any> },
+  authToken?: string | null
+): void {
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (authToken) headers["Authorization"] = `Bearer ${authToken}`;
+  fetch(`${BACKEND_URL}/api/analytics/event`, {
+    method: "POST",
+    headers,
+    body: JSON.stringify({
+      event_type: eventType,
+      session_id: getAnonymousSessionId(),
+      path: details?.path || window.location.hash || "#/",
+      challenge_slug: details?.challenge_slug,
+      referrer: document.referrer || undefined,
+      meta: details?.meta || {},
+    }),
+  }).catch(() => {});
+}
+
+export async function adminLogin(
+  username: string,
+  password: string,
+  githubJwt: string
+): Promise<{ admin_token: string; expires_in: number }> {
+  const res = await fetch(`${BACKEND_URL}/api/admin/login`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${githubJwt}`,
+    },
+    body: JSON.stringify({ username, password }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.error || `HTTP ${res.status}: Admin login failed`);
+  }
+  return data;
+}
+
+export async function fetchAdminAnalytics(
+  githubJwt: string,
+  adminSessionToken: string
+): Promise<any> {
+  const res = await fetch(`${BACKEND_URL}/api/admin/analytics`, {
+    headers: {
+      Authorization: `Bearer ${githubJwt}`,
+      "X-Admin-Session": adminSessionToken,
+    },
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    throw new Error(data.error || `HTTP ${res.status}: Failed to fetch admin analytics`);
+  }
+  return data;
+}

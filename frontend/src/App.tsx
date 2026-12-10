@@ -8,6 +8,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { LoginPage } from "./pages/LoginPage";
 import { HubPage } from "./pages/HubPage";
 import { ReportPage } from "./pages/ReportPage";
+import { AdminPage } from "./pages/AdminPage";
 import { Workspace } from "./components/Workspace";
 import { useExamLockdown } from "./hooks/useExamLockdown";
 import { formatCountdown, parseReportHash } from "./utils/lockdownUtils";
@@ -28,6 +29,7 @@ import {
   fetchTracks,
   submitReview,
   submitFollowUp,
+  trackAnalyticsEvent,
 } from "./services/api";
 import {
   signInWithGithub,
@@ -48,9 +50,12 @@ export function App() {
   const [isLoadingDetail, setIsLoadingDetail] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Hash Route for Shareable Scorecard (#/report/:id)
+  // Hash Routes (#/report/:id and #/admin)
   const [reportId, setReportId] = useState<string | null>(() =>
     parseReportHash(window.location.hash)
+  );
+  const [isAdminRoute, setIsAdminRoute] = useState<boolean>(
+    () => window.location.hash === "#/admin"
   );
 
   // Review, Mode, Rubric & Follow-up State
@@ -86,8 +91,10 @@ export function App() {
 
     const onHashChange = () => {
       setReportId(parseReportHash(window.location.hash));
+      setIsAdminRoute(window.location.hash === "#/admin");
     };
     window.addEventListener("hashchange", onHashChange);
+    trackAnalyticsEvent("page_view", { path: window.location.hash || "#/" });
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
 
@@ -192,6 +199,7 @@ export function App() {
       const detail = await fetchChallenge(slug);
       setCurrentChallenge(detail);
       localStorage.setItem("codereview_last_slug", slug);
+      trackAnalyticsEvent("challenge_open", { challenge_slug: slug });
     } catch (err: any) {
       setError(err.message || `Failed to load challenge ${slug}`);
     } finally {
@@ -284,6 +292,21 @@ export function App() {
       setCurrentChallenge(null);
     }
   };
+
+  // Admin Dashboard Route (#/admin)
+  if (isAdminRoute) {
+    return (
+      <AdminPage
+        authUser={authUser}
+        onLoginWithGithub={signInWithGithub}
+        onBackHome={() => {
+          window.location.hash = "";
+          setIsAdminRoute(false);
+        }}
+        onOpenReport={handleOpenReport}
+      />
+    );
+  }
 
   // Shareable Candidate Scorecard view works directly via #/report/:id
   if (reportId) {
@@ -387,6 +410,10 @@ export function App() {
           tracks={tracks}
           solvedMap={solvedMap}
           authUser={authUser}
+          showAdminLink={authUser?.username?.toLowerCase() === "davidkorenblit"}
+          onOpenAdmin={() => {
+            window.location.hash = "#/admin";
+          }}
           onSelectChallenge={handleSelectChallenge}
           onSignOut={handleSignOut}
           onLoginWithGithub={signInWithGithub}

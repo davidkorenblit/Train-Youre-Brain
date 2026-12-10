@@ -8,6 +8,8 @@ export type Bindings = {
   SUPABASE_SECRET_KEY?: string;
   GEMINI_API_KEY: string;
   GEMINI_MODEL?: string;
+  ADMIN_GITHUB_USERNAME?: string;
+  ADMIN_SESSION_SECRET?: string;
 };
 
 export type ReportLanguage = "he" | "en";
