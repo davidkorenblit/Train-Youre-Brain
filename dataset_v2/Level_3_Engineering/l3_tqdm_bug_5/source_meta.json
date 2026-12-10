@@ -1,0 +1,17 @@
+{
+  "title": "tqdm: _tqdm.py (module)",
+  "slug": "l3_tqdm_bug_5",
+  "level": 3,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "tqdm/tqdm",
+  "file_path": "tqdm/_tqdm.py",
+  "buggy_commit": "19b08ab34fdbfa0275bc5cb2430436c724c7e759",
+  "fixed_commit": "4f340697af69b71850aad496387c9c5aa1904136",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "symbols": [],
+  "buggy_lines": 95,
+  "fixed_lines": 96
+}

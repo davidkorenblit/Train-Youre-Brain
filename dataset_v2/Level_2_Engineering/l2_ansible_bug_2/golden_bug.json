@@ -1,6 +1,0 @@
-{
-  "line_number": 36,
-  "severity": "High",
-  "bug_description": "Real-world bug in ansible (lib/ansible/utils/version.py): Fix SemanticVersion comparison (#69395).",
-  "suggested_fix": "Ground-truth fix from commit 5b9418c0: replace `def __gt__(self, other): | return not self.__lt__(other) | return self.__gt__(other) or self.__eq__(other)` with `def __gt__(self, other): | return not self.__le__(other) | return not self.__lt__(other)`."
-}

@@ -28,7 +28,7 @@ export interface ChallengeMetadata {
   id: string;
   title: string;
   slug: string;
-  level: 1 | 2 | 3;
+  level: 1 | 2 | 3 | 4;
   language: string;
   context_prompt: string;
   tags?: string[];

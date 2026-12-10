@@ -1,0 +1,6 @@
+{
+  "line_number": 4,
+  "severity": "High",
+  "bug_description": "Real-world bug in thefuck (thefuck/shells/fish.py): Support aliases with equal sign (#808).",
+  "suggested_fix": "Ground-truth fix from commit 8db3cf60: replace `alias_out = proc.stdout.read().decode('utf-8').strip().split('\\n') | for alias in alias_out: | name, value = alias.replace('alias ', '', 1).split(' ', 1)` with `alias_out = proc.stdout.read().decode('utf-8').strip() | if not alias_out: | return aliases`."
+}

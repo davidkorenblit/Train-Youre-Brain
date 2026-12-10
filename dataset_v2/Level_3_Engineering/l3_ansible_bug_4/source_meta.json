@@ -1,0 +1,21 @@
+{
+  "title": "ansible: collectionsearch.py (_ensure_default_collection)",
+  "slug": "l3_ansible_bug_4",
+  "level": 3,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "ansible/ansible",
+  "file_path": "lib/ansible/playbook/collectionsearch.py",
+  "buggy_commit": "d91658ec0c8434c82c3ef98bfe9eb4e1027a43a3",
+  "fixed_commit": "18a66e291dad71128a32d662aa808213acefe0e9",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "symbols": [
+    "_ensure_default_collection",
+    "CollectionSearch",
+    "_load_collections"
+  ],
+  "buggy_lines": 44,
+  "fixed_lines": 58
+}

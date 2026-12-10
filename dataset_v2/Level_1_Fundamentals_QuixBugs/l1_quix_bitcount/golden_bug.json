@@ -1,0 +1,6 @@
+{
+  "line_number": 4,
+  "severity": "Medium",
+  "bug_description": "Classic algorithmic defect in `bitcount` on line 4: `n ^= n - 1` produces incorrect output.",
+  "suggested_fix": "Ground-truth QuixBugs fix: replace `n ^= n - 1` with `n &= n - 1`."
+}

@@ -1,0 +1,16 @@
+{
+  "title": "0/1 Knapsack Dynamic Programming",
+  "slug": "l1_quix_knapsack",
+  "level": 1,
+  "language": "python",
+  "source": "QuixBugs",
+  "repo": "jkoppel/QuixBugs",
+  "file_path": "python_programs/knapsack.py",
+  "buggy_commit": "QuixBugs-master",
+  "fixed_commit": "QuixBugs-correct",
+  "symbols": [
+    "knapsack"
+  ],
+  "buggy_lines": 17,
+  "fixed_lines": 17
+}

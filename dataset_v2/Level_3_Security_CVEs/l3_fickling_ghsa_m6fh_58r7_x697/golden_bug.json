@@ -1,6 +1,0 @@
-{
-  "line_number": 19,
-  "severity": "High",
-  "bug_description": "[GHSA-m6fh-58r7-x697 / CWE-184] Fickling safety checks can miss dangerous standard-library imports.",
-  "suggested_fix": "Ground-truth fix from commit e8408615: replace `(missing logic/check)` with `\"_posixsubprocess\", | \"site\", | \"atexit\",`."
-}

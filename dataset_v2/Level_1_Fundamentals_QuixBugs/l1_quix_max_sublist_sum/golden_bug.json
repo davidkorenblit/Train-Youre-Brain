@@ -1,0 +1,6 @@
+{
+  "line_number": 6,
+  "severity": "Medium",
+  "bug_description": "Classic algorithmic defect in `max_sublist_sum` on line 6: `max_ending_here = max_ending_here + x` produces incorrect output.",
+  "suggested_fix": "Ground-truth QuixBugs fix: replace `max_ending_here = max_ending_here + x` with `max_ending_here = max(0, max_ending_here + x)`."
+}

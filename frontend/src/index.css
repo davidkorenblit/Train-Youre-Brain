@@ -98,8 +98,9 @@ select:focus-visible {
   flex-shrink: 0;
 }
 .status-dot.level-1 { background: var(--status-green); }
-.status-dot.level-2 { background: var(--status-amber); }
-.status-dot.level-3 { background: var(--status-red); }
+.status-dot.level-2 { background: #38bdf8; }
+.status-dot.level-3 { background: var(--status-amber); }
+.status-dot.level-4 { background: var(--status-red); }
 .status-dot.muted { background: var(--text-dim); }
 
 /* ============================================================================

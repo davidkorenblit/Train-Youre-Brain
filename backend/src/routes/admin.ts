@@ -232,6 +232,7 @@ adminRouter.get("/analytics", async (c) => {
       1: { count: 0, totalScore: 0 },
       2: { count: 0, totalScore: 0 },
       3: { count: 0, totalScore: 0 },
+      4: { count: 0, totalScore: 0 },
     };
     for (const sub of submissions as any[]) {
       const lvl = sub.challenges?.level;
@@ -272,7 +273,7 @@ adminRouter.get("/analytics", async (c) => {
         avg_score: avgScore,
         interview_mode_submissions: interviewModeCount,
         followup_completed: followupCompletedCount,
-        level_breakdown: [1, 2, 3].map((lvl) => ({
+        level_breakdown: [1, 2, 3, 4].map((lvl) => ({
           level: lvl,
           submissions: byLevel[lvl].count,
           avg_score: byLevel[lvl].count > 0 ? Math.round(byLevel[lvl].totalScore / byLevel[lvl].count) : 0,

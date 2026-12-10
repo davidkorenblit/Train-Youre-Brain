@@ -1,0 +1,21 @@
+{
+  "title": "fastapi: utils.py (generate_operation_summary)",
+  "slug": "l2_fastapi_bug_4",
+  "level": 2,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "tiangolo/fastapi",
+  "file_path": "fastapi/openapi/utils.py",
+  "buggy_commit": "7ccd81f70653857bd8f3a15ee946aa3fb0edc2cb",
+  "fixed_commit": "74c4d1c1dbe6bfdb05d6e4fc767ffe062398f0a3",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "symbols": [
+    "generate_operation_summary",
+    "get_openapi_operation_metadata",
+    "get_openapi_path"
+  ],
+  "buggy_lines": 95,
+  "fixed_lines": 97
+}

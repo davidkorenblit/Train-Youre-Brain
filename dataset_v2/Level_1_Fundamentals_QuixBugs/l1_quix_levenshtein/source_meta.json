@@ -1,0 +1,16 @@
+{
+  "title": "Levenshtein Edit Distance",
+  "slug": "l1_quix_levenshtein",
+  "level": 1,
+  "language": "python",
+  "source": "QuixBugs",
+  "repo": "jkoppel/QuixBugs",
+  "file_path": "python_programs/levenshtein.py",
+  "buggy_commit": "QuixBugs-master",
+  "fixed_commit": "QuixBugs-correct",
+  "symbols": [
+    "levenshtein"
+  ],
+  "buggy_lines": 13,
+  "fixed_lines": 13
+}

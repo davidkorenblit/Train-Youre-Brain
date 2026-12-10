@@ -1,0 +1,22 @@
+{
+  "title": "tqdm: __init__.py (DummyTqdmFile)",
+  "slug": "l2_tqdm_bug_1",
+  "level": 2,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "tqdm/tqdm",
+  "file_path": "tqdm/contrib/__init__.py",
+  "buggy_commit": "8cc777fe8401a05d07f2c97e65d15e4460feab88",
+  "fixed_commit": "c0dcf39b046d1b4ff6de14ac99ad9a1b10487512",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "symbols": [
+    "DummyTqdmFile",
+    "tenumerate",
+    "_tzip",
+    "_tmap"
+  ],
+  "buggy_lines": 80,
+  "fixed_lines": 80
+}

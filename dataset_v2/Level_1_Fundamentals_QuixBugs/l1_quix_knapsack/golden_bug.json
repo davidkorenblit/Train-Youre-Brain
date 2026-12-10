@@ -1,0 +1,6 @@
+{
+  "line_number": 11,
+  "severity": "Medium",
+  "bug_description": "Classic algorithmic defect in `knapsack` on line 11: `if weight < j:` produces incorrect output.",
+  "suggested_fix": "Ground-truth QuixBugs fix: replace `if weight < j:` with `if weight <= j:`."
+}

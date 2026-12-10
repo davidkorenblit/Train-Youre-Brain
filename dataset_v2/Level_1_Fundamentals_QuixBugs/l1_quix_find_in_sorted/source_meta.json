@@ -1,0 +1,16 @@
+{
+  "title": "Binary Search in Sorted Array",
+  "slug": "l1_quix_find_in_sorted",
+  "level": 1,
+  "language": "python",
+  "source": "QuixBugs",
+  "repo": "jkoppel/QuixBugs",
+  "file_path": "python_programs/find_in_sorted.py",
+  "buggy_commit": "QuixBugs-master",
+  "fixed_commit": "QuixBugs-correct",
+  "symbols": [
+    "find_in_sorted"
+  ],
+  "buggy_lines": 13,
+  "fixed_lines": 13
+}

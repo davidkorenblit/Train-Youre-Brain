@@ -1,0 +1,6 @@
+{
+  "line_number": 9,
+  "severity": "Medium",
+  "bug_description": "Classic algorithmic defect in `find_in_sorted` on line 9: `return binsearch(mid, end)` produces incorrect output.",
+  "suggested_fix": "Ground-truth QuixBugs fix: replace `return binsearch(mid, end)` with `return binsearch(mid + 1, end)`."
+}

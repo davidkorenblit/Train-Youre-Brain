@@ -1,0 +1,20 @@
+{
+  "title": "luigi: parameter.py (TupleParameter)",
+  "slug": "l2_luigi_bug_3",
+  "level": 2,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "spotify/luigi",
+  "file_path": "luigi/parameter.py",
+  "buggy_commit": "a0f1db01ddab5b4b2bda3fbe58bad09a6d94a7b4",
+  "fixed_commit": "3a0bfbff69addfb3be1107adab3d4914bcae3e4b",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "symbols": [
+    "TupleParameter",
+    "parse"
+  ],
+  "buggy_lines": 53,
+  "fixed_lines": 53
+}

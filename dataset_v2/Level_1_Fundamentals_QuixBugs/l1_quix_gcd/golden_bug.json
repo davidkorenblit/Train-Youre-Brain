@@ -1,0 +1,6 @@
+{
+  "line_number": 5,
+  "severity": "Medium",
+  "bug_description": "Classic algorithmic defect in `gcd` on line 5: `return gcd(a % b, b)` produces incorrect output.",
+  "suggested_fix": "Ground-truth QuixBugs fix: replace `return gcd(a % b, b)` with `return gcd(b, a % b)`."
+}

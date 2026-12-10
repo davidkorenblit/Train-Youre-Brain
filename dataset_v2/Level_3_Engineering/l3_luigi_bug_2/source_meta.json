@@ -1,0 +1,22 @@
+{
+  "title": "luigi: beam_dataflow.py (__init__)",
+  "slug": "l3_luigi_bug_2",
+  "level": 3,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "spotify/luigi",
+  "file_path": "luigi/contrib/beam_dataflow.py",
+  "buggy_commit": "baa54c9f4f809692d62d4c3e4497161717c76550",
+  "fixed_commit": "24e85945ae39e5975491527e00c3f0f64b42ea6e",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "symbols": [
+    "__init__",
+    "dataflow_executable",
+    "args",
+    "before_run"
+  ],
+  "buggy_lines": 95,
+  "fixed_lines": 96
+}

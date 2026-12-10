@@ -1,0 +1,21 @@
+{
+  "title": "httpie: cli.py (KeyValueType)",
+  "slug": "l3_httpie_bug_5",
+  "level": 3,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "jakubroztocil/httpie",
+  "file_path": "httpie/cli.py",
+  "buggy_commit": "16df8848e81eefac830f407e4b985f42b52970da",
+  "fixed_commit": "90af1f742230831792d74d303d1e7ce56c96d4bd",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "symbols": [
+    "KeyValueType",
+    "__init__",
+    "__call__"
+  ],
+  "buggy_lines": 29,
+  "fixed_lines": 39
+}

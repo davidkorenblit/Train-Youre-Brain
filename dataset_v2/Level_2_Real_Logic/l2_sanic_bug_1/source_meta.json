@@ -1,0 +1,19 @@
+{
+  "title": "sanic: app.py (register_named_middleware)",
+  "slug": "l2_sanic_bug_1",
+  "level": 2,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "huge-success/sanic",
+  "file_path": "sanic/app.py",
+  "buggy_commit": "e7001b00747b659f7042b0534802b936ee8a53e0",
+  "fixed_commit": "44973125c15304b4262c51c78b5a86bd1daafa86",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "symbols": [
+    "register_named_middleware"
+  ],
+  "buggy_lines": 15,
+  "fixed_lines": 15
+}

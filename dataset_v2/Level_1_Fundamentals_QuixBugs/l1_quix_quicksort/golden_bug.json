@@ -1,0 +1,6 @@
+{
+  "line_number": 7,
+  "severity": "Medium",
+  "bug_description": "Classic algorithmic defect in `quicksort` on line 7: `greater = quicksort([x for x in arr[1:] if x > pivot])` produces incorrect output.",
+  "suggested_fix": "Ground-truth QuixBugs fix: replace `greater = quicksort([x for x in arr[1:] if x > pivot])` with `greater = quicksort([x for x in arr[1:] if x >= pivot])`."
+}

@@ -1,0 +1,19 @@
+{
+  "title": "ansible: distribution.py (parse_distribution_file_Debian)",
+  "slug": "l2_ansible_bug_3",
+  "level": 2,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "ansible/ansible",
+  "file_path": "lib/ansible/module_utils/facts/system/distribution.py",
+  "buggy_commit": "70219df9056ffb1e2766f572fbe71f7a1800c9f5",
+  "fixed_commit": "9d48884e36fb4fd9551f000b87d264383de74e75",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "symbols": [
+    "parse_distribution_file_Debian"
+  ],
+  "buggy_lines": 57,
+  "fixed_lines": 58
+}

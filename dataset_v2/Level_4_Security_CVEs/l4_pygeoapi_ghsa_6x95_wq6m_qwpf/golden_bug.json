@@ -1,0 +1,6 @@
+{
+  "line_number": 46,
+  "severity": "High",
+  "bug_description": "[GHSA-6x95-wq6m-qwpf / CWE-89, CWE-943] pygeoapi: SQL Injection in OGRProvider via unescaped attribute filter values and item identifiers.",
+  "suggested_fix": "Ground-truth fix from commit 4d465396: replace `map(lambda x: f'{x[0]} = \\'{x[1]}\\'', properties)` with `map(lambda x: f'{x[0]} = {sanitize_attribute_value(x[1])}', properties)  # noqa`."
+}

@@ -1,0 +1,22 @@
+{
+  "title": "PySnooper: pysnooper.py (get_write_function)",
+  "slug": "l2_pysnooper_bug_3",
+  "level": 2,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "cool-RR/PySnooper",
+  "file_path": "pysnooper/pysnooper.py",
+  "buggy_commit": "6e3d797be3fa0a746fb5b1b7c7fea78eb926c208",
+  "fixed_commit": "15555ed760000b049aff8fecc79d29339c1224c3",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "symbols": [
+    "get_write_function",
+    "snoop",
+    "decorate",
+    "write"
+  ],
+  "buggy_lines": 76,
+  "fixed_lines": 76
+}

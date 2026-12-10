@@ -1,6 +1,0 @@
-{
-  "line_number": 43,
-  "severity": "Medium",
-  "bug_description": "Real-world bug in cookiecutter (cookiecutter/prompt.py): Prevent click API v7.0 from showing choices when already.",
-  "suggested_fix": "Ground-truth fix from commit 7129d474: replace `prompt, type=click.Choice(choices), default=default` with `prompt, type=click.Choice(choices), default=default, show_choices=False`."
-}

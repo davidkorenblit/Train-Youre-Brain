@@ -1,0 +1,6 @@
+{
+  "line_number": 5,
+  "severity": "Medium",
+  "bug_description": "Classic algorithmic defect in `find_first_in_sorted` on line 5: `while lo <= hi:` produces incorrect output.",
+  "suggested_fix": "Ground-truth QuixBugs fix: replace `while lo <= hi:` with `while lo < hi:`."
+}

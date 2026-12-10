@@ -1,0 +1,21 @@
+{
+  "title": "django-cms: Security Audit (permissions.py)",
+  "slug": "l4_django_cms_ghsa_vwcw_r26r_22cc",
+  "level": 4,
+  "language": "python",
+  "source": "GHSA",
+  "repo": "django-cms/django-cms",
+  "file_path": "cms/utils/permissions.py",
+  "buggy_commit": "80be8078925f2ff61824b8dfc1622dc51c43f298",
+  "fixed_commit": "be0baa565572d82ca1290b22bb3ad5eb8129a347",
+  "ghsa_id": "GHSA-vwcw-r26r-22cc",
+  "cve_id": null,
+  "cwes": [
+    "CWE-269"
+  ],
+  "symbols": [
+    "get_subordinate_users"
+  ],
+  "buggy_lines": 62,
+  "fixed_lines": 73
+}

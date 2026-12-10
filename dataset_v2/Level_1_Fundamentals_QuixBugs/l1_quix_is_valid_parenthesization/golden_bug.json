@@ -1,0 +1,6 @@
+{
+  "line_number": 11,
+  "severity": "Medium",
+  "bug_description": "Classic algorithmic defect in `is_valid_parenthesization` on line 11: `return True` produces incorrect output.",
+  "suggested_fix": "Ground-truth QuixBugs fix: replace `return True` with `return depth == 0`."
+}

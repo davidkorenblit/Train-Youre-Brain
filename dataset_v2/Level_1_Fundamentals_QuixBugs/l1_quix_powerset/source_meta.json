@@ -1,0 +1,16 @@
+{
+  "title": "Generate Power Set of a List",
+  "slug": "l1_quix_powerset",
+  "level": 1,
+  "language": "python",
+  "source": "QuixBugs",
+  "repo": "jkoppel/QuixBugs",
+  "file_path": "python_programs/powerset.py",
+  "buggy_commit": "QuixBugs-master",
+  "fixed_commit": "QuixBugs-correct",
+  "symbols": [
+    "powerset"
+  ],
+  "buggy_lines": 7,
+  "fixed_lines": 7
+}

@@ -1,6 +1,0 @@
-{
-  "line_number": 27,
-  "severity": "High",
-  "bug_description": "[GHSA-vwcw-r26r-22cc / CWE-269] Delegated django CMS administrators can take over superuser accounts.",
-  "suggested_fix": "Ground-truth fix from commit be0baa56: replace `return qs | return get_user_model().objects.all() | return qs` with `Superusers are never subordinate to a non-superuser, no matter how many | permissions the latter holds. Otherwise a delegated administrator could | manage - and take over - a superuser account.`."
-}

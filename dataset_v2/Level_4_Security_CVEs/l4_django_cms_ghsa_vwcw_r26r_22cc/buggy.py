@@ -1,0 +1,62 @@
+def get_subordinate_users(user, site):
+    """
+    Returns users queryset, containing all subordinate users to given user
+    including users created by given user and not assigned to any page.
+
+    Not assigned users must be returned, because they shouldn't get lost, and
+    user should still have possibility to see them.
+
+    Only users created_by given user which are on the same, or lover level are
+    returned.
+
+    If user haves global permissions or is a superuser, then he can see all the
+    users.
+
+    This function is currently used in PagePermissionInlineAdminForm for limit
+    users in permission combobox.
+
+    Example:
+                              A,W                    level 0
+                            /    \
+                          user    B,GroupE           level 1
+                Z       /     \
+                      C,X     D,Y,W                  level 2
+
+        Rules: W was created by user, Z was created by user, but is not assigned
+        to any page.
+
+        Will return [user, C, X, D, Y, Z]. W was created by user, but is also
+        assigned to higher level.
+    """
+    from cms.utils.page_permissions import get_change_permissions_perm_tuples
+
+    try:
+        user_level = get_user_permission_level(user, site)
+    except NoPermissionsException:
+        # user has no Global or Page permissions.
+        # return only staff users created by user
+        # whose page permission record has no page attached.
+        qs = get_user_model().objects.distinct().filter(
+            Q(is_staff=True) & Q(pageuser__created_by=user) & Q(pagepermission__page=None)
+        )
+        qs = qs.exclude(pk=user.pk).exclude(groups__user__pk=user.pk)
+        return qs
+
+    if user_level == ROOT_USER_LEVEL:
+        return get_user_model().objects.all()
+
+    from cms.models import PermissionTuple
+    allow_list = Q()
+    for perm_tuple in get_change_permissions_perm_tuples(user, site, check_global=False):
+        allow_list |= PermissionTuple(perm_tuple).allow_list("pagepermission__page")
+
+    # normal query
+    qs = get_user_model().objects.distinct().filter(
+        Q(is_staff=True) & (
+            allow_list & Q(pagepermission__page__depth__gte=user_level)
+        ) | (
+            Q(pageuser__created_by=user) & Q(pagepermission__page=None)
+        )
+    )
+    qs = qs.exclude(pk=user.pk).exclude(groups__user__pk=user.pk)
+    return qs

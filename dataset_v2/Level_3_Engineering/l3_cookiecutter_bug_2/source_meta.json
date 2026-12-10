@@ -1,0 +1,22 @@
+{
+  "title": "cookiecutter: hooks.py (find_hook)",
+  "slug": "l3_cookiecutter_bug_2",
+  "level": 3,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "cookiecutter/cookiecutter",
+  "file_path": "cookiecutter/hooks.py",
+  "buggy_commit": "d7e7b28811e474e14d1bed747115e47dcdd15ba3",
+  "fixed_commit": "90434ff4ea4477941444f1e83313beb414838535",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "symbols": [
+    "find_hook",
+    "run_script",
+    "run_script_with_context",
+    "run_hook"
+  ],
+  "buggy_lines": 95,
+  "fixed_lines": 99
+}

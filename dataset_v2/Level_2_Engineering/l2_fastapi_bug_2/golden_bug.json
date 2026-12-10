@@ -1,6 +1,0 @@
-{
-  "line_number": 16,
-  "severity": "High",
-  "bug_description": "Real-world bug in fastapi (fastapi/routing.py): Fix dependency overrides in WebSockets (#1122).",
-  "suggested_fix": "Ground-truth fix from commit 02441ff0: replace `route = APIWebSocketRoute(path, endpoint=endpoint, name=name)` with `route = APIWebSocketRoute( | path, | endpoint=endpoint,`."
-}

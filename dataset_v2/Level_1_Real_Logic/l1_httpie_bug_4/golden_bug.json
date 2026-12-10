@@ -1,6 +1,0 @@
-{
-  "line_number": 33,
-  "severity": "Medium",
-  "bug_description": "Real-world bug in httpie (httpie/models.py): Fixed custom Host.",
-  "suggested_fix": "Ground-truth fix from commit 040d981f: replace `if 'Host' not in headers:` with `if 'Host' not in self._orig.headers:`."
-}

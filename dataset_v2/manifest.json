@@ -1,8 +1,328 @@
 [
   {
-    "title": "ansible: Fix support for Kali Linux detection (#69194)",
-    "slug": "l1_ansible_bug_3",
+    "title": "Binary Search: First Occurrence in Sorted Array",
+    "slug": "l1_quix_find_first_in_sorted",
     "level": 1,
+    "language": "python",
+    "source": "QuixBugs",
+    "repo": "jkoppel/QuixBugs",
+    "file_path": "python_programs/find_first_in_sorted.py",
+    "buggy_commit": "QuixBugs-master",
+    "fixed_commit": "QuixBugs-correct",
+    "symbols": [
+      "find_first_in_sorted"
+    ],
+    "buggy_lines": 17,
+    "fixed_lines": 17
+  },
+  {
+    "title": "Binary Search in Sorted Array",
+    "slug": "l1_quix_find_in_sorted",
+    "level": 1,
+    "language": "python",
+    "source": "QuixBugs",
+    "repo": "jkoppel/QuixBugs",
+    "file_path": "python_programs/find_in_sorted.py",
+    "buggy_commit": "QuixBugs-master",
+    "fixed_commit": "QuixBugs-correct",
+    "symbols": [
+      "find_in_sorted"
+    ],
+    "buggy_lines": 13,
+    "fixed_lines": 13
+  },
+  {
+    "title": "Quicksort Implementation",
+    "slug": "l1_quix_quicksort",
+    "level": 1,
+    "language": "python",
+    "source": "QuixBugs",
+    "repo": "jkoppel/QuixBugs",
+    "file_path": "python_programs/quicksort.py",
+    "buggy_commit": "QuixBugs-master",
+    "fixed_commit": "QuixBugs-correct",
+    "symbols": [
+      "quicksort"
+    ],
+    "buggy_lines": 8,
+    "fixed_lines": 8
+  },
+  {
+    "title": "Merge Sort Implementation",
+    "slug": "l1_quix_mergesort",
+    "level": 1,
+    "language": "python",
+    "source": "QuixBugs",
+    "repo": "jkoppel/QuixBugs",
+    "file_path": "python_programs/mergesort.py",
+    "buggy_commit": "QuixBugs-master",
+    "fixed_commit": "QuixBugs-correct",
+    "symbols": [
+      "mergesort"
+    ],
+    "buggy_lines": 22,
+    "fixed_lines": 22
+  },
+  {
+    "title": "Bucket Sort for Bounded Integers",
+    "slug": "l1_quix_bucketsort",
+    "level": 1,
+    "language": "python",
+    "source": "QuixBugs",
+    "repo": "jkoppel/QuixBugs",
+    "file_path": "python_programs/bucketsort.py",
+    "buggy_commit": "QuixBugs-master",
+    "fixed_commit": "QuixBugs-correct",
+    "symbols": [
+      "bucketsort"
+    ],
+    "buggy_lines": 10,
+    "fixed_lines": 10
+  },
+  {
+    "title": "Greatest Common Divisor (Euclidean Algorithm)",
+    "slug": "l1_quix_gcd",
+    "level": 1,
+    "language": "python",
+    "source": "QuixBugs",
+    "repo": "jkoppel/QuixBugs",
+    "file_path": "python_programs/gcd.py",
+    "buggy_commit": "QuixBugs-master",
+    "fixed_commit": "QuixBugs-correct",
+    "symbols": [
+      "gcd"
+    ],
+    "buggy_lines": 5,
+    "fixed_lines": 5
+  },
+  {
+    "title": "Count Set Bits (Hamming Weight)",
+    "slug": "l1_quix_bitcount",
+    "level": 1,
+    "language": "python",
+    "source": "QuixBugs",
+    "repo": "jkoppel/QuixBugs",
+    "file_path": "python_programs/bitcount.py",
+    "buggy_commit": "QuixBugs-master",
+    "fixed_commit": "QuixBugs-correct",
+    "symbols": [
+      "bitcount"
+    ],
+    "buggy_lines": 6,
+    "fixed_lines": 6
+  },
+  {
+    "title": "Flatten Nested Lists",
+    "slug": "l1_quix_flatten",
+    "level": 1,
+    "language": "python",
+    "source": "QuixBugs",
+    "repo": "jkoppel/QuixBugs",
+    "file_path": "python_programs/flatten.py",
+    "buggy_commit": "QuixBugs-master",
+    "fixed_commit": "QuixBugs-correct",
+    "symbols": [
+      "flatten"
+    ],
+    "buggy_lines": 7,
+    "fixed_lines": 7
+  },
+  {
+    "title": "Pascal's Triangle Generator",
+    "slug": "l1_quix_pascal",
+    "level": 1,
+    "language": "python",
+    "source": "QuixBugs",
+    "repo": "jkoppel/QuixBugs",
+    "file_path": "python_programs/pascal.py",
+    "buggy_commit": "QuixBugs-master",
+    "fixed_commit": "QuixBugs-correct",
+    "symbols": [
+      "pascal"
+    ],
+    "buggy_lines": 11,
+    "fixed_lines": 11
+  },
+  {
+    "title": "Generate Power Set of a List",
+    "slug": "l1_quix_powerset",
+    "level": 1,
+    "language": "python",
+    "source": "QuixBugs",
+    "repo": "jkoppel/QuixBugs",
+    "file_path": "python_programs/powerset.py",
+    "buggy_commit": "QuixBugs-master",
+    "fixed_commit": "QuixBugs-correct",
+    "symbols": [
+      "powerset"
+    ],
+    "buggy_lines": 7,
+    "fixed_lines": 7
+  },
+  {
+    "title": "Generate Strictly Increasing Subsequences",
+    "slug": "l1_quix_subsequences",
+    "level": 1,
+    "language": "python",
+    "source": "QuixBugs",
+    "repo": "jkoppel/QuixBugs",
+    "file_path": "python_programs/subsequences.py",
+    "buggy_commit": "QuixBugs-master",
+    "fixed_commit": "QuixBugs-correct",
+    "symbols": [
+      "subsequences"
+    ],
+    "buggy_lines": 11,
+    "fixed_lines": 11
+  },
+  {
+    "title": "Newton-Raphson Square Root Approximation",
+    "slug": "l1_quix_sqrt",
+    "level": 1,
+    "language": "python",
+    "source": "QuixBugs",
+    "repo": "jkoppel/QuixBugs",
+    "file_path": "python_programs/sqrt.py",
+    "buggy_commit": "QuixBugs-master",
+    "fixed_commit": "QuixBugs-correct",
+    "symbols": [
+      "sqrt"
+    ],
+    "buggy_lines": 5,
+    "fixed_lines": 5
+  },
+  {
+    "title": "Valid Parentheses Checker",
+    "slug": "l1_quix_is_valid_parenthesization",
+    "level": 1,
+    "language": "python",
+    "source": "QuixBugs",
+    "repo": "jkoppel/QuixBugs",
+    "file_path": "python_programs/is_valid_parenthesization.py",
+    "buggy_commit": "QuixBugs-master",
+    "fixed_commit": "QuixBugs-correct",
+    "symbols": [
+      "is_valid_parenthesization"
+    ],
+    "buggy_lines": 11,
+    "fixed_lines": 11
+  },
+  {
+    "title": "Maximum Contiguous Subarray Sum (Kadane)",
+    "slug": "l1_quix_max_sublist_sum",
+    "level": 1,
+    "language": "python",
+    "source": "QuixBugs",
+    "repo": "jkoppel/QuixBugs",
+    "file_path": "python_programs/max_sublist_sum.py",
+    "buggy_commit": "QuixBugs-master",
+    "fixed_commit": "QuixBugs-correct",
+    "symbols": [
+      "max_sublist_sum"
+    ],
+    "buggy_lines": 9,
+    "fixed_lines": 9
+  },
+  {
+    "title": "0/1 Knapsack Dynamic Programming",
+    "slug": "l1_quix_knapsack",
+    "level": 1,
+    "language": "python",
+    "source": "QuixBugs",
+    "repo": "jkoppel/QuixBugs",
+    "file_path": "python_programs/knapsack.py",
+    "buggy_commit": "QuixBugs-master",
+    "fixed_commit": "QuixBugs-correct",
+    "symbols": [
+      "knapsack"
+    ],
+    "buggy_lines": 17,
+    "fixed_lines": 17
+  },
+  {
+    "title": "Levenshtein Edit Distance",
+    "slug": "l1_quix_levenshtein",
+    "level": 1,
+    "language": "python",
+    "source": "QuixBugs",
+    "repo": "jkoppel/QuixBugs",
+    "file_path": "python_programs/levenshtein.py",
+    "buggy_commit": "QuixBugs-master",
+    "fixed_commit": "QuixBugs-correct",
+    "symbols": [
+      "levenshtein"
+    ],
+    "buggy_lines": 13,
+    "fixed_lines": 13
+  },
+  {
+    "title": "Longest Increasing Subsequence Length",
+    "slug": "l1_quix_lis",
+    "level": 1,
+    "language": "python",
+    "source": "QuixBugs",
+    "repo": "jkoppel/QuixBugs",
+    "file_path": "python_programs/lis.py",
+    "buggy_commit": "QuixBugs-master",
+    "fixed_commit": "QuixBugs-correct",
+    "symbols": [
+      "lis"
+    ],
+    "buggy_lines": 15,
+    "fixed_lines": 15
+  },
+  {
+    "title": "Longest Common Substring Length",
+    "slug": "l1_quix_lcs_length",
+    "level": 1,
+    "language": "python",
+    "source": "QuixBugs",
+    "repo": "jkoppel/QuixBugs",
+    "file_path": "python_programs/lcs_length.py",
+    "buggy_commit": "QuixBugs-master",
+    "fixed_commit": "QuixBugs-correct",
+    "symbols": [
+      "lcs_length"
+    ],
+    "buggy_lines": 11,
+    "fixed_lines": 11
+  },
+  {
+    "title": "Reverse Polish Notation (RPN) Evaluator",
+    "slug": "l1_quix_rpn_eval",
+    "level": 1,
+    "language": "python",
+    "source": "QuixBugs",
+    "repo": "jkoppel/QuixBugs",
+    "file_path": "python_programs/rpn_eval.py",
+    "buggy_commit": "QuixBugs-master",
+    "fixed_commit": "QuixBugs-correct",
+    "symbols": [
+      "rpn_eval"
+    ],
+    "buggy_lines": 22,
+    "fixed_lines": 22
+  },
+  {
+    "title": "Sieve of Eratosthenes Prime Generator",
+    "slug": "l1_quix_sieve",
+    "level": 1,
+    "language": "python",
+    "source": "QuixBugs",
+    "repo": "jkoppel/QuixBugs",
+    "file_path": "python_programs/sieve.py",
+    "buggy_commit": "QuixBugs-master",
+    "fixed_commit": "QuixBugs-correct",
+    "symbols": [
+      "sieve"
+    ],
+    "buggy_lines": 6,
+    "fixed_lines": 6
+  },
+  {
+    "title": "ansible: distribution.py (parse_distribution_file_Debian)",
+    "slug": "l2_ansible_bug_3",
+    "level": 2,
     "language": "python",
     "source": "BugsInPy",
     "repo": "ansible/ansible",
@@ -12,29 +332,16 @@
     "ghsa_id": null,
     "cve_id": null,
     "cwes": null,
-    "buggy_lines": 79,
-    "fixed_lines": 80
+    "symbols": [
+      "parse_distribution_file_Debian"
+    ],
+    "buggy_lines": 57,
+    "fixed_lines": 58
   },
   {
-    "title": "black: Change exit code to 2 when config file doesn't exist (#1361)",
-    "slug": "l1_black_bug_3",
-    "level": 1,
-    "language": "python",
-    "source": "BugsInPy",
-    "repo": "psf/black",
-    "file_path": "black.py",
-    "buggy_commit": "8126b4f6a9342290de4655e6a8a78cd288ce7daa",
-    "fixed_commit": "7a14a37981862ef418f3cdb4a7e2375856f97529",
-    "ghsa_id": null,
-    "cve_id": null,
-    "cwes": null,
-    "buggy_lines": 120,
-    "fixed_lines": 120
-  },
-  {
-    "title": "cookiecutter: Fix default values being loaded with wrong encoding on",
-    "slug": "l1_cookiecutter_bug_1",
-    "level": 1,
+    "title": "cookiecutter: generate.py (generate_context)",
+    "slug": "l2_cookiecutter_bug_1",
+    "level": 2,
     "language": "python",
     "source": "BugsInPy",
     "repo": "cookiecutter/cookiecutter",
@@ -44,13 +351,16 @@
     "ghsa_id": null,
     "cve_id": null,
     "cwes": null,
-    "buggy_lines": 64,
-    "fixed_lines": 64
+    "symbols": [
+      "generate_context"
+    ],
+    "buggy_lines": 42,
+    "fixed_lines": 42
   },
   {
-    "title": "fastapi: Fix declaring a single parameter per name (#994)",
-    "slug": "l1_fastapi_bug_4",
-    "level": 1,
+    "title": "fastapi: utils.py (generate_operation_summary)",
+    "slug": "l2_fastapi_bug_4",
+    "level": 2,
     "language": "python",
     "source": "BugsInPy",
     "repo": "tiangolo/fastapi",
@@ -60,13 +370,18 @@
     "ghsa_id": null,
     "cve_id": null,
     "cwes": null,
-    "buggy_lines": 120,
-    "fixed_lines": 122
+    "symbols": [
+      "generate_operation_summary",
+      "get_openapi_operation_metadata",
+      "get_openapi_path"
+    ],
+    "buggy_lines": 95,
+    "fixed_lines": 97
   },
   {
-    "title": "httpie: Fixed custom Host",
-    "slug": "l1_httpie_bug_4",
-    "level": 1,
+    "title": "httpie: models.py (HTTPRequest)",
+    "slug": "l2_httpie_bug_4",
+    "level": 2,
     "language": "python",
     "source": "BugsInPy",
     "repo": "jakubroztocil/httpie",
@@ -76,13 +391,19 @@
     "ghsa_id": null,
     "cve_id": null,
     "cwes": null,
-    "buggy_lines": 58,
-    "fixed_lines": 57
+    "symbols": [
+      "HTTPRequest",
+      "iter_body",
+      "iter_lines",
+      "headers"
+    ],
+    "buggy_lines": 46,
+    "fixed_lines": 45
   },
   {
-    "title": "luigi: fix calling method on wrong object",
-    "slug": "l1_luigi_bug_1",
-    "level": 1,
+    "title": "luigi: server.py (MetricsHandler)",
+    "slug": "l2_luigi_bug_1",
+    "level": 2,
     "language": "python",
     "source": "BugsInPy",
     "repo": "spotify/luigi",
@@ -92,13 +413,18 @@
     "ghsa_id": null,
     "cve_id": null,
     "cwes": null,
-    "buggy_lines": 31,
-    "fixed_lines": 32
+    "symbols": [
+      "MetricsHandler",
+      "initialize",
+      "get"
+    ],
+    "buggy_lines": 9,
+    "fixed_lines": 10
   },
   {
-    "title": "PySnooper: Fix #2",
-    "slug": "l1_pysnooper_bug_3",
-    "level": 1,
+    "title": "PySnooper: pysnooper.py (get_write_function)",
+    "slug": "l2_pysnooper_bug_3",
+    "level": 2,
     "language": "python",
     "source": "BugsInPy",
     "repo": "cool-RR/PySnooper",
@@ -108,13 +434,19 @@
     "ghsa_id": null,
     "cve_id": null,
     "cwes": null,
+    "symbols": [
+      "get_write_function",
+      "snoop",
+      "decorate",
+      "write"
+    ],
     "buggy_lines": 76,
     "fixed_lines": 76
   },
   {
-    "title": "sanic: Reverse named_response_middlware execution order, to match",
-    "slug": "l1_sanic_bug_1",
-    "level": 1,
+    "title": "sanic: app.py (register_named_middleware)",
+    "slug": "l2_sanic_bug_1",
+    "level": 2,
     "language": "python",
     "source": "BugsInPy",
     "repo": "huge-success/sanic",
@@ -124,13 +456,16 @@
     "ghsa_id": null,
     "cve_id": null,
     "cwes": null,
-    "buggy_lines": 37,
-    "fixed_lines": 37
+    "symbols": [
+      "register_named_middleware"
+    ],
+    "buggy_lines": 15,
+    "fixed_lines": 15
   },
   {
-    "title": "scrapy: Fix scrapy.utils.datatypes.LocalCache limit issue",
-    "slug": "l1_scrapy_bug_2",
-    "level": 1,
+    "title": "scrapy: datatypes.py (LocalCache)",
+    "slug": "l2_scrapy_bug_2",
+    "level": 2,
     "language": "python",
     "source": "BugsInPy",
     "repo": "scrapy/scrapy",
@@ -140,13 +475,18 @@
     "ghsa_id": null,
     "cve_id": null,
     "cwes": null,
-    "buggy_lines": 37,
-    "fixed_lines": 38
+    "symbols": [
+      "LocalCache",
+      "__init__",
+      "__setitem__"
+    ],
+    "buggy_lines": 15,
+    "fixed_lines": 16
   },
   {
-    "title": "thefuck: #1047: Fix pip_unknown_command by using a less restrictive",
-    "slug": "l1_thefuck_bug_1",
-    "level": 1,
+    "title": "thefuck: pip_unknown_command.py (match)",
+    "slug": "l2_thefuck_bug_1",
+    "level": 2,
     "language": "python",
     "source": "BugsInPy",
     "repo": "nvbn/thefuck",
@@ -156,13 +496,17 @@
     "ghsa_id": null,
     "cve_id": null,
     "cwes": null,
+    "symbols": [
+      "match",
+      "get_new_command"
+    ],
     "buggy_lines": 19,
     "fixed_lines": 19
   },
   {
-    "title": "tornado: http1connection: Fix a bug with redirects and chunked",
-    "slug": "l1_tornado_bug_2",
-    "level": 1,
+    "title": "tornado: http1connection.py (write_headers)",
+    "slug": "l2_tornado_bug_2",
+    "level": 2,
     "language": "python",
     "source": "BugsInPy",
     "repo": "tornadoweb/tornado",
@@ -172,13 +516,16 @@
     "ghsa_id": null,
     "cve_id": null,
     "cwes": null,
-    "buggy_lines": 109,
-    "fixed_lines": 112
+    "symbols": [
+      "write_headers"
+    ],
+    "buggy_lines": 87,
+    "fixed_lines": 90
   },
   {
-    "title": "tqdm: fix `tenumerate(start)`",
-    "slug": "l1_tqdm_bug_1",
-    "level": 1,
+    "title": "tqdm: __init__.py (DummyTqdmFile)",
+    "slug": "l2_tqdm_bug_1",
+    "level": 2,
     "language": "python",
     "source": "BugsInPy",
     "repo": "tqdm/tqdm",
@@ -188,13 +535,19 @@
     "ghsa_id": null,
     "cve_id": null,
     "cwes": null,
+    "symbols": [
+      "DummyTqdmFile",
+      "tenumerate",
+      "_tzip",
+      "_tmap"
+    ],
     "buggy_lines": 80,
     "fixed_lines": 80
   },
   {
-    "title": "ansible: Fix and add tests for some module_utils.common.validation",
-    "slug": "l1_ansible_bug_5",
-    "level": 1,
+    "title": "ansible: validation.py (check_required_arguments)",
+    "slug": "l2_ansible_bug_5",
+    "level": 2,
     "language": "python",
     "source": "BugsInPy",
     "repo": "ansible/ansible",
@@ -204,45 +557,16 @@
     "ghsa_id": null,
     "cve_id": null,
     "cwes": null,
-    "buggy_lines": 49,
-    "fixed_lines": 49
+    "symbols": [
+      "check_required_arguments"
+    ],
+    "buggy_lines": 27,
+    "fixed_lines": 27
   },
   {
-    "title": "black: Fix print() function on Python 2 (#754)",
-    "slug": "l1_black_bug_9",
-    "level": 1,
-    "language": "python",
-    "source": "BugsInPy",
-    "repo": "psf/black",
-    "file_path": "black.py",
-    "buggy_commit": "026c81b83454f176a9f9253cbfb70be2c159d822",
-    "fixed_commit": "d6db1c12a8e14833fe22da377cddc2bd1f43dc14",
-    "ghsa_id": null,
-    "cve_id": null,
-    "cwes": null,
-    "buggy_lines": 33,
-    "fixed_lines": 33
-  },
-  {
-    "title": "cookiecutter: Prevent click API v7.0 from showing choices when already",
-    "slug": "l1_cookiecutter_bug_3",
-    "level": 1,
-    "language": "python",
-    "source": "BugsInPy",
-    "repo": "cookiecutter/cookiecutter",
-    "file_path": "cookiecutter/prompt.py",
-    "buggy_commit": "5c282f020a8db7e5e7c4e7b51b010556ca31fb7f",
-    "fixed_commit": "7129d474206761a6156925db78eee4b62a0e3944",
-    "ghsa_id": null,
-    "cve_id": null,
-    "cwes": null,
-    "buggy_lines": 55,
-    "fixed_lines": 55
-  },
-  {
-    "title": "fastapi: Fix clone field implementation to handle sub-models in",
-    "slug": "l1_fastapi_bug_5",
-    "level": 1,
+    "title": "fastapi: utils.py (create_cloned_field)",
+    "slug": "l2_fastapi_bug_5",
+    "level": 2,
     "language": "python",
     "source": "BugsInPy",
     "repo": "tiangolo/fastapi",
@@ -252,13 +576,16 @@
     "ghsa_id": null,
     "cve_id": null,
     "cwes": null,
-    "buggy_lines": 85,
-    "fixed_lines": 85
+    "symbols": [
+      "create_cloned_field"
+    ],
+    "buggy_lines": 66,
+    "fixed_lines": 66
   },
   {
-    "title": "luigi: Fix parsing for TupleParameter (#2619)",
-    "slug": "l1_luigi_bug_3",
-    "level": 1,
+    "title": "luigi: parameter.py (TupleParameter)",
+    "slug": "l2_luigi_bug_3",
+    "level": 2,
     "language": "python",
     "source": "BugsInPy",
     "repo": "spotify/luigi",
@@ -268,13 +595,17 @@
     "ghsa_id": null,
     "cve_id": null,
     "cwes": null,
-    "buggy_lines": 75,
-    "fixed_lines": 75
+    "symbols": [
+      "TupleParameter",
+      "parse"
+    ],
+    "buggy_lines": 53,
+    "fixed_lines": 53
   },
   {
-    "title": "sanic: fix the logger and make it work (#1397)",
-    "slug": "l1_sanic_bug_5",
-    "level": 1,
+    "title": "sanic: log.py (module)",
+    "slug": "l2_sanic_bug_5",
+    "level": 2,
     "language": "python",
     "source": "BugsInPy",
     "repo": "huge-success/sanic",
@@ -284,45 +615,14 @@
     "ghsa_id": null,
     "cve_id": null,
     "cwes": null,
+    "symbols": [],
     "buggy_lines": 58,
     "fixed_lines": 58
   },
   {
-    "title": "scrapy: Fix contract errback",
-    "slug": "l1_scrapy_bug_4",
-    "level": 1,
-    "language": "python",
-    "source": "BugsInPy",
-    "repo": "scrapy/scrapy",
-    "file_path": "scrapy/contracts/__init__.py",
-    "buggy_commit": "c8f3d07e86dd41074971b5423fb932c2eda6db1e",
-    "fixed_commit": "16dad81715d3970149c0cf7a318e73a0d84be1ff",
-    "ghsa_id": null,
-    "cve_id": null,
-    "cwes": null,
-    "buggy_lines": 101,
-    "fixed_lines": 101
-  },
-  {
-    "title": "thefuck: #902: Use `os.pathsep` to split PATH env var (#917)",
-    "slug": "l1_thefuck_bug_2",
-    "level": 1,
-    "language": "python",
-    "source": "BugsInPy",
-    "repo": "nvbn/thefuck",
-    "file_path": "thefuck/utils.py",
-    "buggy_commit": "40ab4eb62db57627bff10cf029d29c94704086a2",
-    "fixed_commit": "78ef9eec88f43d5727986be2237f6e0e250cbbbc",
-    "ghsa_id": null,
-    "cve_id": null,
-    "cwes": null,
-    "buggy_lines": 43,
-    "fixed_lines": 43
-  },
-  {
-    "title": "ansible: Fix SemanticVersion comparison (#69395)",
-    "slug": "l2_ansible_bug_2",
-    "level": 2,
+    "title": "ansible: version.py (__eq__)",
+    "slug": "l3_ansible_bug_2",
+    "level": 3,
     "language": "python",
     "source": "BugsInPy",
     "repo": "ansible/ansible",
@@ -332,29 +632,19 @@
     "ghsa_id": null,
     "cve_id": null,
     "cwes": null,
-    "buggy_lines": 120,
-    "fixed_lines": 120
+    "symbols": [
+      "__eq__",
+      "__ne__",
+      "__lt__",
+      "__gt__"
+    ],
+    "buggy_lines": 95,
+    "fixed_lines": 95
   },
   {
-    "title": "black: permits black to run in AWS Lambda: (#1141)",
-    "slug": "l2_black_bug_1",
-    "level": 2,
-    "language": "python",
-    "source": "BugsInPy",
-    "repo": "psf/black",
-    "file_path": "black.py",
-    "buggy_commit": "26c9465a22c732ab1e17b0dec578fa3432e9b558",
-    "fixed_commit": "c0a7582e3d4cc8bec3b7f5a6c52b36880dcb57d7",
-    "ghsa_id": null,
-    "cve_id": null,
-    "cwes": null,
-    "buggy_lines": 120,
-    "fixed_lines": 128
-  },
-  {
-    "title": "cookiecutter: Changed: Generated projects can use multiple type hooks at",
-    "slug": "l2_cookiecutter_bug_2",
-    "level": 2,
+    "title": "cookiecutter: hooks.py (find_hook)",
+    "slug": "l3_cookiecutter_bug_2",
+    "level": 3,
     "language": "python",
     "source": "BugsInPy",
     "repo": "cookiecutter/cookiecutter",
@@ -364,13 +654,19 @@
     "ghsa_id": null,
     "cve_id": null,
     "cwes": null,
-    "buggy_lines": 120,
-    "fixed_lines": 124
+    "symbols": [
+      "find_hook",
+      "run_script",
+      "run_script_with_context",
+      "run_hook"
+    ],
+    "buggy_lines": 95,
+    "fixed_lines": 99
   },
   {
-    "title": "fastapi: Fix dependency overrides in WebSockets (#1122)",
-    "slug": "l2_fastapi_bug_2",
-    "level": 2,
+    "title": "fastapi: routing.py (add_api_websocket_route)",
+    "slug": "l3_fastapi_bug_2",
+    "level": 3,
     "language": "python",
     "source": "BugsInPy",
     "repo": "tiangolo/fastapi",
@@ -380,13 +676,16 @@
     "ghsa_id": null,
     "cve_id": null,
     "cwes": null,
-    "buggy_lines": 27,
-    "fixed_lines": 32
+    "symbols": [
+      "add_api_websocket_route"
+    ],
+    "buggy_lines": 5,
+    "fixed_lines": 10
   },
   {
-    "title": "httpie: Fixed escaping for long separators.",
-    "slug": "l2_httpie_bug_5",
-    "level": 2,
+    "title": "httpie: cli.py (KeyValueType)",
+    "slug": "l3_httpie_bug_5",
+    "level": 3,
     "language": "python",
     "source": "BugsInPy",
     "repo": "jakubroztocil/httpie",
@@ -396,13 +695,18 @@
     "ghsa_id": null,
     "cve_id": null,
     "cwes": null,
-    "buggy_lines": 51,
-    "fixed_lines": 61
+    "symbols": [
+      "KeyValueType",
+      "__init__",
+      "__call__"
+    ],
+    "buggy_lines": 29,
+    "fixed_lines": 39
   },
   {
-    "title": "luigi: [PATCH 1/2] Fix BigQueryTarget parsing in beam_dataflow module",
-    "slug": "l2_luigi_bug_2",
-    "level": 2,
+    "title": "luigi: beam_dataflow.py (__init__)",
+    "slug": "l3_luigi_bug_2",
+    "level": 3,
     "language": "python",
     "source": "BugsInPy",
     "repo": "spotify/luigi",
@@ -412,13 +716,19 @@
     "ghsa_id": null,
     "cve_id": null,
     "cwes": null,
-    "buggy_lines": 120,
-    "fixed_lines": 121
+    "symbols": [
+      "__init__",
+      "dataflow_executable",
+      "args",
+      "before_run"
+    ],
+    "buggy_lines": 95,
+    "fixed_lines": 96
   },
   {
-    "title": "sanic: Fix #1788 incorrect url_for for routes with hosts, added",
-    "slug": "l2_sanic_bug_3",
-    "level": 2,
+    "title": "sanic: app.py (module)",
+    "slug": "l3_sanic_bug_3",
+    "level": 3,
     "language": "python",
     "source": "BugsInPy",
     "repo": "huge-success/sanic",
@@ -428,13 +738,14 @@
     "ghsa_id": null,
     "cve_id": null,
     "cwes": null,
-    "buggy_lines": 120,
-    "fixed_lines": 128
+    "symbols": [],
+    "buggy_lines": 95,
+    "fixed_lines": 103
   },
   {
-    "title": "scrapy: Fix handling of None in allowed_domains.",
-    "slug": "l2_scrapy_bug_1",
-    "level": 2,
+    "title": "scrapy: offsite.py (OffsiteMiddleware)",
+    "slug": "l3_scrapy_bug_1",
+    "level": 3,
     "language": "python",
     "source": "BugsInPy",
     "repo": "scrapy/scrapy",
@@ -444,13 +755,19 @@
     "ghsa_id": null,
     "cve_id": null,
     "cwes": null,
+    "symbols": [
+      "OffsiteMiddleware",
+      "URLWarning",
+      "__init__",
+      "from_crawler"
+    ],
     "buggy_lines": 72,
     "fixed_lines": 76
   },
   {
-    "title": "thefuck: Support aliases with equal sign (#808)",
-    "slug": "l2_thefuck_bug_4",
-    "level": 2,
+    "title": "thefuck: fish.py (_get_aliases)",
+    "slug": "l3_thefuck_bug_4",
+    "level": 3,
     "language": "python",
     "source": "BugsInPy",
     "repo": "nvbn/thefuck",
@@ -460,13 +777,16 @@
     "ghsa_id": null,
     "cve_id": null,
     "cwes": null,
-    "buggy_lines": 113,
-    "fixed_lines": 121
+    "symbols": [
+      "_get_aliases"
+    ],
+    "buggy_lines": 9,
+    "fixed_lines": 17
   },
   {
-    "title": "tornado: websocket: Fix set_nodelay",
-    "slug": "l2_tornado_bug_1",
-    "level": 2,
+    "title": "tornado: websocket.py (set_nodelay)",
+    "slug": "l3_tornado_bug_1",
+    "level": 3,
     "language": "python",
     "source": "BugsInPy",
     "repo": "tornadoweb/tornado",
@@ -476,13 +796,16 @@
     "ghsa_id": null,
     "cve_id": null,
     "cwes": null,
-    "buggy_lines": 38,
-    "fixed_lines": 38
+    "symbols": [
+      "set_nodelay"
+    ],
+    "buggy_lines": 16,
+    "fixed_lines": 16
   },
   {
-    "title": "tqdm: support `bool()` cast when `disable=True`",
-    "slug": "l2_tqdm_bug_5",
-    "level": 2,
+    "title": "tqdm: _tqdm.py (module)",
+    "slug": "l3_tqdm_bug_5",
+    "level": 3,
     "language": "python",
     "source": "BugsInPy",
     "repo": "tqdm/tqdm",
@@ -492,13 +815,14 @@
     "ghsa_id": null,
     "cve_id": null,
     "cwes": null,
-    "buggy_lines": 120,
-    "fixed_lines": 121
+    "symbols": [],
+    "buggy_lines": 95,
+    "fixed_lines": 96
   },
   {
-    "title": "ansible: Force collections to be static (#68723)",
-    "slug": "l2_ansible_bug_4",
-    "level": 2,
+    "title": "ansible: collectionsearch.py (_ensure_default_collection)",
+    "slug": "l3_ansible_bug_4",
+    "level": 3,
     "language": "python",
     "source": "BugsInPy",
     "repo": "ansible/ansible",
@@ -508,29 +832,18 @@
     "ghsa_id": null,
     "cve_id": null,
     "cwes": null,
+    "symbols": [
+      "_ensure_default_collection",
+      "CollectionSearch",
+      "_load_collections"
+    ],
     "buggy_lines": 44,
     "fixed_lines": 58
   },
   {
-    "title": "black: Fix unstable format involving backslash + whitespace at",
-    "slug": "l2_black_bug_4",
-    "level": 2,
-    "language": "python",
-    "source": "BugsInPy",
-    "repo": "psf/black",
-    "file_path": "black.py",
-    "buggy_commit": "65ea568e3301951f26e0e3b98f6d5dc80132e917",
-    "fixed_commit": "c7495b9aa098ef7a358fc74556359d21c6a4ba11",
-    "ghsa_id": null,
-    "cve_id": null,
-    "cwes": null,
-    "buggy_lines": 120,
-    "fixed_lines": 126
-  },
-  {
-    "title": "fastapi: use media_type from Body params for OpenAPI requestBody",
-    "slug": "l2_fastapi_bug_9",
-    "level": 2,
+    "title": "fastapi: utils.py (get_body_field)",
+    "slug": "l3_fastapi_bug_9",
+    "level": 3,
     "language": "python",
     "source": "BugsInPy",
     "repo": "tiangolo/fastapi",
@@ -540,13 +853,16 @@
     "ghsa_id": null,
     "cve_id": null,
     "cwes": null,
-    "buggy_lines": 43,
-    "fixed_lines": 53
+    "symbols": [
+      "get_body_field"
+    ],
+    "buggy_lines": 31,
+    "fixed_lines": 41
   },
   {
-    "title": "sanic: fix SERVER_NAME enforcement in url_for and request.args",
-    "slug": "l2_sanic_bug_4",
-    "level": 2,
+    "title": "sanic: request.py (url_for)",
+    "slug": "l3_sanic_bug_4",
+    "level": 3,
     "language": "python",
     "source": "BugsInPy",
     "repo": "huge-success/sanic",
@@ -556,13 +872,16 @@
     "ghsa_id": null,
     "cve_id": null,
     "cwes": null,
-    "buggy_lines": 50,
-    "fixed_lines": 53
+    "symbols": [
+      "url_for"
+    ],
+    "buggy_lines": 28,
+    "fixed_lines": 31
   },
   {
-    "title": "scrapy: Fix redirection error when the Location header value starts",
-    "slug": "l2_scrapy_bug_3",
-    "level": 2,
+    "title": "scrapy: redirect.py (__init__)",
+    "slug": "l3_scrapy_bug_3",
+    "level": 3,
     "language": "python",
     "source": "BugsInPy",
     "repo": "scrapy/scrapy",
@@ -572,13 +891,19 @@
     "ghsa_id": null,
     "cve_id": null,
     "cwes": null,
-    "buggy_lines": 106,
-    "fixed_lines": 109
+    "symbols": [
+      "__init__",
+      "from_crawler",
+      "_redirect",
+      "_redirect_request_using_get"
+    ],
+    "buggy_lines": 95,
+    "fixed_lines": 98
   },
   {
-    "title": "thefuck: Tests! Also fixed some bytes-string issues",
-    "slug": "l2_thefuck_bug_8",
-    "level": 2,
+    "title": "thefuck: dnf_no_such_command.py (match)",
+    "slug": "l3_thefuck_bug_8",
+    "level": 3,
     "language": "python",
     "source": "BugsInPy",
     "repo": "nvbn/thefuck",
@@ -588,61 +913,19 @@
     "ghsa_id": null,
     "cve_id": null,
     "cwes": null,
+    "symbols": [
+      "match",
+      "_parse_operations",
+      "_get_operations",
+      "get_new_command"
+    ],
     "buggy_lines": 40,
     "fixed_lines": 37
   },
   {
-    "title": "tornado: httpclient: Fix warning logged by sync HTTPClient destructor",
-    "slug": "l2_tornado_bug_3",
-    "level": 2,
-    "language": "python",
-    "source": "BugsInPy",
-    "repo": "tornadoweb/tornado",
-    "file_path": "tornado/httpclient.py",
-    "buggy_commit": "940fd87fe9145d1154c8457221f86d56ea063c65",
-    "fixed_commit": "aa622e724f80e0f7fcee369f75d69d1db13d72f2",
-    "ghsa_id": null,
-    "cve_id": null,
-    "cwes": null,
-    "buggy_lines": 42,
-    "fixed_lines": 47
-  },
-  {
-    "title": "ansible: Fix to - eos_vlans using state parameter replaced is giving",
-    "slug": "l2_ansible_bug_7",
-    "level": 2,
-    "language": "python",
-    "source": "BugsInPy",
-    "repo": "ansible/ansible",
-    "file_path": "lib/ansible/module_utils/network/eos/config/vlans/vlans.py",
-    "buggy_commit": "cd146b836e032df785ecd9eb711c6ef23c2228b8",
-    "fixed_commit": "4ec1437212b2fb3c313e44ed5a76b105f2151622",
-    "ghsa_id": null,
-    "cve_id": null,
-    "cwes": null,
-    "buggy_lines": 30,
-    "fixed_lines": 31
-  },
-  {
-    "title": "black: Fix trailing comma for function with one arg (#880) (#891)",
-    "slug": "l2_black_bug_5",
-    "level": 2,
-    "language": "python",
-    "source": "BugsInPy",
-    "repo": "psf/black",
-    "file_path": "black.py",
-    "buggy_commit": "1bbb01b854d168d76ebe4bf78961c2152ae075d9",
-    "fixed_commit": "9394de150ebf0adc426523f46dc08e8b2b2b0b63",
-    "ghsa_id": null,
-    "cve_id": null,
-    "cwes": null,
-    "buggy_lines": 75,
-    "fixed_lines": 78
-  },
-  {
     "title": "django-cms: Security Audit (permissions.py)",
-    "slug": "l3_django_cms_ghsa_vwcw_r26r_22cc",
-    "level": 3,
+    "slug": "l4_django_cms_ghsa_vwcw_r26r_22cc",
+    "level": 4,
     "language": "python",
     "source": "GHSA",
     "repo": "django-cms/django-cms",
@@ -654,13 +937,16 @@
     "cwes": [
       "CWE-269"
     ],
-    "buggy_lines": 84,
-    "fixed_lines": 95
+    "symbols": [
+      "get_subordinate_users"
+    ],
+    "buggy_lines": 62,
+    "fixed_lines": 73
   },
   {
     "title": "django-cms: Security Audit (placeholderadmin.py)",
-    "slug": "l3_django_cms_ghsa_79vf_xh44_8cpm",
-    "level": 3,
+    "slug": "l4_django_cms_ghsa_79vf_xh44_8cpm",
+    "level": 4,
     "language": "python",
     "source": "GHSA",
     "repo": "django-cms/django-cms",
@@ -674,13 +960,14 @@
       "CWE-639",
       "CWE-863"
     ],
-    "buggy_lines": 120,
-    "fixed_lines": 123
+    "symbols": [],
+    "buggy_lines": 95,
+    "fixed_lines": 98
   },
   {
     "title": "pygeoapi: Security Audit (ogr.py)",
-    "slug": "l3_pygeoapi_ghsa_6x95_wq6m_qwpf",
-    "level": 3,
+    "slug": "l4_pygeoapi_ghsa_6x95_wq6m_qwpf",
+    "level": 4,
     "language": "python",
     "source": "GHSA",
     "repo": "geopython/pygeoapi",
@@ -693,13 +980,16 @@
       "CWE-89",
       "CWE-943"
     ],
-    "buggy_lines": 103,
-    "fixed_lines": 103
+    "symbols": [
+      "query"
+    ],
+    "buggy_lines": 81,
+    "fixed_lines": 81
   },
   {
     "title": "morgan: Security Audit (__init__.py)",
-    "slug": "l3_morgan_ghsa_c57w_9q2x_54pc",
-    "level": 3,
+    "slug": "l4_morgan_ghsa_c57w_9q2x_54pc",
+    "level": 4,
     "language": "python",
     "source": "GHSA",
     "repo": "python-morgan/morgan",
@@ -711,13 +1001,17 @@
     "cwes": [
       "CWE-22"
     ],
-    "buggy_lines": 120,
-    "fixed_lines": 141
+    "symbols": [
+      "_process_file",
+      "_download_file"
+    ],
+    "buggy_lines": 95,
+    "fixed_lines": 116
   },
   {
     "title": "nextcloud-mcp-server: Security Audit (access.py)",
-    "slug": "l3_nextcloud_mcp_server_ghsa_x88r_fhx7_52h6",
-    "level": 3,
+    "slug": "l4_nextcloud_mcp_server_ghsa_x88r_fhx7_52h6",
+    "level": 4,
     "language": "python",
     "source": "GHSA",
     "repo": "cbcoutinho/nextcloud-mcp-server",
@@ -731,13 +1025,17 @@
       "CWE-639",
       "CWE-862"
     ],
-    "buggy_lines": 120,
-    "fixed_lines": 122
+    "symbols": [
+      "get_user_access",
+      "update_user_scopes"
+    ],
+    "buggy_lines": 95,
+    "fixed_lines": 98
   },
   {
     "title": "EverOS: Security Audit (factory.py)",
-    "slug": "l3_everos_ghsa_grm3_hcqf_hm28",
-    "level": 3,
+    "slug": "l4_everos_ghsa_grm3_hcqf_hm28",
+    "level": 4,
     "language": "python",
     "source": "GHSA",
     "repo": "EverMind-AI/EverOS",
@@ -749,13 +1047,16 @@
     "cwes": [
       "CWE-22"
     ],
+    "symbols": [
+      "build_embedding_provider"
+    ],
     "buggy_lines": 56,
     "fixed_lines": 57
   },
   {
     "title": "pdm: Security Audit (core.py)",
-    "slug": "l3_pdm_ghsa_fv38_chg5_6pg2",
-    "level": 3,
+    "slug": "l4_pdm_ghsa_fv38_chg5_6pg2",
+    "level": 4,
     "language": "python",
     "source": "GHSA",
     "repo": "pdm-project/pdm",
@@ -768,13 +1069,16 @@
       "CWE-15",
       "CWE-94"
     ],
-    "buggy_lines": 30,
-    "fixed_lines": 30
+    "symbols": [
+      "project_config"
+    ],
+    "buggy_lines": 8,
+    "fixed_lines": 8
   },
   {
     "title": "agenta: Security Audit (utils.py)",
-    "slug": "l3_agenta_ghsa_96p7_33vc_xgf2",
-    "level": 3,
+    "slug": "l4_agenta_ghsa_96p7_33vc_xgf2",
+    "level": 4,
     "language": "python",
     "source": "GHSA",
     "repo": "Agenta-AI/agenta",
@@ -786,13 +1090,16 @@
     "cwes": [
       "CWE-89"
     ],
-    "buggy_lines": 56,
-    "fixed_lines": 62
+    "symbols": [
+      "_handle_fts_field"
+    ],
+    "buggy_lines": 34,
+    "fixed_lines": 40
   },
   {
     "title": "fickling: Security Audit (fickle.py)",
-    "slug": "l3_fickling_ghsa_m6fh_58r7_x697",
-    "level": 3,
+    "slug": "l4_fickling_ghsa_m6fh_58r7_x697",
+    "level": 4,
     "language": "python",
     "source": "GHSA",
     "repo": "trailofbits/fickling",
@@ -804,13 +1111,16 @@
     "cwes": [
       "CWE-184"
     ],
-    "buggy_lines": 120,
-    "fixed_lines": 123
+    "symbols": [
+      "__post_init__"
+    ],
+    "buggy_lines": 95,
+    "fixed_lines": 97
   },
   {
     "title": "fickling: Security Audit (ml.py)",
-    "slug": "l3_fickling_ghsa_cffv_grgg_g429",
-    "level": 3,
+    "slug": "l4_fickling_ghsa_cffv_grgg_g429",
+    "level": 4,
     "language": "python",
     "source": "GHSA",
     "repo": "trailofbits/fickling",
@@ -822,7 +1132,12 @@
     "cwes": [
       "CWE-1023"
     ],
-    "buggy_lines": 69,
-    "fixed_lines": 67
+    "symbols": [
+      "MLAllowlist",
+      "__init__",
+      "analyze"
+    ],
+    "buggy_lines": 47,
+    "fixed_lines": 45
   }
 ]

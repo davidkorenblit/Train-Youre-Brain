@@ -1,0 +1,6 @@
+{
+  "line_number": 12,
+  "severity": "Medium",
+  "bug_description": "Real-world bug in fastapi (fastapi/utils.py): Fix clone field implementation to handle sub-models in.",
+  "suggested_fix": "Ground-truth fix from commit 75a07f24: replace `use_type.__fields__[f.name] = f` with `use_type.__fields__[f.name] = create_cloned_field(f)`."
+}

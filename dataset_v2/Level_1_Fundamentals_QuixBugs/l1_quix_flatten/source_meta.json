@@ -1,0 +1,16 @@
+{
+  "title": "Flatten Nested Lists",
+  "slug": "l1_quix_flatten",
+  "level": 1,
+  "language": "python",
+  "source": "QuixBugs",
+  "repo": "jkoppel/QuixBugs",
+  "file_path": "python_programs/flatten.py",
+  "buggy_commit": "QuixBugs-master",
+  "fixed_commit": "QuixBugs-correct",
+  "symbols": [
+    "flatten"
+  ],
+  "buggy_lines": 7,
+  "fixed_lines": 7
+}

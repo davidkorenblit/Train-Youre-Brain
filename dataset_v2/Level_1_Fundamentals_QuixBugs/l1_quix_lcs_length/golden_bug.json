@@ -1,0 +1,6 @@
+{
+  "line_number": 9,
+  "severity": "Medium",
+  "bug_description": "Classic algorithmic defect in `lcs_length` on line 9: `dp[i, j] = dp[i - 1, j] + 1` produces incorrect output.",
+  "suggested_fix": "Ground-truth QuixBugs fix: replace `dp[i, j] = dp[i - 1, j] + 1` with `dp[i, j] = dp[i - 1, j - 1] + 1`."
+}

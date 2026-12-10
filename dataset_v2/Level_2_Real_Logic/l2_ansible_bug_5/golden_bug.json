@@ -1,0 +1,6 @@
+{
+  "line_number": 24,
+  "severity": "Medium",
+  "bug_description": "Real-world bug in ansible (lib/ansible/module_utils/common/validation.py): Fix and add tests for some module_utils.common.validation.",
+  "suggested_fix": "Ground-truth fix from commit 3c3ffc09: replace `msg = \"missing required arguments: %s\" % \", \".join(missing)` with `msg = \"missing required arguments: %s\" % \", \".join(sorted(missing))`."
+}

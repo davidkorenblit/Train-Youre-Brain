@@ -1,0 +1,6 @@
+{
+  "line_number": 5,
+  "severity": "Medium",
+  "bug_description": "Classic algorithmic defect in `pascal` on line 5: `for c in range(0, r):` produces incorrect output.",
+  "suggested_fix": "Ground-truth QuixBugs fix: replace `for c in range(0, r):` with `for c in range(0, r + 1):`."
+}

@@ -1,0 +1,21 @@
+{
+  "title": "agenta: Security Audit (utils.py)",
+  "slug": "l4_agenta_ghsa_96p7_33vc_xgf2",
+  "level": 4,
+  "language": "python",
+  "source": "GHSA",
+  "repo": "Agenta-AI/agenta",
+  "file_path": "api/oss/src/dbs/postgres/tracing/utils.py",
+  "buggy_commit": "9924b1bede0495bed5bc41842a2d08c9d6e29642",
+  "fixed_commit": "345d6d3e22bc0ece92ebefdf11d8e453c658e51c",
+  "ghsa_id": "GHSA-96p7-33vc-xgf2",
+  "cve_id": "CVE-2026-142652",
+  "cwes": [
+    "CWE-89"
+  ],
+  "symbols": [
+    "_handle_fts_field"
+  ],
+  "buggy_lines": 34,
+  "fixed_lines": 40
+}

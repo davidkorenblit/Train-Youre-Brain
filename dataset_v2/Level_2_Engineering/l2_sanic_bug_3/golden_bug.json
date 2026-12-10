@@ -1,6 +1,0 @@
-{
-  "line_number": 45,
-  "severity": "High",
-  "bug_description": "Real-world bug in sanic (sanic/app.py): Fix #1788 incorrect url_for for routes with hosts, added.",
-  "suggested_fix": "Ground-truth fix from commit 861e8734: replace `netloc = self.config.get(\"SERVER_NAME\", \"\")` with `# If the route has host defined, split that off | # TODO: Retain netloc and path separately in Route objects | host = uri.find(\"/\")`."
-}

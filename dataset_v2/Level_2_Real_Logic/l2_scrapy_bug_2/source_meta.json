@@ -1,0 +1,21 @@
+{
+  "title": "scrapy: datatypes.py (LocalCache)",
+  "slug": "l2_scrapy_bug_2",
+  "level": 2,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "scrapy/scrapy",
+  "file_path": "scrapy/utils/datatypes.py",
+  "buggy_commit": "f02c3d1dcf3e4880388d19e961e7911be5dc54ff",
+  "fixed_commit": "439a3e59b8e858441f8d97dbc32f398db392330d",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "symbols": [
+    "LocalCache",
+    "__init__",
+    "__setitem__"
+  ],
+  "buggy_lines": 15,
+  "fixed_lines": 16
+}

@@ -1,0 +1,21 @@
+{
+  "title": "luigi: server.py (MetricsHandler)",
+  "slug": "l2_luigi_bug_1",
+  "level": 2,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "spotify/luigi",
+  "file_path": "luigi/server.py",
+  "buggy_commit": "1164eb6b85b8a70f596dbb99452bec513e72c12e",
+  "fixed_commit": "aec5dc2ed8db53fc282a0bd24aabe59031b6d1ba",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "symbols": [
+    "MetricsHandler",
+    "initialize",
+    "get"
+  ],
+  "buggy_lines": 9,
+  "fixed_lines": 10
+}

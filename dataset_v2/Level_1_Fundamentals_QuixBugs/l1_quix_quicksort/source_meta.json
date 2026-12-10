@@ -1,0 +1,16 @@
+{
+  "title": "Quicksort Implementation",
+  "slug": "l1_quix_quicksort",
+  "level": 1,
+  "language": "python",
+  "source": "QuixBugs",
+  "repo": "jkoppel/QuixBugs",
+  "file_path": "python_programs/quicksort.py",
+  "buggy_commit": "QuixBugs-master",
+  "fixed_commit": "QuixBugs-correct",
+  "symbols": [
+    "quicksort"
+  ],
+  "buggy_lines": 8,
+  "fixed_lines": 8
+}

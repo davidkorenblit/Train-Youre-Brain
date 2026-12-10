@@ -1,0 +1,22 @@
+{
+  "title": "scrapy: redirect.py (__init__)",
+  "slug": "l3_scrapy_bug_3",
+  "level": 3,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "scrapy/scrapy",
+  "file_path": "scrapy/downloadermiddlewares/redirect.py",
+  "buggy_commit": "be2e910dd06ba4904e7b10eb5a7e3251e8dab099",
+  "fixed_commit": "66cbceeb0a9104fc0fa238898e38d0d9ce9cbcf6",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "symbols": [
+    "__init__",
+    "from_crawler",
+    "_redirect",
+    "_redirect_request_using_get"
+  ],
+  "buggy_lines": 95,
+  "fixed_lines": 98
+}

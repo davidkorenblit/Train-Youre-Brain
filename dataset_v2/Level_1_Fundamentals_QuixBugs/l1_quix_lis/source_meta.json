@@ -1,0 +1,16 @@
+{
+  "title": "Longest Increasing Subsequence Length",
+  "slug": "l1_quix_lis",
+  "level": 1,
+  "language": "python",
+  "source": "QuixBugs",
+  "repo": "jkoppel/QuixBugs",
+  "file_path": "python_programs/lis.py",
+  "buggy_commit": "QuixBugs-master",
+  "fixed_commit": "QuixBugs-correct",
+  "symbols": [
+    "lis"
+  ],
+  "buggy_lines": 15,
+  "fixed_lines": 15
+}

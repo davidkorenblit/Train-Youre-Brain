@@ -1,6 +1,0 @@
-{
-  "line_number": 57,
-  "severity": "High",
-  "bug_description": "Real-world bug in black (black.py): Fix trailing comma for function with one arg (#880) (#891).",
-  "suggested_fix": "Ground-truth fix from commit 9394de15: replace `if leaf.parent and leaf.parent.type == syms.arglist:` with `if leaf.parent and leaf.parent.type in { | syms.arglist, | syms.typedargslist,`."
-}

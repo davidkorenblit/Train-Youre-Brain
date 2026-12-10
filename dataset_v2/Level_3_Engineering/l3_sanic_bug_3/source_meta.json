@@ -1,0 +1,17 @@
+{
+  "title": "sanic: app.py (module)",
+  "slug": "l3_sanic_bug_3",
+  "level": 3,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "huge-success/sanic",
+  "file_path": "sanic/app.py",
+  "buggy_commit": "91f6abaa81248189fbcbdf685e8bdcbb7846609f",
+  "fixed_commit": "861e87347a2d373d6ffa387965a6887c83af632c",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "symbols": [],
+  "buggy_lines": 95,
+  "fixed_lines": 103
+}

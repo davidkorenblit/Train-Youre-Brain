@@ -1,6 +1,0 @@
-{
-  "line_number": 30,
-  "severity": "High",
-  "bug_description": "Real-world bug in tornado (tornado/httpclient.py): httpclient: Fix warning logged by sync HTTPClient destructor.",
-  "suggested_fix": "Ground-truth fix from commit aa622e72: replace `if self._instance_cache.get(self.io_loop) is not self: | del self._instance_cache[self.io_loop]` with `cached_val = self._instance_cache.pop(self.io_loop, None) | # If there's an object other than self in the instance | # cache for our IOLoop, something has gotten mixed up. A`."
-}

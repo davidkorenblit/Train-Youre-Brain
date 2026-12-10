@@ -1,0 +1,6 @@
+{
+  "line_number": 48,
+  "severity": "Medium",
+  "bug_description": "Real-world bug in fastapi (fastapi/openapi/utils.py): Fix declaring a single parameter per name (#994).",
+  "suggested_fix": "Ground-truth fix from commit 74c4d1c1: replace `operation[\"parameters\"] = parameters` with `operation[\"parameters\"] = list( | {param[\"name\"]: param for param in parameters}.values() | )`."
+}

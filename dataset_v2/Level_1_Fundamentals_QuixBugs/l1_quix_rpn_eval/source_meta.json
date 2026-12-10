@@ -1,0 +1,16 @@
+{
+  "title": "Reverse Polish Notation (RPN) Evaluator",
+  "slug": "l1_quix_rpn_eval",
+  "level": 1,
+  "language": "python",
+  "source": "QuixBugs",
+  "repo": "jkoppel/QuixBugs",
+  "file_path": "python_programs/rpn_eval.py",
+  "buggy_commit": "QuixBugs-master",
+  "fixed_commit": "QuixBugs-correct",
+  "symbols": [
+    "rpn_eval"
+  ],
+  "buggy_lines": 22,
+  "fixed_lines": 22
+}

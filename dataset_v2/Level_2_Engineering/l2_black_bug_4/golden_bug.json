@@ -1,6 +1,0 @@
-{
-  "line_number": 28,
-  "severity": "High",
-  "bug_description": "Real-world bug in black (black.py): Fix unstable format involving backslash + whitespace at.",
-  "suggested_fix": "Ground-truth fix from commit c7495b9a: replace `before -= self.previous_after` with `before = ( | # Black should not insert empty lines at the beginning | # of the file`."
-}

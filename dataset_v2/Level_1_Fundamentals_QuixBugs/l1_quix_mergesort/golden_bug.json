@@ -1,0 +1,6 @@
+{
+  "line_number": 16,
+  "severity": "Medium",
+  "bug_description": "Classic algorithmic defect in `mergesort` on line 16: `if len(arr) == 0:` produces incorrect output.",
+  "suggested_fix": "Ground-truth QuixBugs fix: replace `if len(arr) == 0:` with `if len(arr) <= 1:`."
+}

@@ -1,0 +1,6 @@
+{
+  "line_number": 7,
+  "severity": "Medium",
+  "bug_description": "Classic algorithmic defect in `flatten` on line 7: `yield flatten(x)` produces incorrect output.",
+  "suggested_fix": "Ground-truth QuixBugs fix: replace `yield flatten(x)` with `yield x`."
+}

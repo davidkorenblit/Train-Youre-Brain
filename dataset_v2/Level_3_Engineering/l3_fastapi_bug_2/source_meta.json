@@ -1,0 +1,19 @@
+{
+  "title": "fastapi: routing.py (add_api_websocket_route)",
+  "slug": "l3_fastapi_bug_2",
+  "level": 3,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "tiangolo/fastapi",
+  "file_path": "fastapi/routing.py",
+  "buggy_commit": "210af1fd3dc0f612a08fa02a0cb3f5adb81e5bfb",
+  "fixed_commit": "02441ff0313d5b471b662293244c53e712f1243f",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "symbols": [
+    "add_api_websocket_route"
+  ],
+  "buggy_lines": 5,
+  "fixed_lines": 10
+}

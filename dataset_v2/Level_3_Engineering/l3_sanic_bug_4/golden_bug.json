@@ -1,0 +1,6 @@
+{
+  "line_number": 12,
+  "severity": "High",
+  "bug_description": "Real-world bug in sanic (sanic/request.py): fix SERVER_NAME enforcement in url_for and request.args.",
+  "suggested_fix": "Ground-truth fix from commit e81a8ce0: replace `if \"//\" in self.app.config.SERVER_NAME: | return self.app.url_for(view_name, _external=True, **kwargs)` with `try: | if \"//\" in self.app.config.SERVER_NAME: | return self.app.url_for(view_name, _external=True, **kwargs)`."
+}

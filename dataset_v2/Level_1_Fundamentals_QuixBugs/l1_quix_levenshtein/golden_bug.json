@@ -1,0 +1,6 @@
+{
+  "line_number": 6,
+  "severity": "Medium",
+  "bug_description": "Classic algorithmic defect in `levenshtein` on line 6: `return 1 + levenshtein(source[1:], target[1:])` produces incorrect output.",
+  "suggested_fix": "Ground-truth QuixBugs fix: replace `return 1 + levenshtein(source[1:], target[1:])` with `return levenshtein(source[1:], target[1:])`."
+}

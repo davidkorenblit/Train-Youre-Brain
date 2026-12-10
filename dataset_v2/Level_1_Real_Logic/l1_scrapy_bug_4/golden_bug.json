@@ -1,6 +1,0 @@
-{
-  "line_number": 87,
-  "severity": "Medium",
-  "bug_description": "Real-world bug in scrapy (scrapy/contracts/__init__.py): Fix contract errback.",
-  "suggested_fix": "Ground-truth fix from commit 16dad817: replace `exc_info = failure.value, failure.type, failure.getTracebackObject()` with `exc_info = failure.type, failure.value, failure.getTracebackObject()`."
-}

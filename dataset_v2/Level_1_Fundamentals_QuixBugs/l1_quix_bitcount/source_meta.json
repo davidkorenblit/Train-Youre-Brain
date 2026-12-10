@@ -1,0 +1,16 @@
+{
+  "title": "Count Set Bits (Hamming Weight)",
+  "slug": "l1_quix_bitcount",
+  "level": 1,
+  "language": "python",
+  "source": "QuixBugs",
+  "repo": "jkoppel/QuixBugs",
+  "file_path": "python_programs/bitcount.py",
+  "buggy_commit": "QuixBugs-master",
+  "fixed_commit": "QuixBugs-correct",
+  "symbols": [
+    "bitcount"
+  ],
+  "buggy_lines": 6,
+  "fixed_lines": 6
+}

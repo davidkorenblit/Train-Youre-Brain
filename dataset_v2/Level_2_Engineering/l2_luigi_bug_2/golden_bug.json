@@ -1,6 +1,0 @@
-{
-  "line_number": 61,
-  "severity": "High",
-  "bug_description": "Real-world bug in luigi (luigi/contrib/beam_dataflow.py): [PATCH 1/2] Fix BigQueryTarget parsing in beam_dataflow module.",
-  "suggested_fix": "Ground-truth fix from commit 24e85945: replace `(missing logic/check)` with `super(BeamDataflowJobTask, self).__init__()`."
-}

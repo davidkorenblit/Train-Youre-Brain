@@ -1,0 +1,6 @@
+{
+  "line_number": 13,
+  "severity": "Medium",
+  "bug_description": "Classic algorithmic defect in `lis` on line 13: `longest = length + 1` produces incorrect output.",
+  "suggested_fix": "Ground-truth QuixBugs fix: replace `longest = length + 1` with `longest = max(longest, length + 1)`."
+}

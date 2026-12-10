@@ -1,0 +1,10 @@
+class MetricsHandler(tornado.web.RequestHandler):
+    def initialize(self, scheduler):
+        self._scheduler = scheduler
+
+    def get(self):
+        metrics_collector = self._scheduler._state._metrics_collector
+        metrics = metrics_collector.generate_latest()
+        if metrics:
+            metrics_collector.configure_http_handler(self)
+            self.write(metrics)

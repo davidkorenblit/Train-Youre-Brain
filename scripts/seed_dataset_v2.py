@@ -22,9 +22,10 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 DATASET_V2_DIR = ROOT_DIR / "dataset_v2"
 
 LEVEL_MAPPING = {
-    "Level_1_Real_Logic": 1,
-    "Level_2_Engineering": 2,
-    "Level_3_Security_CVEs": 3,
+    "Level_1_Fundamentals_QuixBugs": 1,
+    "Level_2_Real_Logic": 2,
+    "Level_3_Engineering": 3,
+    "Level_4_Security_CVEs": 4,
 }
 
 

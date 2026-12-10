@@ -1,0 +1,19 @@
+{
+  "title": "ansible: validation.py (check_required_arguments)",
+  "slug": "l2_ansible_bug_5",
+  "level": 2,
+  "language": "python",
+  "source": "BugsInPy",
+  "repo": "ansible/ansible",
+  "file_path": "lib/ansible/module_utils/common/validation.py",
+  "buggy_commit": "2af76f16be8cf2239daaec4c2f31c3dcb4e3469e",
+  "fixed_commit": "3c3ffc09c203d1b2262f6a319cceadd727749761",
+  "ghsa_id": null,
+  "cve_id": null,
+  "cwes": null,
+  "symbols": [
+    "check_required_arguments"
+  ],
+  "buggy_lines": 27,
+  "fixed_lines": 27
+}

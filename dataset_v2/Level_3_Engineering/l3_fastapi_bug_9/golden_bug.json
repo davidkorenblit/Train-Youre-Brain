@@ -1,0 +1,6 @@
+{
+  "line_number": 14,
+  "severity": "High",
+  "bug_description": "Real-world bug in fastapi (fastapi/dependencies/utils.py): use media_type from Body params for OpenAPI requestBody.",
+  "suggested_fix": "Ground-truth fix from commit c5817912: replace `schema=BodySchema(None),` with `BodySchema_kwargs: Dict[str, Any] = dict(default=None) | body_param_media_types = [ | getattr(f.schema, \"media_type\")`."
+}

@@ -1,0 +1,6 @@
+{
+  "line_number": 3,
+  "severity": "Medium",
+  "bug_description": "Classic algorithmic defect in `powerset` on line 3: `first, *rest = arr #python3 just like car and cdr (in this case anyway..) | return [[first] + subset for subset in rest_subsets]` produces incorrect output.",
+  "suggested_fix": "Ground-truth QuixBugs fix: replace `first, *rest = arr #python3 just like car and cdr (in this case anyway..) | return [[first] + subset for subset in rest_subsets]` with `first, *rest = arr | return rest_subsets + [[first] + subset for subset in rest_subsets]`."
+}

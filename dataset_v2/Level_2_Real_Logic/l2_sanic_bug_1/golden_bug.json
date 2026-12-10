@@ -1,0 +1,6 @@
+{
+  "line_number": 15,
+  "severity": "Medium",
+  "bug_description": "Real-world bug in sanic (sanic/app.py): Reverse named_response_middlware execution order, to match.",
+  "suggested_fix": "Ground-truth fix from commit 44973125: replace `self.named_response_middleware[_rn].append(middleware)` with `self.named_response_middleware[_rn].appendleft(middleware)`."
+}

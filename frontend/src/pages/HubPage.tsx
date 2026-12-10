@@ -54,6 +54,7 @@ export const HubPage: React.FC<HubPageProps> = ({
       1: challenges.filter((c) => c.level === 1).length,
       2: challenges.filter((c) => c.level === 2).length,
       3: challenges.filter((c) => c.level === 3).length,
+      4: challenges.filter((c) => c.level === 4).length,
     }),
     [challenges]
   );
@@ -74,7 +75,7 @@ export const HubPage: React.FC<HubPageProps> = ({
   }, [challenges, selectedLevel, searchQuery]);
 
   const levelLabel = (lvl: number) =>
-    lvl === 1 ? "Logic" : lvl === 2 ? "Engineering" : "Security CVE";
+    lvl === 1 ? "Easy" : lvl === 2 ? "Logic" : lvl === 3 ? "Engineering" : "Security CVE";
 
   return (
     <div className="hub-root">
@@ -177,7 +178,7 @@ export const HubPage: React.FC<HubPageProps> = ({
             >
               הכל ({totalCount})
             </button>
-            {[1, 2, 3].map((lvl) => (
+            {[1, 2, 3, 4].map((lvl) => (
               <button
                 key={lvl}
                 type="button"
@@ -186,7 +187,7 @@ export const HubPage: React.FC<HubPageProps> = ({
               >
                 <span className={`status-dot level-${lvl}`} />
                 <span>
-                  L{lvl} {levelLabel(lvl)} ({levelCounts[lvl as 1 | 2 | 3]})
+                  L{lvl} {levelLabel(lvl)} ({levelCounts[lvl as 1 | 2 | 3 | 4]})
                 </span>
               </button>
             ))}

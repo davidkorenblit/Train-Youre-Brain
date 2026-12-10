@@ -1,0 +1,6 @@
+{
+  "line_number": 19,
+  "severity": "Medium",
+  "bug_description": "Classic algorithmic defect in `rpn_eval` on line 19: `op(token, a, b)` produces incorrect output.",
+  "suggested_fix": "Ground-truth QuixBugs fix: replace `op(token, a, b)` with `op(token, b, a)`."
+}

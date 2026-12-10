@@ -1,0 +1,16 @@
+{
+  "title": "Maximum Contiguous Subarray Sum (Kadane)",
+  "slug": "l1_quix_max_sublist_sum",
+  "level": 1,
+  "language": "python",
+  "source": "QuixBugs",
+  "repo": "jkoppel/QuixBugs",
+  "file_path": "python_programs/max_sublist_sum.py",
+  "buggy_commit": "QuixBugs-master",
+  "fixed_commit": "QuixBugs-correct",
+  "symbols": [
+    "max_sublist_sum"
+  ],
+  "buggy_lines": 9,
+  "fixed_lines": 9
+}

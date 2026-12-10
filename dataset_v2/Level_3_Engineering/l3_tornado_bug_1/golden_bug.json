@@ -1,0 +1,6 @@
+{
+  "line_number": 15,
+  "severity": "High",
+  "bug_description": "Real-world bug in tornado (tornado/websocket.py): websocket: Fix set_nodelay.",
+  "suggested_fix": "Ground-truth fix from commit 4677c54c: replace `assert self.stream is not None | self.stream.set_nodelay(value)` with `assert self.ws_connection is not None | self.ws_connection.set_nodelay(value)`."
+}

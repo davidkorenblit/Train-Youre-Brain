@@ -1,0 +1,23 @@
+{
+  "title": "fickling: Security Audit (ml.py)",
+  "slug": "l4_fickling_ghsa_cffv_grgg_g429",
+  "level": 4,
+  "language": "python",
+  "source": "GHSA",
+  "repo": "trailofbits/fickling",
+  "file_path": "fickling/ml.py",
+  "buggy_commit": "91a40fc03544f6f92b789195078da97eb714aa41",
+  "fixed_commit": "41ce7cb01edd97072994039574a2301ebb3f463d",
+  "ghsa_id": "GHSA-cffv-grgg-g429",
+  "cve_id": "CVE-2026-14535",
+  "cwes": [
+    "CWE-1023"
+  ],
+  "symbols": [
+    "MLAllowlist",
+    "__init__",
+    "analyze"
+  ],
+  "buggy_lines": 47,
+  "fixed_lines": 45
+}

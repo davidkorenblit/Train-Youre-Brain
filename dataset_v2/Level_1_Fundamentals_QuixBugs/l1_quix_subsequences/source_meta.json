@@ -1,0 +1,16 @@
+{
+  "title": "Generate Strictly Increasing Subsequences",
+  "slug": "l1_quix_subsequences",
+  "level": 1,
+  "language": "python",
+  "source": "QuixBugs",
+  "repo": "jkoppel/QuixBugs",
+  "file_path": "python_programs/subsequences.py",
+  "buggy_commit": "QuixBugs-master",
+  "fixed_commit": "QuixBugs-correct",
+  "symbols": [
+    "subsequences"
+  ],
+  "buggy_lines": 11,
+  "fixed_lines": 11
+}

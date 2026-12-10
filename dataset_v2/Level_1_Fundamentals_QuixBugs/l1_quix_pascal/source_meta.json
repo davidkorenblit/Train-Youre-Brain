@@ -1,0 +1,16 @@
+{
+  "title": "Pascal's Triangle Generator",
+  "slug": "l1_quix_pascal",
+  "level": 1,
+  "language": "python",
+  "source": "QuixBugs",
+  "repo": "jkoppel/QuixBugs",
+  "file_path": "python_programs/pascal.py",
+  "buggy_commit": "QuixBugs-master",
+  "fixed_commit": "QuixBugs-correct",
+  "symbols": [
+    "pascal"
+  ],
+  "buggy_lines": 11,
+  "fixed_lines": 11
+}

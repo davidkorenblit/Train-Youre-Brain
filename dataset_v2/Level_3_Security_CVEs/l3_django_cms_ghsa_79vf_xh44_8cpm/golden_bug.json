@@ -1,6 +1,0 @@
-{
-  "line_number": 53,
-  "severity": "High",
-  "bug_description": "[GHSA-79vf-xh44-8cpm / CWE-200, CWE-639, CWE-863] django CMS allows staff users to disclose restricted plugin content via an unscoped parent lookup.",
-  "suggested_fix": "Ground-truth fix from commit 79d18430: replace `# True if the plugin is not being moved from the clipboard | # to a placeholder or from a placeholder to the clipboard. | move_a_plugin = not move_a_copy and not move_to_clipboard` with `# The new parent must live in the placeholder (and language) the | # plugin ends up in. This holds for pastes and cuts just as much as | # for moves: ``plugin_parent`` is client supplied, so an unscoped`."
-}

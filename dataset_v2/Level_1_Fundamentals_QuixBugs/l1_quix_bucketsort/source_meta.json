@@ -1,0 +1,16 @@
+{
+  "title": "Bucket Sort for Bounded Integers",
+  "slug": "l1_quix_bucketsort",
+  "level": 1,
+  "language": "python",
+  "source": "QuixBugs",
+  "repo": "jkoppel/QuixBugs",
+  "file_path": "python_programs/bucketsort.py",
+  "buggy_commit": "QuixBugs-master",
+  "fixed_commit": "QuixBugs-correct",
+  "symbols": [
+    "bucketsort"
+  ],
+  "buggy_lines": 10,
+  "fixed_lines": 10
+}

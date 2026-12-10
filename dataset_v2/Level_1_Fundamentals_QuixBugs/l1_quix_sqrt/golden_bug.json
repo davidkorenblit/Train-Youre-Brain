@@ -1,0 +1,6 @@
+{
+  "line_number": 3,
+  "severity": "Medium",
+  "bug_description": "Classic algorithmic defect in `sqrt` on line 3: `while abs(x - approx) > epsilon:` produces incorrect output.",
+  "suggested_fix": "Ground-truth QuixBugs fix: replace `while abs(x - approx) > epsilon:` with `while abs(x - approx ** 2) > epsilon:`."
+}

@@ -1,0 +1,6 @@
+{
+  "line_number": 4,
+  "severity": "Medium",
+  "bug_description": "Classic algorithmic defect in `sieve` on line 4: `if any(n % p > 0 for p in primes):` produces incorrect output.",
+  "suggested_fix": "Ground-truth QuixBugs fix: replace `if any(n % p > 0 for p in primes):` with `if all(n % p > 0 for p in primes):`."
+}

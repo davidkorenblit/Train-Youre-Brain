@@ -1,0 +1,24 @@
+{
+  "title": "nextcloud-mcp-server: Security Audit (access.py)",
+  "slug": "l4_nextcloud_mcp_server_ghsa_x88r_fhx7_52h6",
+  "level": 4,
+  "language": "python",
+  "source": "GHSA",
+  "repo": "cbcoutinho/nextcloud-mcp-server",
+  "file_path": "nextcloud_mcp_server/api/access.py",
+  "buggy_commit": "25b898622b10f90eae65442194afa5135a0a0dc8",
+  "fixed_commit": "9739058e94510433a587fdb9fa38aee2d5325e40",
+  "ghsa_id": "GHSA-x88r-fhx7-52h6",
+  "cve_id": "CVE-2026-62970",
+  "cwes": [
+    "CWE-306",
+    "CWE-639",
+    "CWE-862"
+  ],
+  "symbols": [
+    "get_user_access",
+    "update_user_scopes"
+  ],
+  "buggy_lines": 95,
+  "fixed_lines": 98
+}

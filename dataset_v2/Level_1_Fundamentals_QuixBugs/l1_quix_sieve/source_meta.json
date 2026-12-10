@@ -1,0 +1,16 @@
+{
+  "title": "Sieve of Eratosthenes Prime Generator",
+  "slug": "l1_quix_sieve",
+  "level": 1,
+  "language": "python",
+  "source": "QuixBugs",
+  "repo": "jkoppel/QuixBugs",
+  "file_path": "python_programs/sieve.py",
+  "buggy_commit": "QuixBugs-master",
+  "fixed_commit": "QuixBugs-correct",
+  "symbols": [
+    "sieve"
+  ],
+  "buggy_lines": 6,
+  "fixed_lines": 6
+}

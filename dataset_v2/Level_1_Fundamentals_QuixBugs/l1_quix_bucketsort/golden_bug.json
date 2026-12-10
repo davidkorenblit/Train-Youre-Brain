@@ -1,0 +1,6 @@
+{
+  "line_number": 7,
+  "severity": "Medium",
+  "bug_description": "Classic algorithmic defect in `bucketsort` on line 7: `for i, count in enumerate(arr):` produces incorrect output.",
+  "suggested_fix": "Ground-truth QuixBugs fix: replace `for i, count in enumerate(arr):` with `for i, count in enumerate(counts):`."
+}

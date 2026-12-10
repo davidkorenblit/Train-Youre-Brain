@@ -1,0 +1,21 @@
+{
+  "title": "EverOS: Security Audit (factory.py)",
+  "slug": "l4_everos_ghsa_grm3_hcqf_hm28",
+  "level": 4,
+  "language": "python",
+  "source": "GHSA",
+  "repo": "EverMind-AI/EverOS",
+  "file_path": "src/everos/component/embedding/factory.py",
+  "buggy_commit": "6dcd3ebda24720e4459075603d9f2fa1ff6ef92f",
+  "fixed_commit": "42629dfd4d06dc833cb662a6592aa4cb8e69828b",
+  "ghsa_id": "GHSA-grm3-hcqf-hm28",
+  "cve_id": "CVE-2026-115875",
+  "cwes": [
+    "CWE-22"
+  ],
+  "symbols": [
+    "build_embedding_provider"
+  ],
+  "buggy_lines": 56,
+  "fixed_lines": 57
+}
