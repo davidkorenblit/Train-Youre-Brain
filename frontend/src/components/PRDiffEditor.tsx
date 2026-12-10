@@ -1,13 +1,13 @@
 // ============================================================================
-// CodeReview Arena - PR Diff & Multi-file Code Editor (v2.0)
-// Supports Full File, Split Diff, and Unified Diff via Monaco DiffEditor.
-// Click listeners attach ONLY to the Modified editor so line numbers never drift.
+// CodeReview Arena - PR Diff & Multi-file Code Editor (GitHub PR Native)
+// Click listeners attach ONLY to Modified editor; disabled while viewing solution diff.
 // ============================================================================
 
 import React, { useRef, useEffect, useState } from "react";
 import Editor, { DiffEditor, OnMount, DiffOnMount } from "@monaco-editor/react";
 import type * as monacoType from "monaco-editor";
 import { PRFile, UserComment } from "../types";
+import { IconFileCode } from "./Icons";
 
 export type EditorViewMode = "full" | "split" | "unified";
 
@@ -41,6 +41,8 @@ export const PRDiffEditor: React.FC<PRDiffEditorProps> = ({
 
   const modifiedEditorRef = useRef<monacoType.editor.IStandaloneCodeEditor | null>(null);
   const decorationsRef = useRef<string[]>([]);
+  const showSolutionDiffRef = useRef(showSolutionDiff);
+  showSolutionDiffRef.current = showSolutionDiff;
 
   useEffect(() => {
     if (showSolutionDiff && solutionCode) {
@@ -55,27 +57,29 @@ export const PRDiffEditor: React.FC<PRDiffEditorProps> = ({
   );
 
   const configureTheme = (monaco: typeof monacoType) => {
-    monaco.editor.defineTheme("codeReviewDark", {
+    monaco.editor.defineTheme("codeReviewGraphite", {
       base: "vs-dark",
       inherit: true,
       rules: [
-        { token: "comment", foreground: "6a9955" },
-        { token: "keyword", foreground: "569cd6" },
-        { token: "string", foreground: "ce9178" },
+        { token: "comment", foreground: "71717a" },
+        { token: "keyword", foreground: "60a5fa" },
+        { token: "string", foreground: "a3e635" },
       ],
       colors: {
         "editor.background": "#0d1117",
         "editorGutter.background": "#0d1117",
-        "editorLineNumber.foreground": "#484f58",
-        "editorLineNumber.activeForeground": "#58a6ff",
+        "editorLineNumber.foreground": "#52525b",
+        "editorLineNumber.activeForeground": "#e4e4e7",
       },
     });
-    monaco.editor.setTheme("codeReviewDark");
+    monaco.editor.setTheme("codeReviewGraphite");
   };
 
   const attachLineClickListener = (editor: monacoType.editor.IStandaloneCodeEditor) => {
     modifiedEditorRef.current = editor;
     editor.onMouseDown((e) => {
+      // Prevent adding comments on solution lines when viewing post-submit solution diff
+      if (showSolutionDiffRef.current) return;
       const lineNumber = e.target.position?.lineNumber;
       if (lineNumber && activeFile) {
         const topPx = editor.getTopForLineNumber(lineNumber) - editor.getScrollTop();
@@ -91,7 +95,6 @@ export const PRDiffEditor: React.FC<PRDiffEditorProps> = ({
 
   const handleDiffMount: DiffOnMount = (diffEditor, monaco) => {
     configureTheme(monaco);
-    // CRITICAL: Attach clicks strictly to the Modified editor so line numbers match buggy_code
     const modified = diffEditor.getModifiedEditor();
     attachLineClickListener(modified);
   };
@@ -111,7 +114,7 @@ export const PRDiffEditor: React.FC<PRDiffEditorProps> = ({
         isWholeLine: true,
         className: "monaco-commented-line",
         glyphMarginClassName: "monaco-glyph-add-btn",
-        glyphMarginHoverMessage: { value: `**הערת סקירה**: ${c.comment}` },
+        glyphMarginHoverMessage: { value: `**Review Comment**: ${c.comment}` },
       },
     }));
 
@@ -145,15 +148,15 @@ export const PRDiffEditor: React.FC<PRDiffEditorProps> = ({
 
   return (
     <div style={{ display: "flex", flexDirection: "column", height: "100%", width: "100%" }}>
-      {/* Multi-file tabs bar (when >1 file) + Diff View Mode Toolbar */}
+      {/* GitHub PR Native File & View Mode Bar */}
       <div
         style={{
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          padding: "6px 12px",
-          background: "#161b22",
-          borderBottom: "1px solid #30363d",
+          padding: "7px 12px",
+          background: "#111113",
+          borderBottom: "1px solid rgba(255,255,255,0.08)",
           gap: "8px",
           direction: "ltr",
         }}
@@ -167,30 +170,33 @@ export const PRDiffEditor: React.FC<PRDiffEditorProps> = ({
             return (
               <button
                 key={f.path}
+                type="button"
                 onClick={() => onSelectFile(f.path)}
                 style={{
                   padding: "4px 10px",
-                  borderRadius: "6px",
-                  border: isActive ? "1px solid #58a6ff" : "1px solid #30363d",
-                  background: isActive ? "rgba(88, 166, 255, 0.14)" : "transparent",
-                  color: isActive ? "#e6edf3" : "#8b949e",
+                  borderRadius: "5px",
+                  border: isActive ? "1px solid rgba(255,255,255,0.22)" : "1px solid transparent",
+                  background: isActive ? "#18181b" : "transparent",
+                  color: isActive ? "#f4f4f5" : "#a1a1aa",
                   fontSize: "12px",
+                  fontFamily: "var(--font-mono)",
                   cursor: "pointer",
-                  display: "flex",
+                  display: "inline-flex",
                   alignItems: "center",
                   gap: "6px",
                 }}
               >
-                <span>📄 {f.path}</span>
+                <IconFileCode size={13} />
+                <span>{f.path}</span>
                 {count > 0 && (
                   <span
                     style={{
-                      background: "#1f6feb",
+                      background: "var(--accent)",
                       color: "#fff",
-                      borderRadius: "10px",
+                      borderRadius: "999px",
                       padding: "0 6px",
-                      fontSize: "11px",
-                      fontWeight: 700,
+                      fontSize: "10.5px",
+                      fontWeight: 600,
                     }}
                   >
                     {count}
@@ -204,22 +210,22 @@ export const PRDiffEditor: React.FC<PRDiffEditorProps> = ({
         <div style={{ display: "flex", alignItems: "center", gap: "4px" }}>
           {(["full", "unified", "split"] as EditorViewMode[]).map((mode) => {
             const disabled = mode !== "full" && !hasBaseDiff && !(showSolutionDiff && solutionCode);
-            const label = mode === "full" ? "Code" : mode === "unified" ? "Unified Diff" : "Split Diff";
+            const label = mode === "full" ? "Code" : mode === "unified" ? "Unified" : "Split";
             return (
               <button
                 key={mode}
+                type="button"
                 disabled={disabled}
                 onClick={() => setViewMode(mode)}
-                title={disabled ? "Diff view requires base code or revealed solution" : label}
                 style={{
                   padding: "3px 8px",
-                  borderRadius: "5px",
-                  fontSize: "11px",
+                  borderRadius: "4px",
+                  fontSize: "11.5px",
                   cursor: disabled ? "not-allowed" : "pointer",
-                  opacity: disabled ? 0.4 : 1,
-                  border: viewMode === mode ? "1px solid #58a6ff" : "1px solid #30363d",
-                  background: viewMode === mode ? "#1f6feb" : "#0d1117",
-                  color: "#e6edf3",
+                  opacity: disabled ? 0.35 : 1,
+                  border: viewMode === mode ? "1px solid rgba(255,255,255,0.2)" : "1px solid transparent",
+                  background: viewMode === mode ? "#18181b" : "transparent",
+                  color: viewMode === mode ? "#f4f4f5" : "#a1a1aa",
                 }}
               >
                 {label}

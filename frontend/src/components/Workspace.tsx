@@ -1,7 +1,5 @@
 // ============================================================================
-// CodeReview Arena - 3-Pane Balanced Workspace Component (v2.0)
-// Supports PR Diff + Multi-file, 4-Metric Interview Rubric, AI Follow-up,
-// and Exam Lockdown Mode (wired in Sprint 2)
+// CodeReview Arena - GitHub PR Native 3-Pane Workspace (Zero Emojis)
 // ============================================================================
 
 import React, { useState, useMemo } from "react";
@@ -21,6 +19,16 @@ import { PRDiffEditor } from "./PRDiffEditor";
 import { InlineCommentForm } from "./InlineCommentForm";
 import { MarkdownViewer } from "./MarkdownViewer";
 import { FollowUpModal } from "./FollowUpModal";
+import {
+  IconArrowRight,
+  IconArrowLeft,
+  IconLock,
+  IconCheck,
+  IconX,
+  IconMessageSquare,
+  IconGitCompare,
+  IconFileCode,
+} from "./Icons";
 
 interface WorkspaceProps {
   challenge: ChallengeDetail;
@@ -115,104 +123,87 @@ export const Workspace: React.FC<WorkspaceProps> = ({
   };
 
   const getHireColor = (signal?: string) => {
-    if (signal === "Strong Hire") return "#10b981";
-    if (signal === "Hire") return "#34d399";
-    if (signal === "Leaning No") return "#f59e0b";
-    return "#ef4444";
+    if (signal === "Strong Hire" || signal === "Hire") return "var(--status-green)";
+    if (signal === "Leaning No") return "var(--status-amber)";
+    return "var(--status-red)";
   };
 
   return (
     <div className="ws-root">
       {lockdownBanner}
 
-      {/* 1. Workspace Top Navigation Header */}
+      {/* 1. Slim GitHub PR Top Header */}
       <header className="ws-header">
         <div className="ws-header-left">
-          <button onClick={onBackToHub} className="ws-btn-back" title="חזרה לקטלוג האתגרים">
-            ← חזרה לקטלוג האתגרים
+          <button type="button" onClick={onBackToHub} className="btn btn-ghost" style={{ padding: "5px 8px" }}>
+            <IconArrowRight size={14} />
+            <span>חזרה</span>
           </button>
+          <span className="hub-divider">/</span>
           <div className="ws-title-group">
-            <h2 className="ws-title">
-              {hebrew ? hebrew.hebrewTitle : challenge.title}
-            </h2>
-            <span className="ws-slug">({resolvedActivePath})</span>
+            <h2 className="ws-title">{hebrew ? hebrew.hebrewTitle : challenge.title}</h2>
+            <span className="ws-slug ltr-mono">{resolvedActivePath}</span>
           </div>
         </div>
 
-        <div className="ws-header-right" style={{ gap: "8px" }}>
+        <div className="ws-header-right">
           {onToggleInterviewMode && (
             <button
+              type="button"
               onClick={onToggleInterviewMode}
+              className="btn"
               style={{
                 padding: "4px 10px",
-                borderRadius: "6px",
-                border: mode === "interview" ? "1px solid #f59e0b" : "1px solid #30363d",
-                background: mode === "interview" ? "rgba(245,158,11,0.18)" : "transparent",
-                color: mode === "interview" ? "#fbbf24" : "#94a3b8",
                 fontSize: "12px",
-                cursor: "pointer",
-                fontWeight: 600,
+                borderColor: mode === "interview" ? "rgba(234,179,8,0.45)" : undefined,
+                color: mode === "interview" ? "#facc15" : "var(--text-muted)",
               }}
-              title="הפעל/כבה מצב ראיון עם טיימר ונעילה"
             >
-              {mode === "interview" ? "🔒 Interview Mode פעיל" : "⏱️ מצב ראיון (Lockdown)"}
+              <IconLock size={13} />
+              <span>{mode === "interview" ? "Interview Mode" : "מצב ראיון"}</span>
             </button>
           )}
-          <span className={`ws-level-badge level-${challenge.level}`}>
-            Level {challenge.level}
+          <span className="pr-level-tag">
+            <span className={`status-dot level-${challenge.level}`} />
+            <span className="ltr-mono" style={{ fontSize: "12px" }}>L{challenge.level}</span>
           </span>
           {solvedRecord && (
-            <span className="ws-solved-badge">
-              ✅ פוענח ({solvedRecord.score} נק')
+            <span className="pr-score-badge num-tabular">
+              <IconCheck size={12} />
+              <span>{solvedRecord.score}</span>
             </span>
           )}
           {authUser && (
-            <span className="ws-user-chip">@{authUser.username}</span>
+            <span className="ltr-mono" style={{ fontSize: "12px", color: "var(--text-dim)" }}>
+              @{authUser.username}
+            </span>
           )}
         </div>
       </header>
 
-      {/* 2. Main 3-Pane Body */}
+      {/* 2. 3-Pane Workspace Body */}
       <div className="ws-body">
-        {/* PANE 1: Context & Briefing */}
+        {/* PANE 1: Briefing & Technical Spec */}
         <aside className="ws-pane ws-pane-briefing">
           {hebrew && (
-            <div className="ws-hebrew-card">
-              <div className="ws-hebrew-header">
-                <span className="ws-tag-hebrew">💡 תמצית בעברית</span>
-                <span className="ws-hebrew-category">{hebrew.category}</span>
-              </div>
-              <h3 className="ws-hebrew-title">{hebrew.hebrewTitle}</h3>
-              <p className="ws-hebrew-text">{hebrew.summary}</p>
+            <div className="ws-brief-section">
+              <span className="ws-brief-label">תקציר המשימה</span>
+              <p className="ws-brief-text">{hebrew.summary}</p>
+              <span className="ws-brief-label" style={{ marginTop: "6px" }}>התנהגות מצופה</span>
+              <p className="ws-brief-text" style={{ color: "var(--text-muted)" }}>{hebrew.expectedBehavior}</p>
             </div>
           )}
 
-          <div className="ws-english-readme-container">
-            <div className="ws-readme-header">
-              <span>📖 PR Context & Specification</span>
-            </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+            <span className="ws-brief-label">Technical Specification</span>
             <div className="ws-readme-body">
-              <MarkdownViewer
-                content={challenge.context_prompt}
-                showHebrewIntro={false}
-              />
+              <MarkdownViewer content={challenge.context_prompt} showHebrewIntro={false} />
             </div>
           </div>
         </aside>
 
         {/* PANE 2: Center - PR Diff & Multi-file Monaco Editor */}
         <main className="ws-pane ws-pane-editor">
-          <div className="ws-editor-header">
-            <div className="ws-file-meta">
-              <span>📄</span>
-              <strong>{resolvedActivePath}</strong>
-              <span className="ws-lang-tag">{challenge.language || "python"}</span>
-            </div>
-            <div className="ws-editor-hint">
-              <span>לחץ על שורה בצד ה-Modified להוספת הערת ביקורת 💬</span>
-            </div>
-          </div>
-
           <div className="ws-editor-content">
             <PRDiffEditor
               files={prFiles}
@@ -240,26 +231,23 @@ export const Workspace: React.FC<WorkspaceProps> = ({
           </div>
         </main>
 
-        {/* PANE 3: Findings & AI Review Inspector */}
+        {/* PANE 3: Findings & AI Rubric Inspector */}
         <aside className="ws-pane ws-pane-findings">
-          <div className="ws-findings-header" style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <div>
-              <h3>ממצאי ביקורת ({comments.length})</h3>
-              <span className="ws-findings-sub">הערות שהוספת לשורות הקוד</span>
-            </div>
-            <div style={{ display: "flex", gap: "4px" }} title="שפת משוב ה-AI וה-Scorecard">
+          <div className="ws-findings-header">
+            <h3 className="num-tabular">ממצאי סקירה ({comments.length})</h3>
+            <div style={{ display: "flex", gap: "4px" }} title="שפת המשוב וה-Scorecard">
               {(["he", "en"] as ReportLanguage[]).map((lang) => (
                 <button
                   key={lang}
+                  type="button"
                   onClick={() => onChangeReportLanguage(lang)}
+                  className="btn"
                   style={{
-                    padding: "3px 7px",
-                    borderRadius: "5px",
+                    padding: "2px 7px",
                     fontSize: "11px",
-                    cursor: "pointer",
-                    border: reportLanguage === lang ? "1px solid #58a6ff" : "1px solid #30363d",
-                    background: reportLanguage === lang ? "#1f6feb" : "transparent",
-                    color: "#e6edf3",
+                    background: reportLanguage === lang ? "var(--bg-hover)" : "transparent",
+                    borderColor: reportLanguage === lang ? "var(--border-strong)" : "transparent",
+                    color: reportLanguage === lang ? "var(--text-main)" : "var(--text-dim)",
                   }}
                 >
                   {lang === "he" ? "עברית" : "EN"}
@@ -271,33 +259,35 @@ export const Workspace: React.FC<WorkspaceProps> = ({
           <div className="ws-findings-list">
             {comments.length === 0 ? (
               <div className="ws-findings-empty">
-                <span>🔍</span>
-                <p>עדיין לא הוספת ממצאים.</p>
-                <small>עבור על הקוד במרכז, לחץ על שורות בעייתיות והוסף הערה מנומקת.</small>
+                <IconMessageSquare size={20} />
+                <p>אין ממצאים עדיין</p>
+                <span>לחץ על מספר שורה בקוד כדי להוסיף הערת Review.</span>
               </div>
             ) : (
               comments.map((c) => (
                 <div key={`${c.file_path || "default"}-${c.line_number}`} className="ws-comment-card">
                   <div className="ws-comment-card-top">
-                    <span className="ws-comment-line">
-                      {prFiles.length > 1 && c.file_path ? `${c.file_path}:` : "שורה "}
+                    <span className="ws-comment-line ltr-mono">
+                      {prFiles.length > 1 && c.file_path ? `${c.file_path}:` : "L"}
                       {c.line_number}
                     </span>
                     <span className={`ws-comment-severity ${c.severity.toLowerCase()}`}>
                       {c.severity}
                     </span>
                     <button
-                      className="ws-btn-delete-comment"
+                      type="button"
+                      className="btn-icon"
                       onClick={() => onDeleteComment(c.line_number, c.file_path)}
-                      title="מחק ממצא"
+                      title="מחק הערה"
+                      aria-label="מחק הערה"
                     >
-                      ✕
+                      <IconX size={13} />
                     </button>
                   </div>
                   <p className="ws-comment-text">{c.comment}</p>
                   {c.suggested_fix && (
                     <div className="ws-comment-fix">
-                      <span className="ws-fix-label">הצעת תיקון:</span>
+                      <span>הצעת תיקון:</span>
                       <code>{c.suggested_fix}</code>
                     </div>
                   )}
@@ -308,46 +298,44 @@ export const Workspace: React.FC<WorkspaceProps> = ({
 
           <div className="ws-findings-action">
             <button
-              className="ws-btn-submit"
+              type="button"
+              className="btn btn-primary"
+              style={{ width: "100%", padding: "9px 14px" }}
               onClick={onSubmitReview}
               disabled={comments.length === 0 || isSubmitting}
             >
-              {isSubmitting ? "שופט את הביקורת... ⏳" : `🚀 שלח לבדיקת AI (${comments.length})`}
+              {isSubmitting ? "מעריך ביקורת..." : `הגש Review להערכה (${comments.length})`}
             </button>
           </div>
 
-          {/* AI Evaluation Result Card + 4-Metric Interview Rubric */}
+          {/* Evaluation & 4-Metric Rubric */}
           {evaluation && (
             <div className="ws-ai-evaluation-box">
-              <div className="ws-eval-header">
-                <h4>🤖 תוצאות שפיטת AI:</h4>
-                <div className="ws-eval-score">
-                  <strong>{evaluation.score}</strong> / 100
-                </div>
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <span className="ws-brief-label">תוצאות הערכה</span>
+                <strong className="num-tabular" style={{ fontSize: "16px" }}>
+                  {evaluation.score} / 100
+                </strong>
               </div>
 
               {evaluation.rubric && (
                 <div
                   style={{
-                    background: "rgba(15,23,42,0.7)",
-                    border: "1px solid rgba(255,255,255,0.08)",
-                    borderRadius: "8px",
+                    background: "var(--bg-surface)",
+                    border: "1px solid var(--border-subtle)",
+                    borderRadius: "var(--radius-sm)",
                     padding: "10px",
-                    marginBottom: "10px",
-                    fontSize: "12px",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "7px",
                   }}
                 >
-                  <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "8px" }}>
-                    <span
-                      style={{
-                        fontWeight: 700,
-                        color: getHireColor(evaluation.rubric.hire_signal),
-                      }}
-                    >
-                      Hire Signal: {evaluation.rubric.hire_signal}
-                    </span>
-                    <span style={{ color: "#94a3b8" }}>
-                      רמה משוערת: <strong style={{ color: "#e2e8f0" }}>{evaluation.rubric.seniority_estimate}</strong>
+                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: "12px" }}>
+                    <strong style={{ color: getHireColor(evaluation.rubric.hire_signal) }}>
+                      {evaluation.rubric.hire_signal}
+                    </strong>
+                    <span style={{ color: "var(--text-muted)" }}>
+                      {evaluation.rubric.seniority_estimate}
                     </span>
                   </div>
                   {[
@@ -356,17 +344,17 @@ export const Workspace: React.FC<WorkspaceProps> = ({
                     ["איכות פתרון", evaluation.rubric.solution_quality],
                     ["תקשורת", evaluation.rubric.communication],
                   ].map(([label, val]) => (
-                    <div key={String(label)} style={{ marginBottom: "5px" }}>
-                      <div style={{ display: "flex", justifyContent: "space-between", fontSize: "11px", color: "#cbd5e1" }}>
+                    <div key={String(label)}>
+                      <div style={{ display: "flex", justifyContent: "space-between", fontSize: "11px", color: "var(--text-muted)", marginBottom: "3px" }}>
                         <span>{label}</span>
-                        <span>{val}%</span>
+                        <span className="num-tabular">{val}%</span>
                       </div>
-                      <div style={{ height: "5px", background: "rgba(255,255,255,0.08)", borderRadius: "4px", overflow: "hidden" }}>
+                      <div style={{ height: "3px", background: "var(--bg-hover)", borderRadius: "2px", overflow: "hidden" }}>
                         <div
                           style={{
                             width: `${val}%`,
                             height: "100%",
-                            background: Number(val) >= 75 ? "#10b981" : Number(val) >= 50 ? "#f59e0b" : "#ef4444",
+                            background: Number(val) >= 75 ? "var(--status-green)" : Number(val) >= 50 ? "var(--status-amber)" : "var(--status-red)",
                           }}
                         />
                       </div>
@@ -375,44 +363,57 @@ export const Workspace: React.FC<WorkspaceProps> = ({
                 </div>
               )}
 
-              <div className="ws-eval-feedback">
-                <p>{evaluation.ai_feedback}</p>
-                {evaluation.followup_summary && (
-                  <p style={{ marginTop: "6px", color: "#67e8f9", fontSize: "12px" }}>
-                    🎤 סיכום Follow-up: {evaluation.followup_summary}
-                  </p>
-                )}
-              </div>
+              <p style={{ fontSize: "12.5px", color: "var(--text-secondary)", lineHeight: 1.55 }}>
+                {evaluation.ai_feedback}
+              </p>
 
-              <div className="ws-eval-metrics-pills">
-                <span className="ws-pill-success">🎯 {evaluation.true_positives.length} פגיעות</span>
-                <span className="ws-pill-warning">⚠️ {evaluation.false_positives.length} שווא</span>
-                <span className="ws-pill-danger">🔍 {evaluation.false_negatives.length} פוספסו</span>
-              </div>
-
-              {evaluationResponse?.solution_code && (
-                <div className="ws-solution-drawer" style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
-                  <button
-                    className="ws-btn-toggle-solution"
-                    onClick={() => setShowSolutionDiff((prev) => !prev)}
-                  >
-                    {showSolutionDiff ? "חזור לקוד הפגום" : "🔀 השווה מול הפתרון ב-DiffEditor"}
-                  </button>
-                  {evaluationResponse.submission_id && onOpenReport && (
-                    <button
-                      className="ws-btn-toggle-solution"
-                      style={{ borderColor: "#58a6ff", color: "#58a6ff" }}
-                      onClick={() => onOpenReport(evaluationResponse.submission_id)}
-                    >
-                      📄 פתח Scorecard מלא
-                    </button>
-                  )}
-                </div>
+              {evaluation.followup_summary && (
+                <p style={{ fontSize: "12px", color: "var(--text-muted)", borderTop: "1px solid var(--border-subtle)", paddingTop: "6px" }}>
+                  <strong>Follow-up:</strong> {evaluation.followup_summary}
+                </p>
               )}
 
-              <button className="ws-btn-next-challenge" onClick={onNextChallenge}>
-                המשך לאתגר הבא ➔
-              </button>
+              <div style={{ display: "flex", gap: "8px", fontSize: "11.5px", color: "var(--text-muted)" }} className="num-tabular">
+                <span>פגיעות: <strong style={{ color: "var(--status-green)" }}>{evaluation.true_positives.length}</strong></span>
+                <span>שווא: <strong style={{ color: "var(--status-amber)" }}>{evaluation.false_positives.length}</strong></span>
+                <span>פוספסו: <strong style={{ color: "var(--status-red)" }}>{evaluation.false_negatives.length}</strong></span>
+              </div>
+
+              <div style={{ display: "flex", flexDirection: "column", gap: "6px", marginTop: "4px" }}>
+                {evaluationResponse?.solution_code && (
+                  <button
+                    type="button"
+                    className="btn"
+                    style={{ width: "100%", fontSize: "12px" }}
+                    onClick={() => setShowSolutionDiff((prev) => !prev)}
+                  >
+                    <IconGitCompare size={13} />
+                    <span>{showSolutionDiff ? "חזור לקוד הפגום" : "השווה מול הפתרון ב-Diff"}</span>
+                  </button>
+                )}
+
+                {evaluationResponse?.submission_id && onOpenReport && (
+                  <button
+                    type="button"
+                    className="btn"
+                    style={{ width: "100%", fontSize: "12px" }}
+                    onClick={() => onOpenReport(evaluationResponse.submission_id)}
+                  >
+                    <IconFileCode size={13} />
+                    <span>פתח Candidate Scorecard</span>
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  className="btn btn-primary"
+                  style={{ width: "100%", fontSize: "12.5px" }}
+                  onClick={onNextChallenge}
+                >
+                  <span>לאתגר הבא</span>
+                  <IconArrowLeft size={13} />
+                </button>
+              </div>
             </div>
           )}
         </aside>

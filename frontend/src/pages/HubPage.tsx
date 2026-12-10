@@ -1,18 +1,30 @@
 // ============================================================================
-// CodeReview Arena - Hub & Category Browser Page
-// Colorful categories, progress telemetry, and rich Hebrew hover previews
+// CodeReview Arena - Linear Minimal Dark Hub (PR Table + Interview Tracks)
+// Zero Card-ception • Zero Emojis • Accessible Semantic Table & Tabs
 // ============================================================================
 
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { ChallengeMetadata, SolvedRecord, AuthUser, InterviewTrack } from "../types";
 import { getChallengeHebrewSummary } from "../data/challengeSummaries";
 import { TracksView } from "../components/TracksView";
+import {
+  IconGitPullRequest,
+  IconSearch,
+  IconCheck,
+  IconLayers,
+  IconLogOut,
+  IconGithub,
+  IconLock,
+  IconBarChart,
+} from "../components/Icons";
 
 interface HubPageProps {
   challenges: ChallengeMetadata[];
   tracks: InterviewTrack[];
   solvedMap: Record<string, SolvedRecord>;
   authUser: AuthUser | null;
+  showAdminLink?: boolean;
+  onOpenAdmin?: () => void;
   onSelectChallenge: (slug: string, interviewMode?: boolean) => void;
   onSignOut: () => void;
   onLoginWithGithub: () => void;
@@ -23,287 +35,266 @@ export const HubPage: React.FC<HubPageProps> = ({
   tracks,
   solvedMap,
   authUser,
+  showAdminLink = false,
+  onOpenAdmin,
   onSelectChallenge,
   onSignOut,
   onLoginWithGithub,
 }) => {
-  const [activeTab, setActiveTab] = useState<"tracks" | "library">("tracks");
-  const [selectedLevel, setSelectedLevel] = useState<number | null>(1);
-  const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<"library" | "tracks">("library");
+  const [selectedLevel, setSelectedLevel] = useState<number | "all">("all");
+  const [searchQuery, setSearchQuery] = useState("");
 
   const solvedCount = Object.keys(solvedMap).length;
   const totalCount = challenges.length;
   const progressPercent = totalCount > 0 ? Math.round((solvedCount / totalCount) * 100) : 0;
 
-  // Level statistics
-  const level1 = challenges.filter((c) => c.level === 1);
-  const level2 = challenges.filter((c) => c.level === 2);
-  const level3 = challenges.filter((c) => c.level === 3);
+  const levelCounts = useMemo(
+    () => ({
+      1: challenges.filter((c) => c.level === 1).length,
+      2: challenges.filter((c) => c.level === 2).length,
+      3: challenges.filter((c) => c.level === 3).length,
+    }),
+    [challenges]
+  );
 
-  const level1Solved = level1.filter((c) => solvedMap[c.id]).length;
-  const level2Solved = level2.filter((c) => solvedMap[c.id]).length;
-  const level3Solved = level3.filter((c) => solvedMap[c.id]).length;
+  const filteredChallenges = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    return challenges.filter((c) => {
+      if (selectedLevel !== "all" && c.level !== selectedLevel) return false;
+      if (!q) return true;
+      const summary = getChallengeHebrewSummary(c.slug);
+      return (
+        c.title.toLowerCase().includes(q) ||
+        c.slug.toLowerCase().includes(q) ||
+        (summary?.hebrewTitle.toLowerCase().includes(q) ?? false) ||
+        (summary?.category.toLowerCase().includes(q) ?? false)
+      );
+    });
+  }, [challenges, selectedLevel, searchQuery]);
 
-  const activeCategoryList = challenges.filter((c) => c.level === selectedLevel);
-  const hoveredSummary = hoveredSlug ? getChallengeHebrewSummary(hoveredSlug) : null;
-  const hoveredChallenge = challenges.find((c) => c.slug === hoveredSlug);
+  const levelLabel = (lvl: number) =>
+    lvl === 1 ? "Logic" : lvl === 2 ? "Engineering" : "Security CVE";
 
   return (
     <div className="hub-root">
-      {/* 1. Header Bar */}
+      {/* 1. Minimal Top Bar */}
       <header className="hub-topbar">
         <div className="hub-brand">
-          <span className="hub-logo">🧠</span>
-          <div>
-            <h1 className="hub-title">CodeReview Arena</h1>
-            <span className="hub-subtitle">סימולטור אימון מתקדם לביקורת קוד</span>
+          <div className="hub-brand-mark">
+            <IconGitPullRequest size={15} />
           </div>
+          <h1 className="hub-title ltr-mono">CodeReview Arena</h1>
+          <span className="hub-divider">/</span>
+          <span className="hub-subtitle">סימולטור ראיונות Code Review</span>
         </div>
 
         <div className="hub-topbar-actions">
+          <div className="hub-progress-pill" title="התקדמות כללית">
+            <span className="num-tabular">
+              {solvedCount}/{totalCount} ({progressPercent}%)
+            </span>
+            <div className="hub-mini-bar">
+              <div className="hub-mini-bar-fill" style={{ width: `${progressPercent}%` }} />
+            </div>
+          </div>
+
+          {showAdminLink && onOpenAdmin && (
+            <button type="button" className="btn" onClick={onOpenAdmin}>
+              <IconBarChart size={14} />
+              <span>Admin</span>
+            </button>
+          )}
+
           {authUser ? (
             <div className="hub-user-pill">
               {authUser.avatar_url && (
                 <img src={authUser.avatar_url} alt={authUser.username} className="hub-avatar" />
               )}
-              <span className="hub-username">@{authUser.username}</span>
-              <button onClick={onSignOut} className="hub-btn-signout" title="יציאה">
-                יציאה
+              <span className="ltr-mono">@{authUser.username}</span>
+              <button
+                type="button"
+                onClick={onSignOut}
+                className="btn-icon"
+                title="התנתק"
+                aria-label="התנתק"
+              >
+                <IconLogOut size={14} />
               </button>
             </div>
           ) : (
-            <button onClick={onLoginWithGithub} className="hub-btn-signin">
-              התחבר עם GitHub
+            <button type="button" onClick={onLoginWithGithub} className="btn btn-primary">
+              <IconGithub size={14} />
+              <span>התחבר עם GitHub</span>
             </button>
           )}
         </div>
       </header>
 
-      {/* 2. Hero Progress Bar */}
-      <div className="hub-hero-banner">
-        <div className="hub-progress-card">
-          <div className="hub-progress-header">
-            <div>
-              <h2>{authUser ? `שלום, ${authUser.username}!` : "שלום, סוקר קוד!"}</h2>
-              <p>בחר רמת קושי, עיין בתקציר הבעיה בעברית, והתחל בביקורת הקוד.</p>
-            </div>
-            <div className="hub-stat-bubble">
-              <span className="hub-stat-num">{solvedCount} / {totalCount}</span>
-              <span className="hub-stat-label">אתגרים פוענחו ({progressPercent}%)</span>
-            </div>
-          </div>
-
-          <div className="hub-progress-track">
-            <div className="hub-progress-fill" style={{ width: `${progressPercent}%` }} />
-          </div>
+      {/* 2. Flat Navigation Tabs & Filters */}
+      <div className="hub-toolbar">
+        <div className="hub-tabs" role="tablist" aria-label="תצוגת אתגרים">
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "library"}
+            className={`hub-tab ${activeTab === "library" ? "active" : ""}`}
+            onClick={() => setActiveTab("library")}
+          >
+            <IconGitPullRequest size={14} />
+            <span>ספריית PRs ({totalCount})</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={activeTab === "tracks"}
+            className={`hub-tab ${activeTab === "tracks" ? "active" : ""}`}
+            onClick={() => setActiveTab("tracks")}
+          >
+            <IconLayers size={14} />
+            <span>מסלולי הכנה ({tracks.length})</span>
+          </button>
         </div>
+
+        {activeTab === "library" && (
+          <div className="hub-filters">
+            <div className="hub-search-wrap">
+              <IconSearch size={14} className="hub-search-icon" />
+              <input
+                type="search"
+                className="hub-search-input"
+                placeholder="חיפוש לפי פרויקט או כותרת..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                aria-label="חיפוש אתגרי קוד"
+              />
+            </div>
+
+            <button
+              type="button"
+              className={`filter-pill ${selectedLevel === "all" ? "active" : ""}`}
+              onClick={() => setSelectedLevel("all")}
+            >
+              הכל ({totalCount})
+            </button>
+            {[1, 2, 3].map((lvl) => (
+              <button
+                key={lvl}
+                type="button"
+                className={`filter-pill ${selectedLevel === lvl ? "active" : ""}`}
+                onClick={() => setSelectedLevel(lvl)}
+              >
+                <span className={`status-dot level-${lvl}`} />
+                <span>
+                  L{lvl} {levelLabel(lvl)} ({levelCounts[lvl as 1 | 2 | 3]})
+                </span>
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
-      {/* 2.5 Hub Navigation Tabs: Interview Tracks vs Full Library */}
-      <div style={{ display: "flex", gap: "10px", maxWidth: "1200px", margin: "0 auto 14px auto", padding: "0 24px" }}>
-        <button
-          onClick={() => setActiveTab("tracks")}
-          style={{
-            padding: "9px 16px",
-            borderRadius: "8px",
-            border: activeTab === "tracks" ? "1px solid #58a6ff" : "1px solid #30363d",
-            background: activeTab === "tracks" ? "rgba(88,166,255,0.16)" : "#111827",
-            color: activeTab === "tracks" ? "#f8fafc" : "#94a3b8",
-            fontWeight: 700,
-            cursor: "pointer",
-            fontSize: "13.5px",
-          }}
-        >
-          🎯 מסלולי הכנה לראיונות ({tracks.length} Tracks)
-        </button>
-        <button
-          onClick={() => setActiveTab("library")}
-          style={{
-            padding: "9px 16px",
-            borderRadius: "8px",
-            border: activeTab === "library" ? "1px solid #58a6ff" : "1px solid #30363d",
-            background: activeTab === "library" ? "rgba(88,166,255,0.16)" : "#111827",
-            color: activeTab === "library" ? "#f8fafc" : "#94a3b8",
-            fontWeight: 700,
-            cursor: "pointer",
-            fontSize: "13.5px",
-          }}
-        >
-          📚 כל האתגרים ({challenges.length} Real-World PRs)
-        </button>
-      </div>
-
+      {/* 3. Main Content: Tracks OR Dense PR Table */}
       {activeTab === "tracks" ? (
-        <div style={{ maxWidth: "1200px", margin: "0 auto", padding: "0 24px 32px 24px" }}>
-          <TracksView
-            tracks={tracks}
-            solvedMap={solvedMap}
-            onSelectChallenge={onSelectChallenge}
-          />
-        </div>
+        <TracksView
+          tracks={tracks}
+          solvedMap={solvedMap}
+          onSelectChallenge={onSelectChallenge}
+        />
       ) : (
-        <>
-      {/* 3. Three Colorful Categories */}
-      <div className="hub-categories-grid">
-        {/* Category 1: Fundamentals */}
-        <div
-          className={`hub-category-card level-1 ${selectedLevel === 1 ? "active" : ""}`}
-          onClick={() => setSelectedLevel(1)}
-        >
-          <div className="hub-card-top">
-            <span className="hub-card-badge">Level 1</span>
-            <span className="hub-card-count">{level1Solved}/{level1.length} פוענחו</span>
-          </div>
-          <h3>🟢 Real-World Logic</h3>
-          <p>באגים לוגיים וקצה אמיתיים מתוך פרויקטי Python מובילים (BugsInPy).</p>
-          <div className="hub-card-footer">
-            <span>{level1.length} אתגרים</span>
-            <span className="hub-arrow">{selectedLevel === 1 ? "▼ נבחר" : "בחר ➔"}</span>
-          </div>
-        </div>
-
-        {/* Category 2: Software Engineering */}
-        <div
-          className={`hub-category-card level-2 ${selectedLevel === 2 ? "active" : ""}`}
-          onClick={() => setSelectedLevel(2)}
-        >
-          <div className="hub-card-top">
-            <span className="hub-card-badge">Level 2</span>
-            <span className="hub-card-count">{level2Solved}/{level2.length} פוענחו</span>
-          </div>
-          <h3>🟡 Software Engineering</h3>
-          <p>ארכיטקטורת תוכנה, מבני נתונים מורכבים, תבניות עיצוב, דליפות זיכרון ו-OOP.</p>
-          <div className="hub-card-footer">
-            <span>10 אתגרים</span>
-            <span className="hub-arrow">{selectedLevel === 2 ? "▼ נבחר" : "בחר ➔"}</span>
-          </div>
-        </div>
-
-        {/* Category 3: Real-World Backend */}
-        <div
-          className={`hub-category-card level-3 ${selectedLevel === 3 ? "active" : ""}`}
-          onClick={() => setSelectedLevel(3)}
-        >
-          <div className="hub-card-top">
-            <span className="hub-card-badge">Level 3</span>
-            <span className="hub-card-count">{level3Solved}/{level3.length} פוענחו</span>
-          </div>
-          <h3>🔴 Real-World Backend & Sec</h3>
-          <p>אבטחת מידע (SQLi, IDOR, SSRF), Concurrency, נעילות ו-Production Failures.</p>
-          <div className="hub-card-footer">
-            <span>10 אתגרים</span>
-            <span className="hub-arrow">{selectedLevel === 3 ? "▼ נבחר" : "בחר ➔"}</span>
-          </div>
-        </div>
-      </div>
-
-      {/* 4. Challenge List & Live Hover Preview Container */}
-      <div className="hub-challenges-browser">
-        <div className="hub-browser-header">
-          <h3>
-            רשימת אתגרים:{" "}
-            {selectedLevel === 1
-              ? "🟢 Level 1: Fundamentals"
-              : selectedLevel === 2
-              ? "🟡 Level 2: Software Engineering"
-              : "🔴 Level 3: Real-World Backend"}
-          </h3>
-          <span className="hub-browser-hint">
-            עבור עם העכבר מעל כל אתגר לתקציר מהיר בעברית, לחץ עליו כדי לפתוח את הקוד.
-          </span>
-        </div>
-
-        <div className="hub-browser-content">
-          {/* Left Column: Challenge Items List */}
-          <div className="hub-challenges-list">
-            {activeCategoryList.map((item, index) => {
-              const itemSummary = getChallengeHebrewSummary(item.slug);
-              const isSolved = Boolean(solvedMap[item.id]);
-              const solvedRecord = solvedMap[item.id];
-              const isHovered = hoveredSlug === item.slug;
-
-              return (
-                <div
-                  key={item.id}
-                  className={`hub-challenge-row ${isHovered ? "hovered" : ""} ${isSolved ? "solved" : ""}`}
-                  onMouseEnter={() => setHoveredSlug(item.slug)}
-                  onClick={() => onSelectChallenge(item.slug)}
-                >
-                  <div className="hub-row-left">
-                    <span className="hub-row-index">#{index + 1}</span>
-                    <div className="hub-row-titles">
-                      <strong>{itemSummary ? itemSummary.hebrewTitle : item.title}</strong>
-                      <span className="hub-row-slug">{item.slug}.py</span>
-                    </div>
-                  </div>
-
-                  <div className="hub-row-right">
-                    {isSolved ? (
-                      <span className="hub-badge-solved">
-                        ✅ פוענח ({solvedRecord?.score} נק')
+        <div className="pr-table-wrap">
+          <table className="pr-table">
+            <thead>
+              <tr>
+                <th scope="col" style={{ width: "44px" }}>סטטוס</th>
+                <th scope="col">Pull Request</th>
+                <th scope="col">רמה</th>
+                <th scope="col">ציון</th>
+                <th scope="col" style={{ width: "160px" }}>פעולה</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredChallenges.map((c) => {
+                const solved = solvedMap[c.id];
+                const summary = getChallengeHebrewSummary(c.slug);
+                return (
+                  <tr
+                    key={c.id}
+                    onClick={() => onSelectChallenge(c.slug, false)}
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        onSelectChallenge(c.slug, false);
+                      }
+                    }}
+                  >
+                    <td>
+                      {solved ? (
+                        <span style={{ color: "var(--status-green)" }} title="פוענח">
+                          <IconCheck size={15} />
+                        </span>
+                      ) : (
+                        <span className="status-dot muted" title="טרם נפתר" />
+                      )}
+                    </td>
+                    <td>
+                      <div className="pr-title-cell">
+                        <span className="pr-title-main">
+                          {summary ? summary.hebrewTitle : c.title}
+                        </span>
+                        <span className="pr-title-sub ltr-mono">{c.slug}.py</span>
+                      </div>
+                    </td>
+                    <td>
+                      <span className="pr-level-tag">
+                        <span className={`status-dot level-${c.level}`} />
+                        <span>L{c.level} • {levelLabel(c.level)}</span>
                       </span>
-                    ) : (
-                      <span className="hub-badge-unsolved">טרם נבדק</span>
-                    )}
-                    <span className="hub-row-arrow">➔</span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+                    </td>
+                    <td className="num-tabular">
+                      {solved ? (
+                        <span className="pr-score-badge">{solved.score} / 100</span>
+                      ) : (
+                        <span className="pr-unsolved">—</span>
+                      )}
+                    </td>
+                    <td onClick={(e) => e.stopPropagation()}>
+                      <div style={{ display: "flex", gap: "6px" }}>
+                        <button
+                          type="button"
+                          className="btn"
+                          style={{ padding: "4px 10px", fontSize: "12px" }}
+                          onClick={() => onSelectChallenge(c.slug, false)}
+                        >
+                          סקירה
+                        </button>
+                        <button
+                          type="button"
+                          className="btn btn-ghost"
+                          style={{ padding: "4px 8px", fontSize: "12px" }}
+                          title="התחל במצב ראיון נעול (Lockdown)"
+                          onClick={() => onSelectChallenge(c.slug, true)}
+                        >
+                          <IconLock size={13} />
+                          <span>ראיון</span>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                );
+              })}
 
-          {/* Right Column: Floating Hebrew Preview Card */}
-          <div className="hub-preview-column">
-            {hoveredSummary && hoveredChallenge ? (
-              <div className="hub-preview-card">
-                <div className="hub-preview-header">
-                  <span className={`hub-preview-level-badge level-${hoveredChallenge.level}`}>
-                    Level {hoveredChallenge.level}
-                  </span>
-                  <span className="hub-preview-category">{hoveredSummary.category}</span>
-                </div>
-
-                <h4 className="hub-preview-title">{hoveredSummary.hebrewTitle}</h4>
-                <div className="hub-preview-slug">{hoveredChallenge.slug}.py</div>
-
-                <div className="hub-preview-section">
-                  <strong>💡 תקציר הבאג והתרחיש:</strong>
-                  <p>{hoveredSummary.summary}</p>
-                </div>
-
-                <div className="hub-preview-section">
-                  <strong>🎯 התנהגות מצופה ותקינה:</strong>
-                  <p>{hoveredSummary.expectedBehavior}</p>
-                </div>
-
-                {hoveredSummary.reviewTips && hoveredSummary.reviewTips.length > 0 && (
-                  <div className="hub-preview-section tips">
-                    <strong>🔍 דגשים לחקירה בקוד:</strong>
-                    <ul>
-                      {hoveredSummary.reviewTips.map((tip, i) => (
-                        <li key={i}>{tip}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                <button
-                  className="hub-btn-launch"
-                  onClick={() => onSelectChallenge(hoveredChallenge.slug)}
-                >
-                  פתח אתגר זה לביקורת קוד 🚀
-                </button>
-              </div>
-            ) : (
-              <div className="hub-preview-placeholder">
-                <span className="hub-placeholder-icon">👆</span>
-                <p>עבור עם העכבר מעל אחד האתגרים ברשימה כדי לראות את התקציר המלא בעברית כאן.</p>
-              </div>
-            )}
-          </div>
+              {filteredChallenges.length === 0 && (
+                <tr>
+                  <td colSpan={5} style={{ textAlign: "center", padding: "32px", color: "var(--text-dim)" }}>
+                    לא נמצאו אתגרים תואמים לחיפוש.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
         </div>
-      </div>
-      </>
       )}
     </div>
   );

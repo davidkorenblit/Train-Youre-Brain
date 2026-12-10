@@ -97,7 +97,7 @@ export function useExamLockdown({
     const handleVisibility = () => {
       if (document.hidden) {
         setTelemetry((t) => ({ ...t, tab_switches: (t.tab_switches || 0) + 1 }));
-        setWarningMessage("⚠️ תועד מעבר טאב / חלון — האירוע נשמר ב-Integrity Telemetry.");
+        setWarningMessage("תועד מעבר טאב / חלון — האירוע נשמר ב-Integrity Telemetry.");
       }
     };
 
@@ -106,14 +106,14 @@ export function useExamLockdown({
       setIsFullscreen(active);
       if (!active) {
         setTelemetry((t) => ({ ...t, fullscreen_exits: (t.fullscreen_exits || 0) + 1 }));
-        setWarningMessage("⚠️ יצאת ממסך מלא במצב ראיון. לחץ כדי לחזור למסך מלא.");
+        setWarningMessage("יצאת ממסך מלא במצב ראיון. לחץ כדי לחזור למסך מלא.");
       }
     };
 
     const blockClipboard = (e: ClipboardEvent) => {
       e.preventDefault();
       setTelemetry((t) => ({ ...t, copy_paste_attempts: (t.copy_paste_attempts || 0) + 1 }));
-      setWarningMessage("🚫 העתקה/הדבקה חסומות במצב ראיון נעול.");
+      setWarningMessage("העתקה והדבקה חסומות במצב ראיון נעול.");
     };
 
     const blockContext = (e: MouseEvent) => {
@@ -124,7 +124,7 @@ export function useExamLockdown({
       if ((e.ctrlKey || e.metaKey) && ["c", "v", "x"].includes(e.key.toLowerCase())) {
         e.preventDefault();
         setTelemetry((t) => ({ ...t, copy_paste_attempts: (t.copy_paste_attempts || 0) + 1 }));
-        setWarningMessage("🚫 קיצורי העתקה/הדבקה חסומים במצב ראיון.");
+        setWarningMessage("קיצורי העתקה והדבקה חסומים במצב ראיון.");
       }
     };
 

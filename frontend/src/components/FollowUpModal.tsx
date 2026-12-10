@@ -1,10 +1,10 @@
 // ============================================================================
-// CodeReview Arena - AI Interview Follow-up Q&A Modal (v2.0)
-// Prompts candidate with 1-2 targeted follow-up questions after PR submission
+// CodeReview Arena - AI Interview Follow-up Q&A Modal (Linear Minimal Dark)
 // ============================================================================
 
 import React, { useState } from "react";
 import { ReportLanguage } from "../types";
+import { IconMessageSquare, IconX } from "./Icons";
 
 interface FollowUpModalProps {
   questions: string[];
@@ -40,17 +40,17 @@ export const FollowUpModal: React.FC<FollowUpModalProps> = ({
   };
 
   return (
-    <div className="modal-overlay" style={{ zIndex: 1200 }}>
+    <div className="modal-overlay" role="dialog" aria-modal="true">
       <div
         className="scorecard-modal"
-        style={{ maxWidth: "680px", width: "92%", direction: isEn ? "ltr" : "rtl" }}
+        style={{ direction: isEn ? "ltr" : "rtl" }}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="scorecard-header">
-          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-            <span style={{ fontSize: "20px" }}>🎤</span>
-            <span style={{ fontSize: "16px", fontWeight: 700 }}>
-              {isEn ? "AI Interviewer Follow-up Questions" : "שאלות המשך מהמראיין (AI Follow-up)"}
+          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+            <IconMessageSquare size={16} />
+            <span style={{ fontSize: "14.5px", fontWeight: 600 }}>
+              {isEn ? "Interviewer Follow-up Questions" : "שאלות המשך מהמראיין (AI Follow-up)"}
             </span>
           </div>
           <button
@@ -58,30 +58,30 @@ export const FollowUpModal: React.FC<FollowUpModalProps> = ({
             className="btn-icon"
             onClick={onSkip}
             disabled={isSubmitting}
-            title={isEn ? "Skip follow-up" : "דלג לתוצאות"}
+            aria-label={isEn ? "Close" : "סגור"}
           >
-            ✕
+            <IconX size={15} />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="scorecard-body" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-          <p style={{ fontSize: "13px", color: "#94a3b8", margin: 0 }}>
+        <form onSubmit={handleSubmit} className="scorecard-body" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+          <p style={{ fontSize: "13px", color: "var(--text-muted)" }}>
             {isEn
-              ? "Just like a live PR review interview, answer these brief probing questions about your findings (up to +15 bonus points on your Rubric):"
-              : "בדיוק כמו בראיון Code Review אמיתי — ענה בקצרה על שאלות ההבהרה הבאות (עד +15 נקודות בונוס ב-Rubric):"}
+              ? "Answer these brief probing questions about your findings (up to +15 bonus points on your Rubric):"
+              : "ענה בקצרה על שאלות ההבהרה הבאות לגבי הממצאים שלך (עד +15 נקודות בונוס ב-Rubric):"}
           </p>
 
           {questions.map((q, idx) => (
             <div
               key={idx}
               style={{
-                background: "rgba(255,255,255,0.03)",
-                border: "1px solid rgba(255,255,255,0.1)",
-                borderRadius: "8px",
+                background: "var(--bg-root)",
+                border: "1px solid var(--border-subtle)",
+                borderRadius: "var(--radius-sm)",
                 padding: "12px",
               }}
             >
-              <label style={{ display: "block", fontSize: "13.5px", fontWeight: 600, color: "#e2e8f0", marginBottom: "8px" }}>
+              <label style={{ display: "block", fontSize: "13px", fontWeight: 500, color: "var(--text-main)", marginBottom: "8px" }}>
                 {idx + 1}. {q}
               </label>
               <textarea
@@ -95,10 +95,10 @@ export const FollowUpModal: React.FC<FollowUpModalProps> = ({
                 maxLength={800}
                 style={{
                   width: "100%",
-                  background: "#0d1117",
-                  border: "1px solid #30363d",
-                  borderRadius: "6px",
-                  color: "#e6edf3",
+                  background: "var(--bg-surface)",
+                  border: "1px solid var(--border-subtle)",
+                  borderRadius: "var(--radius-sm)",
+                  color: "var(--text-main)",
                   padding: "8px 10px",
                   fontSize: "13px",
                   resize: "vertical",
@@ -108,40 +108,13 @@ export const FollowUpModal: React.FC<FollowUpModalProps> = ({
           ))}
 
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px", marginTop: "4px" }}>
-            <button
-              type="button"
-              onClick={onSkip}
-              disabled={isSubmitting}
-              style={{
-                padding: "8px 14px",
-                borderRadius: "6px",
-                background: "transparent",
-                border: "1px solid #30363d",
-                color: "#94a3b8",
-                cursor: "pointer",
-                fontSize: "13px",
-              }}
-            >
-              {isEn ? "Skip to Scorecard" : "דלג לדו\"ח"}
+            <button type="button" className="btn btn-ghost" onClick={onSkip} disabled={isSubmitting}>
+              {isEn ? "Skip to Scorecard" : "דלג לתוצאות"}
             </button>
-
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              style={{
-                padding: "9px 18px",
-                borderRadius: "6px",
-                background: "#238636",
-                border: "none",
-                color: "#fff",
-                fontWeight: 600,
-                cursor: isSubmitting ? "wait" : "pointer",
-                fontSize: "13.5px",
-              }}
-            >
+            <button type="submit" className="btn btn-primary" disabled={isSubmitting}>
               {isSubmitting
                 ? isEn ? "Evaluating..." : "מעריך תשובות..."
-                : isEn ? "Submit & View Final Scorecard" : "שלח תשובות וצפה ב-Scorecard"}
+                : isEn ? "Submit & View Scorecard" : "שלח תשובות וצפה ב-Scorecard"}
             </button>
           </div>
         </form>

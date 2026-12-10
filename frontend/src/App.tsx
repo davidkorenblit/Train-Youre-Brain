@@ -317,37 +317,17 @@ export function App() {
   }
 
   const lockdownBanner = lockdownEnabled ? (
-    <div
-      style={{
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        padding: "6px 16px",
-        background: lockdown.warningMessage ? "rgba(239,68,68,0.22)" : "rgba(245,158,11,0.16)",
-        borderBottom: "1px solid rgba(245,158,11,0.4)",
-        color: "#fde68a",
-        fontSize: "12.5px",
-      }}
-    >
-      <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-        <strong>🔒 Interview Lockdown Mode</strong>
-        <span>⏱️ נותר זמן: <strong>{formatCountdown(lockdown.secondsLeft)}</strong></span>
-        {lockdown.warningMessage && <span style={{ color: "#fca5a5" }}>{lockdown.warningMessage}</span>}
+    <div className={`ws-lockdown-bar ${lockdown.warningMessage ? "warning" : ""}`}>
+      <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
+        <strong>Interview Lockdown</strong>
+        <span className="num-tabular">
+          נותר זמן: <strong className="ltr-mono">{formatCountdown(lockdown.secondsLeft)}</strong>
+        </span>
+        {lockdown.warningMessage && <span>{lockdown.warningMessage}</span>}
       </div>
-      <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+      <div>
         {!lockdown.isFullscreen && (
-          <button
-            onClick={lockdown.enterFullscreen}
-            style={{
-              padding: "3px 8px",
-              borderRadius: "4px",
-              border: "1px solid #fbbf24",
-              background: "transparent",
-              color: "#fde68a",
-              cursor: "pointer",
-              fontSize: "11px",
-            }}
-          >
+          <button type="button" className="btn" style={{ padding: "3px 8px", fontSize: "11.5px" }} onClick={lockdown.enterFullscreen}>
             חזור למסך מלא
           </button>
         )}
@@ -358,9 +338,11 @@ export function App() {
   return (
     <div className="cr-app-container">
       {error && (
-        <div className="cr-flash-error">
-          <span>⚠️ {error}</span>
-          <button onClick={() => setError(null)}>✕</button>
+        <div className="cr-flash-error" role="alert">
+          <span>{error}</span>
+          <button type="button" className="btn-icon" onClick={() => setError(null)} aria-label="סגור שגיאה">
+            ✕
+          </button>
         </div>
       )}
 

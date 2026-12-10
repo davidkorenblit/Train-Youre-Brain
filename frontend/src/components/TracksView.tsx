@@ -1,10 +1,11 @@
 // ============================================================================
-// CodeReview Arena - Structured Interview Tracks View (v2.0 - Sprint 2)
-// Step-by-step B2C Interview Prep Tracks with completion & average track score
+// CodeReview Arena - Structured Interview Tracks View (Linear Minimal Dark)
 // ============================================================================
 
 import React from "react";
 import { InterviewTrack, SolvedRecord } from "../types";
+import { getChallengeHebrewSummary } from "../data/challengeSummaries";
+import { IconCheck, IconClock, IconLock, IconArrowLeft } from "./Icons";
 
 interface TracksViewProps {
   tracks: InterviewTrack[];
@@ -19,14 +20,14 @@ export const TracksView: React.FC<TracksViewProps> = ({
 }) => {
   if (tracks.length === 0) {
     return (
-      <div style={{ padding: "32px", textAlign: "center", color: "#94a3b8" }}>
-        טוען מסלולי הכנה לראיונות...
+      <div className="panel" style={{ textAlign: "center", color: "var(--text-dim)", padding: "36px" }}>
+        אין מסלולי הכנה זמינים כרגע.
       </div>
     );
   }
 
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(310px, 1fr))", gap: "18px", padding: "8px 0" }}>
+    <div className="tracks-grid">
       {tracks.map((track) => {
         const items = track.challenges || [];
         const solvedItems = items.filter((item) => Boolean(solvedMap[item.challenge.id]));
@@ -39,128 +40,114 @@ export const TracksView: React.FC<TracksViewProps> = ({
               )
             : null;
         const nextItem = items.find((it) => !solvedMap[it.challenge.id]) || items[0];
+        const dotClass =
+          track.category === "security"
+            ? "level-3"
+            : track.category === "backend"
+            ? "level-2"
+            : "level-1";
 
         return (
-          <div
-            key={track.id}
-            style={{
-              background: "#111827",
-              border: "1px solid #1f2937",
-              borderRadius: "12px",
-              padding: "18px",
-              display: "flex",
-              flexDirection: "column",
-              gap: "12px",
-            }}
-          >
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <span
+          <section key={track.id} className="track-panel">
+            <div className="track-meta">
+              <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <span className={`status-dot ${dotClass}`} />
+                <span>{track.difficulty}</span>
+              </span>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }} className="num-tabular">
+                <IconClock size={13} />
+                <span>{track.estimated_minutes} דק'</span>
+                {avgScore !== null && (
+                  <strong style={{ color: "var(--status-green)", marginRight: "6px" }}>
+                    • ממוצע {avgScore}
+                  </strong>
+                )}
+              </span>
+            </div>
+
+            <div>
+              <h2 className="track-title">{track.title_he}</h2>
+              <p className="track-desc">{track.description_he}</p>
+            </div>
+
+            <div>
+              <div
                 style={{
-                  fontSize: "11px",
-                  padding: "3px 8px",
-                  borderRadius: "10px",
-                  background: "rgba(88,166,255,0.14)",
-                  color: "#58a6ff",
-                  fontWeight: 600,
+                  display: "flex",
+                  justifyContent: "space-between",
+                  fontSize: "12px",
+                  color: "var(--text-dim)",
+                  marginBottom: "6px",
                 }}
               >
-                {track.difficulty} • ~{track.estimated_minutes} דק'
-              </span>
-              {avgScore !== null && (
-                <span style={{ fontSize: "12px", color: "#34d399", fontWeight: 700 }}>
-                  ממוצע: {avgScore}/100
+                <span>התקדמות</span>
+                <span className="num-tabular">
+                  {solvedItems.length}/{items.length} ({pct}%)
                 </span>
-              )}
-            </div>
-
-            <div>
-              <h3 style={{ margin: "0 0 6px 0", fontSize: "16px", color: "#f8fafc" }}>
-                {track.title_he}
-              </h3>
-              <p style={{ margin: 0, fontSize: "13px", color: "#94a3b8", lineHeight: 1.5 }}>
-                {track.description_he}
-              </p>
-            </div>
-
-            {/* Progress bar */}
-            <div>
-              <div style={{ display: "flex", justifyContent: "space-between", fontSize: "12px", color: "#cbd5e1", marginBottom: "4px" }}>
-                <span>התקדמות במסלול</span>
-                <span>{solvedItems.length}/{items.length} ({pct}%)</span>
               </div>
-              <div style={{ height: "6px", background: "#1f2937", borderRadius: "4px", overflow: "hidden" }}>
-                <div style={{ width: `${pct}%`, height: "100%", background: "#10b981", transition: "width 0.3s" }} />
+              <div className="track-progress-bar">
+                <div className="track-progress-fill" style={{ width: `${pct}%` }} />
               </div>
             </div>
 
-            {/* Step list */}
-            <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+            <div className="track-steps">
               {items.map((item) => {
                 const rec = solvedMap[item.challenge.id];
+                const summary = getChallengeHebrewSummary(item.challenge.slug);
                 return (
                   <button
                     key={item.challenge.id}
+                    type="button"
+                    className="track-step-row"
                     onClick={() => onSelectChallenge(item.challenge.slug, false)}
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      padding: "7px 10px",
-                      borderRadius: "6px",
-                      border: "1px solid #1f2937",
-                      background: "#0d1117",
-                      color: "#e2e8f0",
-                      cursor: "pointer",
-                      fontSize: "12.5px",
-                      textAlign: "right",
-                    }}
                   >
-                    <span>
-                      {rec ? "✅" : `0${item.step_order}`} {item.challenge.title}
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
+                      {rec ? (
+                        <span style={{ color: "var(--status-green)" }}>
+                          <IconCheck size={13} />
+                        </span>
+                      ) : (
+                        <span className="ltr-mono" style={{ fontSize: "11px", color: "var(--text-dim)" }}>
+                          0{item.step_order}
+                        </span>
+                      )}
+                      <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                        {summary ? summary.hebrewTitle : item.challenge.title}
+                      </span>
                     </span>
-                    {rec && <span style={{ color: "#34d399", fontWeight: 600 }}>{rec.score}</span>}
+                    {rec && (
+                      <span className="num-tabular" style={{ color: "var(--status-green)", fontSize: "11.5px", fontWeight: 600 }}>
+                        {rec.score}
+                      </span>
+                    )}
                   </button>
                 );
               })}
             </div>
 
             {nextItem && (
-              <div style={{ display: "flex", gap: "8px", marginTop: "auto", paddingTop: "6px" }}>
+              <div style={{ display: "flex", gap: "8px", marginTop: "auto" }}>
                 <button
+                  type="button"
+                  className="btn btn-primary"
+                  style={{ flex: 1 }}
                   onClick={() => onSelectChallenge(nextItem.challenge.slug, false)}
-                  style={{
-                    flex: 1,
-                    padding: "8px 12px",
-                    borderRadius: "6px",
-                    border: "none",
-                    background: "#1f6feb",
-                    color: "#fff",
-                    fontWeight: 600,
-                    cursor: "pointer",
-                    fontSize: "13px",
-                  }}
                 >
-                  {solvedItems.length > 0 ? "המשך שלב הבא ➔" : "התחל מסלול ➔"}
+                  <span>{solvedItems.length > 0 ? "המשך לשלב הבא" : "התחל מסלול"}</span>
+                  <IconArrowLeft size={14} />
                 </button>
                 <button
+                  type="button"
+                  className="btn"
+                  title="התחל במצב ראיון נעול"
                   onClick={() => onSelectChallenge(nextItem.challenge.slug, true)}
-                  title="התחל במצב ראיון עם טיימר ונעילה"
-                  style={{
-                    padding: "8px 10px",
-                    borderRadius: "6px",
-                    border: "1px solid #f59e0b",
-                    background: "rgba(245,158,11,0.12)",
-                    color: "#fbbf24",
-                    fontWeight: 600,
-                    cursor: "pointer",
-                    fontSize: "12px",
-                  }}
                 >
-                  🔒 ראיון
+                  <IconLock size={13} />
+                  <span>ראיון</span>
                 </button>
               </div>
             )}
-          </div>
+          </section>
         );
       })}
     </div>
