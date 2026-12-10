@@ -96,7 +96,6 @@ export const Workspace: React.FC<WorkspaceProps> = ({
 
   const [activeFilePath, setActiveFilePath] = useState<string>(prFiles[0]?.path || `${challenge.slug}.py`);
   const [activeLineForComment, setActiveLineForComment] = useState<number | null>(null);
-  const [commentFormTopPx, setCommentFormTopPx] = useState(40);
   const [showSolutionDiff, setShowSolutionDiff] = useState(false);
 
   const resolvedActivePath = prFiles.some((f) => f.path === activeFilePath)
@@ -111,10 +110,9 @@ export const Workspace: React.FC<WorkspaceProps> = ({
       (!c.file_path || c.file_path === resolvedActivePath)
   );
 
-  const handleLineClick = (lineNumber: number, topPx: number, filePath: string) => {
+  const handleLineClick = (lineNumber: number, _topPx: number, filePath: string) => {
     setActiveFilePath(filePath);
     setActiveLineForComment(lineNumber);
-    setCommentFormTopPx(topPx);
   };
 
   const handleSaveAndClose = (comment: UserComment) => {
@@ -204,25 +202,27 @@ export const Workspace: React.FC<WorkspaceProps> = ({
 
         {/* PANE 2: Center - PR Diff & Multi-file Monaco Editor */}
         <main className="ws-pane ws-pane-editor">
-          <div className="ws-editor-content">
-            <PRDiffEditor
-              files={prFiles}
-              activeFilePath={resolvedActivePath}
-              onSelectFile={(path) => {
-                setActiveFilePath(path);
-                setActiveLineForComment(null);
-              }}
-              comments={comments}
-              activeLineForComment={activeLineForComment}
-              onLineClick={handleLineClick}
-              solutionCode={evaluationResponse?.solution_code}
-              showSolutionDiff={showSolutionDiff}
-            />
+          <div className="ws-editor-content" style={{ display: "flex", flexDirection: "column" }}>
+            <div style={{ flex: 1, minHeight: 0 }}>
+              <PRDiffEditor
+                files={prFiles}
+                activeFilePath={resolvedActivePath}
+                onSelectFile={(path) => {
+                  setActiveFilePath(path);
+                  setActiveLineForComment(null);
+                }}
+                comments={comments}
+                activeLineForComment={activeLineForComment}
+                onLineClick={handleLineClick}
+                solutionCode={evaluationResponse?.solution_code}
+                showSolutionDiff={showSolutionDiff}
+              />
+            </div>
 
             {activeLineForComment !== null && (
               <InlineCommentForm
                 lineNumber={activeLineForComment}
-                topPx={commentFormTopPx}
+                filePath={resolvedActivePath}
                 existingComment={activeExistingComment}
                 onSave={handleSaveAndClose}
                 onCancel={() => setActiveLineForComment(null)}

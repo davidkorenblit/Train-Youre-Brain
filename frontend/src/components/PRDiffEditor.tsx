@@ -43,6 +43,10 @@ export const PRDiffEditor: React.FC<PRDiffEditorProps> = ({
   const decorationsRef = useRef<string[]>([]);
   const showSolutionDiffRef = useRef(showSolutionDiff);
   showSolutionDiffRef.current = showSolutionDiff;
+  const onLineClickRef = useRef(onLineClick);
+  onLineClickRef.current = onLineClick;
+  const activePathRef = useRef(activeFile?.path || activeFilePath);
+  activePathRef.current = activeFile?.path || activeFilePath;
 
   useEffect(() => {
     if (showSolutionDiff && solutionCode) {
@@ -81,9 +85,9 @@ export const PRDiffEditor: React.FC<PRDiffEditorProps> = ({
       // Prevent adding comments on solution lines when viewing post-submit solution diff
       if (showSolutionDiffRef.current) return;
       const lineNumber = e.target.position?.lineNumber;
-      if (lineNumber && activeFile) {
+      if (lineNumber && activePathRef.current) {
         const topPx = editor.getTopForLineNumber(lineNumber) - editor.getScrollTop();
-        onLineClick(lineNumber, topPx + 42, activeFile.path);
+        onLineClickRef.current(lineNumber, topPx + 42, activePathRef.current);
       }
     });
   };

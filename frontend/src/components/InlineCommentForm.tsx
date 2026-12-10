@@ -1,14 +1,16 @@
 // ============================================================================
-// CodeReview Arena - GitHub Native Inline Comment Form Component
-// Matches GitHub's line-by-line review commenting interface exactly
+// CodeReview Arena - Docked Code Review Comment Composer (GitHub PR Native)
+// Renders cleanly inside the bottom of the code editor pane — zero clipping,
+// zero emojis, syncs automatically whenever a new line is clicked.
 // ============================================================================
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Severity, UserComment } from "../types";
+import { IconX, IconMessageSquare } from "./Icons";
 
 interface InlineCommentFormProps {
   lineNumber: number;
-  topPx: number;
+  filePath?: string;
   existingComment?: UserComment;
   onSave: (comment: UserComment) => void;
   onCancel: () => void;
@@ -16,7 +18,7 @@ interface InlineCommentFormProps {
 
 export const InlineCommentForm: React.FC<InlineCommentFormProps> = ({
   lineNumber,
-  topPx,
+  filePath,
   existingComment,
   onSave,
   onCancel,
@@ -24,13 +26,20 @@ export const InlineCommentForm: React.FC<InlineCommentFormProps> = ({
   const [severity, setSeverity] = useState<Severity>(existingComment?.severity || "High");
   const [commentText, setCommentText] = useState(existingComment?.comment || "");
   const [suggestedFix, setSuggestedFix] = useState(existingComment?.suggested_fix || "");
-  const [activeTab, setActiveTab] = useState<"write" | "preview">("write");
+
+  // Re-sync fields whenever user clicks a different line
+  useEffect(() => {
+    setSeverity(existingComment?.severity || "High");
+    setCommentText(existingComment?.comment || "");
+    setSuggestedFix(existingComment?.suggested_fix || "");
+  }, [lineNumber, filePath, existingComment]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!commentText.trim()) return;
 
     onSave({
+      ...(filePath ? { file_path: filePath } : {}),
       line_number: lineNumber,
       severity,
       comment: commentText.trim(),
@@ -39,97 +48,80 @@ export const InlineCommentForm: React.FC<InlineCommentFormProps> = ({
   };
 
   return (
-    <div
-      className="gh-inline-comment-wrapper"
-      style={{ top: `${Math.max(10, topPx)}px` }}
-      onClick={(e) => e.stopPropagation()}
-    >
-      <form onSubmit={handleSubmit} className="gh-inline-box">
-        {/* Header Tabs: Write / Preview & Line indicator */}
-        <div className="gh-inline-header">
-          <div className="gh-inline-tabs">
-            <button
-              type="button"
-              className={`gh-inline-tab ${activeTab === "write" ? "active" : ""}`}
-              onClick={() => setActiveTab("write")}
-            >
-              Write
-            </button>
-            <button
-              type="button"
-              className={`gh-inline-tab ${activeTab === "preview" ? "active" : ""}`}
-              onClick={() => setActiveTab("preview")}
-            >
-              Preview
-            </button>
+    <div className="editor-comment-dock" onClick={(e) => e.stopPropagation()}>
+      <form onSubmit={handleSubmit} className="editor-comment-form">
+        <div className="editor-comment-header">
+          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+            <IconMessageSquare size={14} />
+            <span style={{ fontSize: "12.5px", fontWeight: 600 }}>
+              {existingComment ? "עריכת הערת Review" : "הוספת הערת Review"}
+            </span>
+            <span className="ltr-mono editor-comment-line-pill">
+              {filePath ? `${filePath}:` : ""}L{lineNumber}
+            </span>
           </div>
 
-          <div className="gh-inline-line-meta">
-            <span className="gh-line-ref">Line {lineNumber}</span>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
             <select
-              className="gh-severity-dropdown"
+              className="editor-severity-select"
               value={severity}
               onChange={(e) => setSeverity(e.target.value as Severity)}
+              aria-label="חומרת הבאג"
             >
-              <option value="Critical">🔴 Critical Severity</option>
-              <option value="High">🟠 High Severity</option>
-              <option value="Medium">🟡 Medium Severity</option>
-              <option value="Low">🔵 Low Severity</option>
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
             </select>
+            <button
+              type="button"
+              className="btn-icon"
+              onClick={onCancel}
+              aria-label="סגור טופס הערה"
+            >
+              <IconX size={14} />
+            </button>
           </div>
         </div>
 
-        {/* Tab 1: Write Mode */}
-        {activeTab === "write" ? (
-          <div className="gh-inline-body">
-            <textarea
-              className="gh-comment-input"
-              placeholder="Leave a code review comment (e.g. index error, concurrency bug, SQL injection)..."
-              maxLength={350}
-              rows={3}
-              value={commentText}
-              onChange={(e) => setCommentText(e.target.value)}
-              autoFocus
-              required
-            />
+        <div className="editor-comment-inputs">
+          <textarea
+            className="editor-textarea"
+            placeholder="תאר את הבאג בשורה זו (למשל: חסרה בדיקת None, תנאי שגוי, בעיית אבטחה)..."
+            maxLength={500}
+            rows={2}
+            value={commentText}
+            onChange={(e) => setCommentText(e.target.value)}
+            onKeyDown={(e) => {
+              if ((e.ctrlKey || e.metaKey) && e.key === "Enter" && commentText.trim()) {
+                handleSubmit(e);
+              }
+            }}
+            autoFocus
+            required
+          />
+          <textarea
+            className="editor-textarea ltr-mono"
+            placeholder="# הצעת תיקון קוד (אופציונלי)..."
+            maxLength={600}
+            rows={2}
+            value={suggestedFix}
+            onChange={(e) => setSuggestedFix(e.target.value)}
+          />
+        </div>
 
-            <textarea
-              className="gh-fix-input"
-              placeholder="# Suggested code fix (optional)..."
-              rows={2}
-              value={suggestedFix}
-              onChange={(e) => setSuggestedFix(e.target.value)}
-            />
+        <div className="editor-comment-footer">
+          <span style={{ fontSize: "11.5px", color: "var(--text-dim)" }}>
+            לחץ על כל שורה אחרת בקוד כדי לעבור אליה • Ctrl+Enter לשמירה
+          </span>
+          <div style={{ display: "flex", gap: "8px" }}>
+            <button type="button" className="btn btn-ghost" onClick={onCancel}>
+              ביטול
+            </button>
+            <button type="submit" className="btn btn-primary" disabled={!commentText.trim()}>
+              {existingComment ? "עדכן הערה" : "שמור הערה"}
+            </button>
           </div>
-        ) : (
-          /* Tab 2: Preview Mode */
-          <div className="gh-inline-preview">
-            <p className="gh-preview-text">
-              {commentText ? commentText : <em>Nothing to preview</em>}
-            </p>
-            {suggestedFix && (
-              <div className="gh-preview-fix">
-                <span className="gh-preview-tag">Suggested fix:</span>
-                <pre>
-                  <code>{suggestedFix}</code>
-                </pre>
-              </div>
-            )}
-          </div>
-        )}
-
-        {/* Action Buttons */}
-        <div className="gh-inline-actions">
-          <button type="button" className="gh-btn-secondary" onClick={onCancel}>
-            Cancel
-          </button>
-          <button
-            type="submit"
-            className="gh-btn-primary"
-            disabled={!commentText.trim()}
-          >
-            {existingComment ? "Update comment" : "Add review comment"}
-          </button>
         </div>
       </form>
     </div>
