@@ -1,5 +1,5 @@
 // ============================================================================
-// CodeReview Arena - Pure Lockdown, Timer & Hash Routing Utilities (Sprint 2)
+// CodeReview Arena - Pure Lockdown, Timer, Resizer & Hash Routing Utilities
 // ============================================================================
 
 import { IntegrityTelemetry } from "../types";
@@ -9,6 +9,27 @@ export function formatCountdown(totalSeconds: number): string {
   const mins = Math.floor(clamped / 60);
   const secs = clamped % 60;
   return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+}
+
+/**
+ * Drift-free remaining seconds calculator based on wall-clock timestamps.
+ */
+export function computeRemainingSeconds(
+  startedAtMs: number,
+  nowMs: number,
+  durationSeconds: number
+): { remaining: number; elapsed: number } {
+  const elapsed = Math.max(0, Math.floor((nowMs - startedAtMs) / 1000));
+  const remaining = Math.max(0, durationSeconds - elapsed);
+  return { remaining, elapsed };
+}
+
+/**
+ * Clamps a resizable workspace pane width strictly within [minPx, maxPx].
+ */
+export function clampPaneWidth(widthPx: number, minPx = 220, maxPx = 560): number {
+  if (!Number.isFinite(widthPx)) return minPx;
+  return Math.max(minPx, Math.min(maxPx, Math.round(widthPx)));
 }
 
 export function summarizeIntegrity(t: IntegrityTelemetry): {

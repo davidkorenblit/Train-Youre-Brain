@@ -6,6 +6,7 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import { IntegrityTelemetry } from "../types";
+import { computeRemainingSeconds } from "../utils/lockdownUtils";
 
 interface UseExamLockdownOptions {
   enabled: boolean;
@@ -30,6 +31,8 @@ export function useExamLockdown({
 
   const startedAtRef = useRef<number | null>(null);
   const expiredCalledRef = useRef(false);
+  const onTimeExpiredRef = useRef(onTimeExpired);
+  onTimeExpiredRef.current = onTimeExpired;
 
   const enterFullscreen = useCallback(async () => {
     try {
@@ -49,7 +52,7 @@ export function useExamLockdown({
     } catch {}
   }, []);
 
-  // Reset when enabled toggles
+  // Reset ONLY when enabled or durationSeconds changes (never on inline callback re-renders)
   useEffect(() => {
     if (!enabled) {
       startedAtRef.current = null;
@@ -59,7 +62,8 @@ export function useExamLockdown({
       return;
     }
 
-    startedAtRef.current = Date.now();
+    const startMs = Date.now();
+    startedAtRef.current = startMs;
     expiredCalledRef.current = false;
     setSecondsLeft(durationSeconds);
     setTelemetry({
@@ -71,24 +75,23 @@ export function useExamLockdown({
     enterFullscreen();
 
     const interval = window.setInterval(() => {
-      setSecondsLeft((prev) => {
-        if (prev <= 1) {
-          if (!expiredCalledRef.current && onTimeExpired) {
-            expiredCalledRef.current = true;
-            onTimeExpired();
-          }
-          return 0;
-        }
-        return prev - 1;
-      });
-      if (startedAtRef.current) {
-        const elapsed = Math.floor((Date.now() - startedAtRef.current) / 1000);
-        setTelemetry((t) => ({ ...t, duration_sec: elapsed }));
+      if (!startedAtRef.current) return;
+      const { remaining, elapsed } = computeRemainingSeconds(
+        startedAtRef.current,
+        Date.now(),
+        durationSeconds
+      );
+      setSecondsLeft(remaining);
+      setTelemetry((t) => ({ ...t, duration_sec: elapsed }));
+
+      if (remaining <= 0 && !expiredCalledRef.current) {
+        expiredCalledRef.current = true;
+        onTimeExpiredRef.current?.();
       }
     }, 1000);
 
     return () => window.clearInterval(interval);
-  }, [enabled, durationSeconds, enterFullscreen, onTimeExpired]);
+  }, [enabled, durationSeconds, enterFullscreen]);
 
   // Integrity event listeners
   useEffect(() => {

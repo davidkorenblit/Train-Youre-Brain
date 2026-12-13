@@ -8,6 +8,8 @@ import { test, describe } from "node:test";
 import { normalizeTrackChallenges } from "../src/routes/tracks";
 import {
   formatCountdown,
+  computeRemainingSeconds,
+  clampPaneWidth,
   summarizeIntegrity,
   parseReportHash,
 } from "../../frontend/src/utils/lockdownUtils";
@@ -35,6 +37,25 @@ describe("Sprint 2: Exam Lockdown & Integrity Utilities", () => {
     assert.equal(formatCountdown(65), "01:05");
     assert.equal(formatCountdown(0), "00:00");
     assert.equal(formatCountdown(-42), "00:00");
+  });
+
+  test("computeRemainingSeconds calculates drift-free countdown and floors at 0", () => {
+    const start = 1_700_000_000_000;
+    assert.deepEqual(computeRemainingSeconds(start, start + 5_000, 1200), {
+      remaining: 1195,
+      elapsed: 5,
+    });
+    assert.deepEqual(computeRemainingSeconds(start, start + 1_300_000, 1200), {
+      remaining: 0,
+      elapsed: 1300,
+    });
+  });
+
+  test("clampPaneWidth enforces min/max bounds for resizable workspace panes", () => {
+    assert.equal(clampPaneWidth(100, 220, 560), 220);
+    assert.equal(clampPaneWidth(800, 220, 560), 560);
+    assert.equal(clampPaneWidth(380.4, 220, 560), 380);
+    assert.equal(clampPaneWidth(Number.NaN, 220, 560), 220);
   });
 
   test("summarizeIntegrity classifies Clean, Moderate, and Flagged accurately", () => {

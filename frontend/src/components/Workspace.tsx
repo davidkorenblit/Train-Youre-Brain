@@ -2,7 +2,8 @@
 // CodeReview Arena - GitHub PR Native 3-Pane Workspace (Zero Emojis)
 // ============================================================================
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useRef, useEffect } from "react";
+import { clampPaneWidth } from "../utils/lockdownUtils";
 import {
   ChallengeDetail,
   UserComment,
@@ -98,6 +99,57 @@ export const Workspace: React.FC<WorkspaceProps> = ({
   const [activeLineForComment, setActiveLineForComment] = useState<number | null>(null);
   const [showSolutionDiff, setShowSolutionDiff] = useState(false);
 
+  // Resizable Split Pane widths (RTL: Briefing is on the right, Findings on the left)
+  const [briefingWidth, setBriefingWidth] = useState<number>(() => {
+    const saved = Number(localStorage.getItem("cr_ws_briefing_w"));
+    return saved ? clampPaneWidth(saved, 220, 560) : 320;
+  });
+  const [findingsWidth, setFindingsWidth] = useState<number>(() => {
+    const saved = Number(localStorage.getItem("cr_ws_findings_w"));
+    return saved ? clampPaneWidth(saved, 250, 560) : 330;
+  });
+  const [draggingPane, setDraggingPane] = useState<"briefing" | "findings" | null>(null);
+  const dragStartRef = useRef<{ x: number; startWidth: number }>({ x: 0, startWidth: 320 });
+
+  useEffect(() => {
+    if (!draggingPane) return;
+    const onMouseMove = (e: MouseEvent) => {
+      const { x, startWidth } = dragStartRef.current;
+      if (draggingPane === "briefing") {
+        // RTL: Briefing is on the right; dragging left (clientX decreases) widens it
+        const next = clampPaneWidth(startWidth + (x - e.clientX), 220, 560);
+        setBriefingWidth(next);
+        localStorage.setItem("cr_ws_briefing_w", String(next));
+      } else {
+        // RTL: Findings is on the left; dragging right (clientX increases) widens it
+        const next = clampPaneWidth(startWidth + (e.clientX - x), 250, 560);
+        setFindingsWidth(next);
+        localStorage.setItem("cr_ws_findings_w", String(next));
+      }
+    };
+    const onMouseUp = () => setDraggingPane(null);
+
+    document.body.style.cursor = "col-resize";
+    document.body.style.userSelect = "none";
+    window.addEventListener("mousemove", onMouseMove);
+    window.addEventListener("mouseup", onMouseUp);
+    return () => {
+      document.body.style.cursor = "";
+      document.body.style.userSelect = "";
+      window.removeEventListener("mousemove", onMouseMove);
+      window.removeEventListener("mouseup", onMouseUp);
+    };
+  }, [draggingPane]);
+
+  const startResize = (pane: "briefing" | "findings", e: React.MouseEvent) => {
+    e.preventDefault();
+    dragStartRef.current = {
+      x: e.clientX,
+      startWidth: pane === "briefing" ? briefingWidth : findingsWidth,
+    };
+    setDraggingPane(pane);
+  };
+
   const resolvedActivePath = prFiles.some((f) => f.path === activeFilePath)
     ? activeFilePath
     : prFiles[0]?.path || `${challenge.slug}.py`;
@@ -179,8 +231,13 @@ export const Workspace: React.FC<WorkspaceProps> = ({
         </div>
       </header>
 
-      {/* 2. 3-Pane Workspace Body */}
-      <div className="ws-body">
+      {/* 2. 3-Pane Resizable Workspace Body */}
+      <div
+        className="ws-body"
+        style={{
+          gridTemplateColumns: `${briefingWidth}px 5px minmax(360px, 1fr) 5px ${findingsWidth}px`,
+        }}
+      >
         {/* PANE 1: Briefing & Technical Spec */}
         <aside className="ws-pane ws-pane-briefing">
           {hebrew && (
@@ -199,6 +256,20 @@ export const Workspace: React.FC<WorkspaceProps> = ({
             </div>
           </div>
         </aside>
+
+        {/* RESIZER 1: Briefing <-> Editor */}
+        <div
+          role="separator"
+          aria-orientation="vertical"
+          aria-label="שנה רוחב פאנל ההסבר"
+          tabIndex={0}
+          className={`ws-resizer ${draggingPane === "briefing" ? "active" : ""}`}
+          onMouseDown={(e) => startResize("briefing", e)}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowLeft") setBriefingWidth((w) => clampPaneWidth(w + 24, 220, 560));
+            if (e.key === "ArrowRight") setBriefingWidth((w) => clampPaneWidth(w - 24, 220, 560));
+          }}
+        />
 
         {/* PANE 2: Center - PR Diff & Multi-file Monaco Editor */}
         <main className="ws-pane ws-pane-editor">
@@ -230,6 +301,20 @@ export const Workspace: React.FC<WorkspaceProps> = ({
             )}
           </div>
         </main>
+
+        {/* RESIZER 2: Editor <-> Findings */}
+        <div
+          role="separator"
+          aria-orientation="vertical"
+          aria-label="שנה רוחב פאנל הממצאים"
+          tabIndex={0}
+          className={`ws-resizer ${draggingPane === "findings" ? "active" : ""}`}
+          onMouseDown={(e) => startResize("findings", e)}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowRight") setFindingsWidth((w) => clampPaneWidth(w + 24, 250, 560));
+            if (e.key === "ArrowLeft") setFindingsWidth((w) => clampPaneWidth(w - 24, 250, 560));
+          }}
+        />
 
         {/* PANE 3: Findings & AI Rubric Inspector */}
         <aside className="ws-pane ws-pane-findings">
